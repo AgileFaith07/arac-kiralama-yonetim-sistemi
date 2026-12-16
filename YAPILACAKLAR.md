@@ -11,7 +11,7 @@
 - [x] Teams `Görsel_Programlama_Proje_Grupları` Excel dosyasına kayıt (**Grup 5**)
 - [x] GitHub üzerinde **Private** repo oluşturuldu (`arac-kiralama-yonetim-sistemi`)
 - [x] `.gitignore`, `README.md` ve `YAPILACAKLAR.md` oluşturuldu
-- [ ] Ekip arkadaşı GitHub Collaborator olarak eklendi ve daveti kabul etti
+- [ ] Harun GitHub Collaborator olarak eklendi ve daveti kabul etti
 - [ ] `.NET 8` + `Avalonia UI 11` MVVM solution iskeleti oluşturuldu (`src/AracKiralamaYonetimSistemi`)
 - [ ] NuGet paketleri kuruldu ve derleme testi yapıldı:
   - [ ] `Avalonia.Desktop`, `Avalonia.Themes.Fluent`, `Avalonia.Controls.DataGrid`
@@ -37,7 +37,7 @@
 - [ ] `VehicleService` (CRUD, plaka benzersizlik, pozitif ücret, bakım/pasifleştirme kuralları)
 - [ ] **Yönetici — Araç Filosu Yönetimi Ekranı** (10 alanlı form + fotoğraf seçici + bakım/pasif)
 
-### Üye 2 (Ekip Arkadaşı)
+### Üye 2 (Harun)
 - [ ] `DbInitializer` (otomatik DB oluşturma + zengin örnek veri: 1 Yönetici, 1 Personel, 2 Müşteri, 8–10 araç, her durumda kiralama + 1 gecikmiş kiralama)
 - [ ] `RentalService` çekirdek iş kuralları:
   - [ ] Tarih doğrulamaları (`Start >= Today`, `End > Start`)
@@ -58,7 +58,7 @@
 - [ ] **Müşteri — Araç Detay & Kiralama Talebi Ekranı** (fotoğraf, tüm özellikler, müsaitlik, canlı gün & ücret önizlemesi, talep oluşturma)
 - [ ] **Müşteri — Kiralama Takip & Geçmiş Ekranı** (durum rozetleri, gecikme uyarısı, yalnızca `Beklemede` talebi iptal etme)
 
-### Üye 2 (Ekip Arkadaşı)
+### Üye 2 (Harun)
 - [ ] **Personel — Günlük İşlem Özeti Ekranı** (bugün teslim edilenler, bugün iade edilenler, teslimi beklenenler, iadesi gecikenler)
 - [ ] `UserManagementService` (personel ekle/kaldır, müşteri listeleme, rol atama, kendi yetkisini kaldırma koruması)
 - [ ] **Yönetici — Kullanıcı Yönetimi Ekranı**
@@ -85,8 +85,8 @@
 ## Faz 4: Akademik Proje Raporu *(19 Aralık Akşam – 20 Aralık Sabah — %50 / %50)*
 
 ### İçerik Yazımı
-- [ ] **Üye 1:** Kapak Sayfası, İçindekiler, `1. Giriş`, `2. Kullanıcı Rollerine Göre İşlevler` (`Tablo 1`), `4. Veri Doğrulama`, `8. Nielsen İlkeleri (3 ilke)`, `9. Diğer Sayfalar` + ilgili ekran görüntüleri
-- [ ] **Üye 2:** `3. Veritabanı ile İlgili Bilgiler` (ER/tablolar + **MVVM, kontroller, Data Binding ve Command örnekleri**), `5. Hata Yönetimi`, `6. Durum Takibi`, `7. Raporlar ve Analizler`, `8. Nielsen İlkeleri (3 ilke)` + ilgili ekran görüntüleri
+- [ ] **Üye 1 (Enes):** Kapak Sayfası, İçindekiler, `1. Giriş`, `2. Kullanıcı Rollerine Göre İşlevler` (`Tablo 1`), `4. Veri Doğrulama`, `8. Nielsen İlkeleri (3 ilke)`, `9. Diğer Sayfalar` + ilgili ekran görüntüleri
+- [ ] **Üye 2 (Harun):** `3. Veritabanı ile İlgili Bilgiler` (ER/tablolar + **MVVM, kontroller, Data Binding ve Command örnekleri**), `5. Hata Yönetimi`, `6. Durum Takibi`, `7. Raporlar ve Analizler`, `8. Nielsen İlkeleri (3 ilke)` + ilgili ekran görüntüleri
 
 ### Format Denetimi *(Birleştirme Sonrası)*
 - [ ] Yazı tipi: **Times New Roman, 12 punto**, **1.5 satır aralığı**

@@ -84,7 +84,7 @@ Bu masaüstü uygulaması;
 
 İki üye de kendi modüllerinin **Backend Servisi + ViewModel + Avalonia XAML Arayüzü + Rapor + Video Sunum** kısımlarını uçtan uca üstlenir:
 
-| Alan | Üye 1 (Enes) — ~%50 | Üye 2 (Ekip Arkadaşı) — ~%50 |
+| Alan | Üye 1 (Enes) — ~%50 | Üye 2 (Harun) — ~%50 |
 | :--- | :--- | :--- |
 | **Faz 0 (Ortak)** | Solution, paketler, 4 Entity, `AppDbContext`, servis arayüzleri, `MainWindow` | *(Ortak kurulum)* |
 | **Altyapı & Tema** | Ortak Fluent Tema (`AppStyles.axaml`), durum rozeti `Converter`'ları, `ImageStorageService`, 8–10 örnek araç fotoğrafı | `DbInitializer` (tüm roller, araçlar, her durumda kiralama + 1 gecikmiş kiralama içeren zengin seed verisi) |
@@ -116,7 +116,7 @@ AracKiralamaYonetimSistemi/
 
 ## 8. Git Çalışma Süreci ve Ekip Kuralları
 
-### Ekip Arkadaşı İçin İlk Kurulum
+### Harun İçin İlk Kurulum
 ```bash
 git clone https://github.com/AgileFaith07/arac-kiralama-yonetim-sistemi.git
 cd arac-kiralama-yonetim-sistemi
@@ -129,7 +129,7 @@ git checkout dev
    git checkout dev
    git pull origin dev
    ```
-2. Kendi dalınızda çalışın (ör. `feature/enes-auth-filo` veya `feature/personel-rapor`):
+2. Kendi dalınızda çalışın (ör. `feature/enes-auth-filo` veya `feature/harun-personel-rapor`):
    ```bash
    git checkout -b feature/modül-adi
    ```
