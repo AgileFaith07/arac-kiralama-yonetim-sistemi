@@ -1,4 +1,4 @@
-# 🚗 Araç Kiralama Yönetim Sistemi
+# Araç Kiralama Yönetim Sistemi
 
 ![.NET 8](https://img.shields.io/badge/.NET-8.0-512BD4?style=flat-square&logo=dotnet)
 ![Avalonia UI](https://img.shields.io/badge/Avalonia_UI-11-8B44AC?style=flat-square)
