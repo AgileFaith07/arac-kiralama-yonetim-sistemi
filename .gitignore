@@ -1,0 +1,52 @@
+## .NET / Visual Studio / Rider / VS Code
+bin/
+obj/
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.nupkg
+*.snupkg
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+*.log
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## Yerel SQLite çalışma veritabanları (her ortamda kodla otomatik oluşur)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+## Kullanıcı tarafından sonradan yüklenen çalışma zamanı araç fotoğrafları
+## (Örnek araç görselleri Assets/Vehicles/ altında Git ile paylaşılır)
+Data/Images/*
+!Data/Images/.gitkeep
+
+## Büyük teslimat arşivleri ve video dosyaları (GitHub 100 MB limiti için hariç)
+*.mp4
+*.mkv
+*.mov
+*.avi
+grup5_*.zip
+grup5_*.rar
+
+## İşletim sistemi geçici dosyaları
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
