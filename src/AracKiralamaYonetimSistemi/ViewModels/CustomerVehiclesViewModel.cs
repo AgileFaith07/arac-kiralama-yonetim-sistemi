@@ -20,6 +20,7 @@ public class VehicleCardItem
     public Vehicle Vehicle { get; }
     public IRelayCommand SelectCommand { get; }
     public bool IsAvailable => Vehicle.Status == VehicleStatus.Available;
+    public bool IsUnavailable => !IsAvailable;
     public string ActionButtonText => IsAvailable ? "İncele & Kirala" : "Detayı Gör";
 
     public VehicleCardItem(Vehicle vehicle, Action<Vehicle> onSelect)

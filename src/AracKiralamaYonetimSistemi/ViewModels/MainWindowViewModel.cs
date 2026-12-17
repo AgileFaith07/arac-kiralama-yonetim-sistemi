@@ -20,6 +20,7 @@ public partial class MainWindowViewModel : ViewModelBase
 {
     private readonly IAuthService _authService = new AuthService();
     private readonly IVehicleService _vehicleService = new VehicleService();
+    private readonly IRentalService _rentalService = new TempCustomerRentalService();
     private Action? _pendingConfirmAction;
     private CancellationTokenSource? _notificationCts;
 
@@ -199,20 +200,33 @@ public partial class MainWindowViewModel : ViewModelBase
         IsConfirmDialogOpen = false;
         action?.Invoke();
     }
-
+    
     [RelayCommand]
     private void ConfirmDialogCancel()
     {
         _pendingConfirmAction = null;
         IsConfirmDialogOpen = false;
     }
-
     [RelayCommand]
+    
     private void NavigateCustomerVehicles()
     {
         if (!IsCustomer) return;
         PageTitle = "Araç Listesi ve Filtreleme";
-        CurrentPage = new CustomerVehiclesViewModel(_vehicleService, onOpenDetail: vehicle => ShowNotification($"{vehicle.DisplayName} detay ekranı sıradaki adımda bağlanacak!"));
+        CurrentPage = new CustomerVehiclesViewModel(_vehicleService, OpenCustomerVehicleDetail);
+    }
+
+    /// <summary>Seçilen aracın detay, tarih seçimi ve kiralama talebi oluşturma ekranını açar.</summary>
+    private void OpenCustomerVehicleDetail(Vehicle vehicle)
+    {
+        if (!IsCustomer) return;
+        PageTitle = $"Araç Detay · {vehicle.DisplayName}";
+        CurrentPage = new CustomerVehicleDetailViewModel(
+            vehicle,
+            _rentalService,
+            onGoBack: NavigateCustomerVehicles,
+            onRequestCreated: NavigateCustomerRentals,
+            showNotification: ShowNotification);
     }
 
     [RelayCommand]
@@ -220,7 +234,7 @@ public partial class MainWindowViewModel : ViewModelBase
     {
         if (!IsCustomer) return;
         PageTitle = "Kiralamalarım ve Geçmiş";
-        CurrentPage = new PlaceholderViewModel(PageTitle, "Talep takibi ve beklemedeki talebi iptal etme", "Müşteri");
+        CurrentPage = new CustomerRentalsViewModel(_rentalService, ShowNotification, ShowConfirmation);
     }
 
     [RelayCommand]

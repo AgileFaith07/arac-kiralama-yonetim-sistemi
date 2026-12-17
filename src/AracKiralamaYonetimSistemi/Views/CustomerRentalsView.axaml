@@ -1,0 +1,390 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AracKiralamaYonetimSistemi.ViewModels"
+             xmlns:conv="using:AracKiralamaYonetimSistemi.Converters"
+             x:Class="AracKiralamaYonetimSistemi.Views.CustomerRentalsView"
+             x:DataType="vm:CustomerRentalsViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="Grid.blurred">
+            <Setter Property="Effect" Value="blur(10)" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid>
+        <!-- Arka Plan Ana Liste (Detay Modalı Açılınca Otomatik Bulanıklaşır) -->
+        <Grid Classes.blurred="{Binding IsDetailModalOpen}"
+              Margin="24"
+              RowDefinitions="Auto,Auto,*"
+              RowSpacing="16"
+              MaxWidth="1160">
+            <!-- Üst 4 Özet Kartı -->
+            <Grid Grid.Row="0" ColumnDefinitions="*,*,*,*" ColumnSpacing="14">
+                <Border Grid.Column="0" Classes="card" Padding="18,14">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="TOPLAM TALEP" FontSize="11" FontWeight="Bold" LetterSpacing="0.8" Foreground="{DynamicResource TextSubtleBrush}" />
+                        <TextBlock Text="{Binding TotalCount}" FontSize="26" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Classes="card" Padding="18,14">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="BEKLEMEDE" FontSize="11" FontWeight="Bold" LetterSpacing="0.8" Foreground="{DynamicResource TextSubtleBrush}" />
+                        <TextBlock Text="{Binding PendingCount}" FontSize="26" FontWeight="Bold" Foreground="#F59E0B" />
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Classes="card" Padding="18,14">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="ONAYLI / AKTİF" FontSize="11" FontWeight="Bold" LetterSpacing="0.8" Foreground="{DynamicResource TextSubtleBrush}" />
+                        <TextBlock Text="{Binding ActiveCount}" FontSize="26" FontWeight="Bold" Foreground="#22C55E" />
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="3" Classes="card" Padding="18,14">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="TAMAMLANAN" FontSize="11" FontWeight="Bold" LetterSpacing="0.8" Foreground="{DynamicResource TextSubtleBrush}" />
+                        <TextBlock Text="{Binding CompletedCount}" FontSize="26" FontWeight="Bold" Foreground="#3B82F6" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Filtre ve Yenileme Çubuğu -->
+            <Border Grid.Row="1" Classes="card" Padding="16,12">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="10">
+                        <ComboBox ItemsSource="{Binding StatusFilterOptions}"
+                                  SelectedItem="{Binding SelectedStatusFilter}"
+                                  Width="170" />
+                        <Button Content="Yenile"
+                                Command="{Binding LoadRentalsCommand}"
+                                Classes="secondary"
+                                Padding="14,8" />
+                    </StackPanel>
+
+                    <TextBlock Text="Kiralama Süreçleri ve Geçmişiniz"
+                               FontSize="15"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimaryBrush}"
+                               VerticalAlignment="Center" />
+                </DockPanel>
+            </Border>
+
+            <!-- Sade ve Ferah Kiralama Kartları Listesi -->
+            <Grid Grid.Row="2">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding RentalItems}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:CustomerRentalItem">
+                                <Border Classes="card" Padding="16,14" Margin="0,0,0,12">
+                                    <Grid ColumnDefinitions="138,*,Auto,Auto" ColumnSpacing="18">
+                                        <!-- Araç Küçük Görseli -->
+                                        <Border Grid.Column="0"
+                                                Width="138" Height="88"
+                                                CornerRadius="10"
+                                                ClipToBounds="True"
+                                                Background="{DynamicResource CardSubtleBackgroundBrush}"
+                                                BorderBrush="{DynamicResource CardBorderBrush}"
+                                                BorderThickness="1">
+                                            <Image Source="{Binding ImagePath, Converter={x:Static conv:VehicleImageConverter.Instance}}"
+                                                   Stretch="UniformToFill"
+                                                   RenderOptions.BitmapInterpolationMode="LowQuality" />
+                                        </Border>
+
+                                        <!-- Araç Adı, Durum Rozeti ve Tarih -->
+                                        <StackPanel Grid.Column="1" Spacing="5" VerticalAlignment="Center">
+                                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                                <TextBlock Text="{Binding VehicleTitle}"
+                                                           FontSize="16.5"
+                                                           FontWeight="Bold"
+                                                           Foreground="{DynamicResource TextPrimaryBrush}"
+                                                           VerticalAlignment="Center" />
+
+                                                <Border Background="{Binding Rental.Status, Converter={x:Static conv:StatusConverters.RentalStatusBrush}}"
+                                                        CornerRadius="12"
+                                                        Padding="10,3"
+                                                        VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding Rental.Status, Converter={x:Static conv:StatusConverters.RentalStatusText}}"
+                                                               Foreground="White"
+                                                               FontSize="11"
+                                                               FontWeight="SemiBold" />
+                                                </Border>
+
+                                                <Border Background="#DC2626"
+                                                        CornerRadius="10"
+                                                        Padding="9,3"
+                                                        VerticalAlignment="Center"
+                                                        IsVisible="{Binding IsOverdue}">
+                                                    <TextBlock Text="GECİKMİŞ"
+                                                               Foreground="White"
+                                                               FontSize="10.5"
+                                                               FontWeight="Bold" />
+                                                </Border>
+                                            </StackPanel>
+
+                                            <TextBlock Text="{Binding PlateNumber}"
+                                                       FontSize="12"
+                                                       Foreground="{DynamicResource TextSubtleBrush}" />
+
+                                            <TextBlock Text="{Binding DateRangeText}"
+                                                       FontSize="13.5"
+                                                       FontWeight="Medium"
+                                                       Foreground="{DynamicResource TextSecondaryBrush}" />
+                                        </StackPanel>
+
+                                        <!-- Tutar Özeti -->
+                                        <StackPanel Grid.Column="2" Spacing="2" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                            <TextBlock Text="{Binding TotalPriceText}"
+                                                       FontSize="19"
+                                                       FontWeight="Bold"
+                                                       Foreground="{Binding PriceBrush}"
+                                                       TextDecorations="{Binding PriceDecorations}"
+                                                       HorizontalAlignment="Right" />
+                                            <TextBlock Text="{Binding DailyRateText}"
+                                                       FontSize="11.5"
+                                                       Foreground="{DynamicResource TextMutedBrush}"
+                                                       HorizontalAlignment="Right" />
+                                            <TextBlock Text="{Binding LateFeeText}"
+                                                       FontSize="11.5"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="#EF4444"
+                                                       HorizontalAlignment="Right"
+                                                       IsVisible="{Binding HasLateFee}" />
+                                        </StackPanel>
+
+                                        <!-- Aksiyon Butonları -->
+                                        <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                            <Button Content="Detayı Gör"
+                                                    Command="{Binding OpenDetailCommand}"
+                                                    Classes="secondary"
+                                                    Padding="14,9" />
+                                            <Button Content="İptal Et"
+                                                    Command="{Binding CancelCommand}"
+                                                    Classes="danger"
+                                                    Padding="14,9"
+                                                    IsVisible="{Binding CanCancel}" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <!-- Boş Liste Kartı -->
+                <Border Classes="card"
+                        IsVisible="{Binding IsEmpty}"
+                        MaxWidth="400"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center">
+                    <StackPanel Spacing="8" HorizontalAlignment="Center">
+                        <TextBlock Text="Gösterilecek kiralama kaydı yok"
+                                   FontSize="16"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}"
+                                   HorizontalAlignment="Center" />
+                        <TextBlock Text="Araç Listesi ekranından dilediğiniz aracı seçip kiralama talebi oluşturabilirsiniz."
+                                   FontSize="13"
+                                   Foreground="{DynamicResource TextMutedBrush}"
+                                   TextWrapping="Wrap"
+                                   TextAlignment="Center" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!-- Öne Gelen Kiralama ve Süreç Detay Modalı (Arkası Blur'lu Overlay) -->
+        <Border Background="#77000000"
+                IsVisible="{Binding IsDetailModalOpen}">
+            <Border Classes="card-elevated"
+                    Width="680"
+                    MaxHeight="660"
+                    Padding="0"
+                    ClipToBounds="True"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <!-- Üst Banner: Büyük Araç Fotoğrafı ve Kapat Butonu -->
+                        <Grid Height="210" Background="{DynamicResource CardSubtleBackgroundBrush}">
+                            <Image Source="{Binding SelectedDetailItem.DetailImage}" Stretch="UniformToFill" />
+
+                            <Border Background="{Binding SelectedDetailItem.Rental.Status, Converter={x:Static conv:StatusConverters.RentalStatusBrush}}"
+                                    CornerRadius="12"
+                                    Padding="12,5"
+                                    Margin="16"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Top">
+                                <TextBlock Text="{Binding SelectedDetailItem.Rental.Status, Converter={x:Static conv:StatusConverters.RentalStatusText}}"
+                                           Foreground="White"
+                                           FontSize="12"
+                                           FontWeight="SemiBold" />
+                            </Border>
+
+                            <Button Content="✕"
+                                    Command="{Binding CloseDetailModalCommand}"
+                                    Background="#AA0F172A"
+                                    Foreground="White"
+                                    CornerRadius="16"
+                                    Width="32" Height="32"
+                                    HorizontalContentAlignment="Center"
+                                    VerticalContentAlignment="Center"
+                                    Margin="14"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Top"
+                                    Cursor="Hand" />
+                        </Grid>
+
+                        <StackPanel Margin="26,22" Spacing="18">
+                            <!-- Araç Başlık ve Özellikler -->
+                            <DockPanel>
+                                <StackPanel DockPanel.Dock="Right" HorizontalAlignment="Right">
+                                    <TextBlock Text="{Binding SelectedDetailItem.TotalPriceText}"
+                                               FontSize="22"
+                                               FontWeight="Bold"
+                                               Foreground="{Binding SelectedDetailItem.PriceBrush}"
+                                               TextDecorations="{Binding SelectedDetailItem.PriceDecorations}"
+                                               HorizontalAlignment="Right" />
+                                    <TextBlock Text="{Binding SelectedDetailItem.DailyRateText}"
+                                               FontSize="12"
+                                               Foreground="{DynamicResource TextMutedBrush}"
+                                               HorizontalAlignment="Right" />
+                                    <TextBlock Text="{Binding SelectedDetailItem.LateFeeText}"
+                                               FontSize="12"
+                                               FontWeight="SemiBold"
+                                               Foreground="#EF4444"
+                                               HorizontalAlignment="Right"
+                                               IsVisible="{Binding SelectedDetailItem.HasLateFee}" />
+                                </StackPanel>
+
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="{Binding SelectedDetailItem.VehicleTitle}"
+                                               FontSize="22"
+                                               FontWeight="Bold"
+                                               Foreground="{DynamicResource TextPrimaryBrush}" />
+                                    <TextBlock Text="{Binding SelectedDetailItem.PlateNumber}"
+                                               FontSize="13.5"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource AccentTextBrush}" />
+                                    <TextBlock Text="{Binding SelectedDetailItem.VehicleSpecsSummary}"
+                                               FontSize="12.5"
+                                               Foreground="{DynamicResource TextMutedBrush}" />
+                                </StackPanel>
+                            </DockPanel>
+
+                            <!-- 4 Adımlı Süreç Takip Çubuğu (Stepper) veya İptal/Red Bilgisi -->
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="KİRALAMA SÜRECİ" FontSize="11" FontWeight="Bold" LetterSpacing="1" Foreground="{DynamicResource TextSubtleBrush}" />
+
+                                <Border Background="{DynamicResource CardSubtleBackgroundBrush}"
+                                        BorderBrush="{DynamicResource CardBorderBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="12"
+                                        Padding="20,16"
+                                        IsVisible="{Binding SelectedDetailItem.IsFlowActive}">
+                                    <Grid ColumnDefinitions="Auto,*,Auto,*,Auto,*,Auto">
+                                        <StackPanel Grid.Column="0" Spacing="6" HorizontalAlignment="Center">
+                                            <Border Width="32" Height="32" CornerRadius="16" Background="{Binding SelectedDetailItem.Step1Brush}" HorizontalAlignment="Center">
+                                                <TextBlock Text="{Binding SelectedDetailItem.Step1Glyph}" Foreground="White" FontSize="13" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            </Border>
+                                            <TextBlock Text="Beklemede" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" />
+                                        </StackPanel>
+
+                                        <Border Grid.Column="1" Height="3" CornerRadius="2" Background="{Binding SelectedDetailItem.Line12Brush}" VerticalAlignment="Top" Margin="6,14,6,0" />
+
+                                        <StackPanel Grid.Column="2" Spacing="6" HorizontalAlignment="Center">
+                                            <Border Width="32" Height="32" CornerRadius="16" Background="{Binding SelectedDetailItem.Step2Brush}" HorizontalAlignment="Center">
+                                                <TextBlock Text="{Binding SelectedDetailItem.Step2Glyph}" Foreground="White" FontSize="13" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            </Border>
+                                            <TextBlock Text="Onaylandı" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" />
+                                        </StackPanel>
+
+                                        <Border Grid.Column="3" Height="3" CornerRadius="2" Background="{Binding SelectedDetailItem.Line23Brush}" VerticalAlignment="Top" Margin="6,14,6,0" />
+
+                                        <StackPanel Grid.Column="4" Spacing="6" HorizontalAlignment="Center">
+                                            <Border Width="32" Height="32" CornerRadius="16" Background="{Binding SelectedDetailItem.Step3Brush}" HorizontalAlignment="Center">
+                                                <TextBlock Text="{Binding SelectedDetailItem.Step3Glyph}" Foreground="White" FontSize="13" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            </Border>
+                                            <TextBlock Text="Kiralandı" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" />
+                                        </StackPanel>
+
+                                        <Border Grid.Column="5" Height="3" CornerRadius="2" Background="{Binding SelectedDetailItem.Line34Brush}" VerticalAlignment="Top" Margin="6,14,6,0" />
+
+                                        <StackPanel Grid.Column="6" Spacing="6" HorizontalAlignment="Center">
+                                            <Border Width="32" Height="32" CornerRadius="16" Background="{Binding SelectedDetailItem.Step4Brush}" HorizontalAlignment="Center">
+                                                <TextBlock Text="{Binding SelectedDetailItem.Step4Glyph}" Foreground="White" FontSize="13" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            </Border>
+                                            <TextBlock Text="İade Edildi" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+
+                                <Border Background="{DynamicResource CardSubtleBackgroundBrush}"
+                                        BorderBrush="{DynamicResource CardBorderBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="10"
+                                        Padding="14,12"
+                                        IsVisible="{Binding SelectedDetailItem.IsClosedWithoutRental}">
+                                    <TextBlock Text="{Binding SelectedDetailItem.ClosedInfoText}"
+                                               FontSize="13"
+                                               Foreground="{DynamicResource TextMutedBrush}"
+                                               TextWrapping="Wrap" />
+                                </Border>
+                            </StackPanel>
+
+                            <!-- Gecikme Uyarısı (Varsa) -->
+                            <Border Background="#DC2626"
+                                    CornerRadius="10"
+                                    Padding="14,10"
+                                    IsVisible="{Binding SelectedDetailItem.IsOverdue}">
+                                <TextBlock Text="{Binding SelectedDetailItem.OverdueWarningText}"
+                                           Foreground="White"
+                                           FontSize="13"
+                                           FontWeight="SemiBold" />
+                            </Border>
+
+                            <!-- Tarih ve Teslim/İade Kayıt Bilgileri -->
+                            <Border Background="{DynamicResource CardSubtleBackgroundBrush}"
+                                    BorderBrush="{DynamicResource CardBorderBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="12"
+                                    Padding="16">
+                                <StackPanel Spacing="8">
+                                    <TextBlock Text="{Binding SelectedDetailItem.DateRangeText}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                    <TextBlock Text="{Binding SelectedDetailItem.CreatedAtText}" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" />
+
+                                    <Border Height="1" Background="{DynamicResource DividerBrush}" Margin="0,4" IsVisible="{Binding SelectedDetailItem.HasHandoverRecords}" />
+
+                                    <TextBlock Text="{Binding SelectedDetailItem.PickupSummaryText}"
+                                               FontSize="12.5"
+                                               Foreground="{DynamicResource TextSecondaryBrush}"
+                                               TextWrapping="Wrap"
+                                               IsVisible="{Binding SelectedDetailItem.HasPickupRecord}" />
+
+                                    <TextBlock Text="{Binding SelectedDetailItem.ReturnSummaryText}"
+                                               FontSize="12.5"
+                                               Foreground="{DynamicResource TextSecondaryBrush}"
+                                               TextWrapping="Wrap"
+                                               IsVisible="{Binding SelectedDetailItem.HasReturnRecord}" />
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Alt Butonlar -->
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+                                <Button Content="Talebi İptal Et"
+                                        Command="{Binding SelectedDetailItem.CancelCommand}"
+                                        Classes="danger"
+                                        Padding="16,10"
+                                        IsVisible="{Binding SelectedDetailItem.CanCancel}" />
+                                <Button Content="Kapat"
+                                        Command="{Binding CloseDetailModalCommand}"
+                                        Classes="primary"
+                                        Padding="20,10" />
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Border>
+    </Grid>
+</UserControl>

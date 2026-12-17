@@ -59,9 +59,9 @@
 ## Faz 2 · İkinci Dikey Dilimler *(Paralel %50 / %50)*
 
 ### 🟦 Enes Karaküp (Müşteri Deneyimi)
-- [ ] **Ekran 3:** Müşteri — Araç Listesi (Marka, Model, Kategori, Yakıt, Vites, Günlük Ücret filtresi + hızlı arama + temizle)
-- [ ] **Ekran 4:** Müşteri — Araç Detay & Kiralama Talebi (fotoğraf, özellikler, canlı gün/ücret hesabı, talep oluşturma)
-- [ ] **Ekran 5:** Müşteri — Kiralama Takip & Geçmiş (durum rozetleri, gecikme uyarısı, sadece *Beklemede* iptal)
+- [x] **Ekran 3:** Müşteri — Araç Listesi (Marka, Model, Kategori, Yakıt, Vites, Günlük Ücret filtresi + hızlı arama + temizle)
+- [x] **Ekran 4:** Müşteri — Araç Detay & Kiralama Talebi (fotoğraf, özellikler, canlı gün/ücret hesabı, talep oluşturma)
+- [x] **Ekran 5:** Müşteri — Kiralama Takip & Geçmiş (durum rozetleri, gecikme uyarısı, sadece *Beklemede* iptal)
 
 ### 🟩 Harun Berke Öztürk (Günlük Özet · Kullanıcılar · Raporlar)
 - [ ] **Ekran 3:** Personel — Günlük İşlem Özeti (bugün teslim edilen, iade edilen, teslimi beklenen, iadesi geciken)
