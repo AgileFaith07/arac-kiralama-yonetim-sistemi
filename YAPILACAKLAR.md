@@ -5,7 +5,8 @@
 **Proje Özeti ve Kurallar:** 👉 [README.md](./README.md)
 
 > [!TIP]
-> **Takip Kuralı:** Bir görevi tamamladığınızda `[ ]` kutusunu `[x]` yapın. Merge çakışması yaşamamak için bu dosyadaki güncellemeleri yalnızca `dev` dalında yapmanız önerilir.
+> - **Takip Kuralı:** Bir görevi tamamladığınızda `[ ]` kutusunu `[x]` yapın. Merge çakışması yaşamamak için bu dosyadaki güncellemeleri yalnızca `dev` dalında yapmanız önerilir.
+> - **Kodlama ve Yorum Standardı:** Oluşturulan her sınıf, arayüz ve kritik iş kuralı metodunun üstüne `/// <summary>` ile 1–2 cümlelik kısa Türkçe görev özeti eklenir. `Id` veya `Brand` gibi amacı zaten açık olan satırlar için gereksiz yorum eklenmez.
 
 ---
 
@@ -28,12 +29,12 @@
 - [x] GitHub üzerinde **Private** depo açıldı ve `main` / `dev` dalları oluşturuldu
 - [x] `.gitignore`, `README.md` ve `YAPILACAKLAR.md` hazırlandı
 - [ ] Harun GitHub Collaborator olarak eklendi ve daveti kabul etti
-- [ ] `.NET 8` + `Avalonia UI 11` MVVM solution oluşturuldu (`src/AracKiralamaYonetimSistemi`)
-- [ ] NuGet paketleri kuruldu (`Avalonia.Desktop`, `Fluent`, `DataGrid`, `CommunityToolkit.Mvvm`, `EF Core SQLite`)
-- [ ] `LiveChartsCore.SkiaSharpView.Avalonia` paketi eklendi ve derleme testi geçti
-- [ ] 4 tablo modeli (`User`, `Vehicle`, `Rental`, `RentalHandover`) ve Enum'lar tanımlandı
-- [ ] `AppDbContext` kuruldu (göreceli SQLite yolu, Unique plaka/e-posta ve FK ilişkileri)
-- [ ] 5 ortak servis arayüzü (`IAuthService`, `IVehicleService`, `IRentalService`, `IUserManagementService`, `IReportService`) tanımlandı
+- [x] `.NET 8` + `Avalonia UI 11` MVVM solution oluşturuldu (`src/AracKiralamaYonetimSistemi`)
+- [x] NuGet paketleri kuruldu (`Avalonia.Desktop`, `Fluent`, `DataGrid`, `CommunityToolkit.Mvvm`, `EF Core SQLite`)
+- [x] `LiveChartsCore.SkiaSharpView.Avalonia` paketi eklendi ve derleme testi geçti
+- [x] 4 tablo modeli (`User`, `Vehicle`, `Rental`, `RentalHandover`) ve Enum'lar tanımlandı
+- [x] `AppDbContext` kuruldu (göreceli SQLite yolu, Unique plaka/e-posta ve FK ilişkileri)
+- [x] 5 ortak servis arayüzü (`IAuthService`, `IVehicleService`, `IRentalService`, `IUserManagementService`, `IReportService`) tanımlandı
 - [ ] `MainWindow` rol bazlı sol menü, bildirim banner'ı ve onay diyaloğu iskeleti oluşturuldu
 
 ---

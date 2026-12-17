@@ -2,6 +2,9 @@ using System;
 
 namespace AracKiralamaYonetimSistemi.Models;
 
+/// <summary>
+/// Araç teslim ve iade işlemlerinde personel tarafından kaydedilen tarih, kilometre ve hasar bilgisini tutar.
+/// </summary>
 public class RentalHandover
 {
     public int Id { get; set; }

@@ -4,6 +4,9 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AracKiralamaYonetimSistemi.Models;
 
+/// <summary>
+/// Filodaki kiralanabilir araçların teknik özelliklerini, ücretini ve bakım durumunu tutan model.
+/// </summary>
 public class Vehicle
 {
     public int Id { get; set; }

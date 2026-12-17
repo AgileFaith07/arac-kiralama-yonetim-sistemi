@@ -4,6 +4,9 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AracKiralamaYonetimSistemi.Models;
 
+/// <summary>
+/// Müşterinin oluşturduğu kiralama talebini, rezervasyon anındaki günlük ücreti ve süreç durumunu tutar.
+/// </summary>
 public class Rental
 {
     public int Id { get; set; }
@@ -30,12 +33,21 @@ public class Rental
 
     public ICollection<RentalHandover> Handovers { get; set; } = new List<RentalHandover>();
 
+    /// <summary>
+    /// Planlanan bitiş tarihi geçmiş ancak henüz iade edilmemiş aktif kiralamaları tespit eder.
+    /// </summary>
     [NotMapped]
     public bool IsOverdue => Status == RentalStatus.Rented && EndDate.Date < DateTime.Today;
 
+    /// <summary>
+    /// Aktif gecikmeli kiralamada planlanan iade tarihinden bugüne kadar geçen gün sayısını hesaplar.
+    /// </summary>
     [NotMapped]
     public int OverdueDays => IsOverdue ? (DateTime.Today - EndDate.Date).Days : 0;
 
+    /// <summary>
+    /// Geciken gün sayısı ile rezervasyon günlük ücretini çarparak tahmini gecikme ücretini hesaplar.
+    /// </summary>
     [NotMapped]
     public decimal EstimatedLateFee => OverdueDays * DailyRateSnapshot;
 }

@@ -3,6 +3,9 @@ using System.Collections.Generic;
 
 namespace AracKiralamaYonetimSistemi.Models;
 
+/// <summary>
+/// Müşteri, araç kiralama personeli ve yönetici hesaplarını temsil eden kullanıcı modeli.
+/// </summary>
 public class User
 {
     public int Id { get; set; }

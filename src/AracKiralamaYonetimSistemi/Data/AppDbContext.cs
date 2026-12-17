@@ -5,6 +5,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace AracKiralamaYonetimSistemi.Data;
 
+/// <summary>
+/// EF Core üzerinden SQLite veritabanı bağlantısını, 4 temel tabloyu ve kısıt/ilişki kurallarını yönetir.
+/// </summary>
 public class AppDbContext : DbContext
 {
     public DbSet<User> Users => Set<User>();
@@ -12,6 +15,9 @@ public class AppDbContext : DbContext
     public DbSet<Rental> Rentals => Set<Rental>();
     public DbSet<RentalHandover> RentalHandovers => Set<RentalHandover>();
 
+    /// <summary>
+    /// Taşınabilirlik için çalışma dizini altında göreceli SQLite veritabanı yolunu üretir.
+    /// </summary>
     public static string DatabasePath
     {
         get
