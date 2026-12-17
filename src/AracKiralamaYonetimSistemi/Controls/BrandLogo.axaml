@@ -1,0 +1,64 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AracKiralamaYonetimSistemi.Controls.BrandLogo">
+
+    <UserControl.Resources>
+        <LinearGradientBrush x:Key="BrandLogoStroke" StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Color="#FDBA74" Offset="0" />
+            <GradientStop Color="#F97316" Offset="0.5" />
+            <GradientStop Color="#EA580C" Offset="1" />
+        </LinearGradientBrush>
+    </UserControl.Resources>
+
+    <Viewbox Stretch="Uniform">
+        <Canvas Width="100" Height="100">
+            <!-- Konum Pini Üst Kemer -->
+            <Path Data="M 24,41 C 24,18 35,9 50,9 C 65,9 76,18 76,41"
+                  Stroke="{StaticResource BrandLogoStroke}"
+                  StrokeThickness="6.5"
+                  StrokeLineCap="Round" />
+
+            <!-- Konum Pini Alt Uç -->
+            <Path Data="M 32,71 L 50,92 L 68,71"
+                  Stroke="{StaticResource BrandLogoStroke}"
+                  StrokeThickness="6.5"
+                  StrokeLineCap="Round"
+                  StrokeJoin="Round" />
+
+            <!-- Spor Coupe Üst Gövde ve Silüet -->
+            <Path Data="M 15,59 L 11,50 L 15,45 C 24,43 32,34 47,34 C 58,34 65,39 73,43 C 81,45 87,47 89,53 L 87,59 L 80,59"
+                  Stroke="{StaticResource BrandLogoStroke}"
+                  StrokeThickness="4"
+                  StrokeLineCap="Round"
+                  StrokeJoin="Round" />
+
+            <!-- Alt Şasi Çizgisi -->
+            <Path Data="M 36,59 L 61,59"
+                  Stroke="{StaticResource BrandLogoStroke}"
+                  StrokeThickness="4"
+                  StrokeLineCap="Round" />
+
+            <!-- Yan Cam Hattı -->
+            <Path Data="M 31,44 C 37,38 47,37.5 56,39.5 L 63,44.5 L 31,44 Z"
+                  Stroke="{StaticResource BrandLogoStroke}"
+                  StrokeThickness="2.6"
+                  StrokeJoin="Round" />
+
+            <!-- Kapı Dinamik Çizgisi -->
+            <Path Data="M 37,51.5 C 46,54 55,53.5 62,50.5"
+                  Stroke="{StaticResource BrandLogoStroke}"
+                  StrokeThickness="2.4"
+                  StrokeLineCap="Round" />
+
+            <!-- Arka ve Ön Tekerlekler -->
+            <Ellipse Canvas.Left="19" Canvas.Top="50.5" Width="17" Height="17"
+                     Stroke="{StaticResource BrandLogoStroke}"
+                     StrokeThickness="4"
+                     Fill="Transparent" />
+            <Ellipse Canvas.Left="62" Canvas.Top="50.5" Width="17" Height="17"
+                     Stroke="{StaticResource BrandLogoStroke}"
+                     StrokeThickness="4"
+                     Fill="Transparent" />
+        </Canvas>
+    </Viewbox>
+</UserControl>

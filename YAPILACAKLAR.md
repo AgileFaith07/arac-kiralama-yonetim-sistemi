@@ -42,11 +42,11 @@
 ## Faz 1 · İlk Dikey Dilimler *(Paralel %50 / %50)*
 
 ### 🟦 Enes (Tema · Kimlik Doğrulama · Araç Filosu)
-- [ ] Ortak Fluent tema, renk paleti ve durum rozeti dönüştürücüleri (`Styles/AppStyles.axaml`, `Converters/`)
+- [x] Ortak Fluent tema, renk paleti ve durum rozeti dönüştürücüleri (`Styles/AppStyles.axaml`, `Converters/`)
 - [ ] 8–10 adet örnek araç fotoğrafının `Assets/Vehicles/` klasörüne eklenmesi
-- [ ] `ValidationHelper` yazıldı (zorunlu alan, e-posta, parola güçlülüğü, plaka/ücret — birebir hata mesajları)
-- [ ] `AuthService` (PBKDF2 şifre hashleme, giriş/kayıt) ve `SessionService` tamamlandı
-- [ ] **Ekran 1:** Giriş ve Kayıt ekranları (XAML + ViewModel)
+- [x] `ValidationHelper` yazıldı (zorunlu alan, e-posta, parola güçlülüğü, plaka/ücret — birebir hata mesajları)
+- [x] `AuthService` (PBKDF2 şifre hashleme, giriş/kayıt) ve `SessionService` tamamlandı
+- [x] **Ekran 1:** Giriş ve Kayıt ekranları (XAML + ViewModel)
 - [ ] `ImageStorageService` yazıldı (fotoğrafı yerel `Data/Images/` klasörüne kopyalama)
 - [ ] `VehicleService` tamamlandı (CRUD, benzersiz plaka, pozitif ücret, bakım/pasifleştirme kuralları)
 - [ ] **Ekran 2:** Yönetici — Araç Filosu Yönetimi (10 alanlı form + fotoğraf seçici + bakım/pasif)
