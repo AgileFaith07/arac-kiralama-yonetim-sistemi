@@ -233,6 +233,16 @@ dotnet build
 dotnet run --project src/AracKiralamaYonetimSistemi
 ```
 
+### Varsayılan Test (Demo) Hesapları
+İlk açılışta `DbInitializer` tarafından aşağıdaki 4 hesap otomatik oluşturulur *(tüm parolalar parola güçlülüğü kuralına uygundur)*:
+
+| Rol | Ad Soyad | E-posta | Parola |
+| :--- | :--- | :--- | :--- |
+| **Yönetici** | Sistem Yöneticisi | `admin@arackiralama.com` | `Admin123!` |
+| **Personel** | Ahmet Yılmaz | `personel@arackiralama.com` | `Personel123!` |
+| **Müşteri 1** | Zeynep Demir | `zeynep@arackiralama.com` | `Musteri123!` |
+| **Müşteri 2** | Mehmet Kaya | `mehmet@arackiralama.com` | `Musteri123!` |
+
 > [!WARNING]
 > Çakışmayı önlemek için yerel `.db` dosyalarını kesinlikle commit'lemeyin (`.gitignore` otomatik gizler) ve `YAPILACAKLAR.md` tik güncellemelerini yalnızca kendi PR'ınızla veya doğrudan güncel `main` üzerinde yapın.
 
