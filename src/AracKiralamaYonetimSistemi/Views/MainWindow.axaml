@@ -3,18 +3,174 @@
         xmlns:vm="using:AracKiralamaYonetimSistemi.ViewModels"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d" d:DesignWidth="1240" d:DesignHeight="760"
         x:Class="AracKiralamaYonetimSistemi.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
         Icon="/Assets/avalonia-logo.ico"
-        Title="AracKiralamaYonetimSistemi">
+        Title="Araç Kiralama Yönetim Sistemi — Grup 5"
+        Width="1240" Height="760"
+        MinWidth="960" MinHeight="620"
+        WindowStartupLocation="CenterScreen"
+        Background="#0B1120">
 
     <Design.DataContext>
-        <!-- This only sets the DataContext for the previewer in an IDE,
-             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
-        <vm:MainWindowViewModel/>
+        <vm:MainWindowViewModel />
     </Design.DataContext>
 
-    <TextBlock Text="{Binding Greeting}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    <Grid>
+        <!-- Ana 2 Sütunlu Yerleşim (Sol Rol Menüsü + Sağ İçerik Alanı) -->
+        <Grid ColumnDefinitions="Auto,*">
+            <!-- Sol Menü (Yalnızca Giriş Yapıldığında Görünür) -->
+            <Border Grid.Column="0"
+                    Width="250"
+                    Background="#0F172A"
+                    BorderBrush="#1E293B"
+                    BorderThickness="0,0,1,0"
+                    Padding="16,20"
+                    IsVisible="{Binding IsLoggedIn}">
+                <DockPanel>
+                    <!-- Marka Başlığı -->
+                    <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="4,0,4,24">
+                        <TextBlock Text="🚗 Araç Kiralama"
+                                   FontSize="19"
+                                   FontWeight="Bold"
+                                   Foreground="White" />
+                        <TextBlock Text="Yönetim Sistemi · Grup 5"
+                                   FontSize="12"
+                                   Foreground="#94A3B8" />
+                    </StackPanel>
 
+                    <!-- Alt Kullanıcı Kartı ve Çıkış -->
+                    <Border DockPanel.Dock="Bottom"
+                            Background="#1E293B"
+                            CornerRadius="10"
+                            Padding="12">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="{Binding CurrentUserName}"
+                                       FontWeight="SemiBold"
+                                       Foreground="White"
+                                       TextTrimming="CharacterEllipsis" />
+                            <TextBlock Text="{Binding CurrentRoleDisplay}"
+                                       FontSize="12"
+                                       Foreground="#38BDF8" />
+                            <Button Content="Çıkış Yap"
+                                    Command="{Binding RequestLogoutCommand}"
+                                    HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Center"
+                                    Background="#7F1D1D"
+                                    Foreground="White"
+                                    CornerRadius="6"
+                                    Margin="0,4,0,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Rol Bazlı Navigasyon Butonları -->
+                    <StackPanel Spacing="6">
+                        <!-- Müşteri Menüsü -->
+                        <StackPanel Spacing="6" IsVisible="{Binding IsCustomer}">
+                            <TextBlock Text="MÜŞTERİ PANELİ" FontSize="11" FontWeight="SemiBold" Foreground="#64748B" Margin="8,0,0,4" />
+                            <Button Content="Araç Listesi" Command="{Binding NavigateCustomerVehiclesCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="12,10" CornerRadius="8" />
+                            <Button Content="Kiralamalarım" Command="{Binding NavigateCustomerRentalsCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="12,10" CornerRadius="8" />
+                        </StackPanel>
+
+                        <!-- Personel Menüsü -->
+                        <StackPanel Spacing="6" IsVisible="{Binding IsStaff}">
+                            <TextBlock Text="PERSONEL PANELİ" FontSize="11" FontWeight="SemiBold" Foreground="#64748B" Margin="8,0,0,4" />
+                            <Button Content="Kiralama Talepleri" Command="{Binding NavigateStaffRequestsCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="12,10" CornerRadius="8" />
+                            <Button Content="Teslim ve İade" Command="{Binding NavigateStaffHandoverCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="12,10" CornerRadius="8" />
+                            <Button Content="Günlük İşlem Özeti" Command="{Binding NavigateStaffDailySummaryCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="12,10" CornerRadius="8" />
+                        </StackPanel>
+
+                        <!-- Yönetici Menüsü -->
+                        <StackPanel Spacing="6" IsVisible="{Binding IsAdmin}">
+                            <TextBlock Text="YÖNETİCİ PANELİ" FontSize="11" FontWeight="SemiBold" Foreground="#64748B" Margin="8,0,0,4" />
+                            <Button Content="Araç Filosu" Command="{Binding NavigateAdminFleetCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="12,10" CornerRadius="8" />
+                            <Button Content="Kullanıcı Yönetimi" Command="{Binding NavigateAdminUsersCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="12,10" CornerRadius="8" />
+                            <Button Content="Raporlar ve Analizler" Command="{Binding NavigateAdminReportsCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="12,10" CornerRadius="8" />
+                        </StackPanel>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- Sağ Ana Alan -->
+            <Grid Grid.Column="1" RowDefinitions="Auto,Auto,*">
+                <!-- Üst Başlık Çubuğu -->
+                <Border Grid.Row="0"
+                        Background="#0F172A"
+                        BorderBrush="#1E293B"
+                        BorderThickness="0,0,0,1"
+                        Padding="24,16">
+                    <TextBlock Text="{Binding PageTitle}"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               Foreground="White" />
+                </Border>
+
+                <!-- Üst Bildirim Banner'ı -->
+                <Border Grid.Row="1"
+                        Background="{Binding NotificationBackground}"
+                        Padding="18,10"
+                        IsVisible="{Binding IsNotificationVisible}">
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right"
+                                Content="✕"
+                                Command="{Binding DismissNotificationCommand}"
+                                Background="Transparent"
+                                Foreground="White"
+                                BorderThickness="0"
+                                Padding="8,2" />
+                        <TextBlock Text="{Binding NotificationMessage}"
+                                   Foreground="White"
+                                   FontWeight="Medium"
+                                   VerticalAlignment="Center"
+                                   TextWrapping="Wrap" />
+                    </DockPanel>
+                </Border>
+
+                <!-- Dinamik Ekran İçeriği -->
+                <ContentControl Grid.Row="2"
+                                Content="{Binding CurrentPage}"
+                                Margin="24" />
+            </Grid>
+        </Grid>
+
+        <!-- Ortak Onay Diyaloğu (Modal Overlay) -->
+        <Border Background="#99000000"
+                IsVisible="{Binding IsConfirmDialogOpen}">
+            <Border Background="#1E293B"
+                    BorderBrush="#334155"
+                    BorderThickness="1"
+                    CornerRadius="12"
+                    Padding="24"
+                    Width="420"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+                <StackPanel Spacing="14">
+                    <TextBlock Text="{Binding ConfirmTitle}"
+                               FontSize="18"
+                               FontWeight="Bold"
+                               Foreground="White" />
+                    <TextBlock Text="{Binding ConfirmMessage}"
+                               FontSize="14"
+                               Foreground="#CBD5E1"
+                               TextWrapping="Wrap" />
+                    <StackPanel Orientation="Horizontal"
+                                HorizontalAlignment="Right"
+                                Spacing="10"
+                                Margin="0,8,0,0">
+                        <Button Content="Vazgeç"
+                                Command="{Binding ConfirmDialogCancelCommand}"
+                                Padding="16,8"
+                                CornerRadius="6" />
+                        <Button Content="Onayla"
+                                Command="{Binding ConfirmDialogAcceptCommand}"
+                                Background="#2563EB"
+                                Foreground="White"
+                                Padding="16,8"
+                                CornerRadius="6" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Border>
+    </Grid>
 </Window>

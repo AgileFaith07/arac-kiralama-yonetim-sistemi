@@ -1,6 +1,217 @@
-﻿namespace AracKiralamaYonetimSistemi.ViewModels;
+﻿using System;
+using Avalonia.Media;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using AracKiralamaYonetimSistemi.Models;
+using AracKiralamaYonetimSistemi.Services;
 
+namespace AracKiralamaYonetimSistemi.ViewModels;
+
+/// <summary>
+/// Ana pencere çerçevesini, rol bazlı sol menü görünürlüğünü, bildirim şeridini ve onay diyaloğunu yönetir.
+/// </summary>
 public partial class MainWindowViewModel : ViewModelBase
 {
-    public string Greeting { get; } = "Welcome to Avalonia!";
+    private Action? _pendingConfirmAction;
+
+    [ObservableProperty]
+    private ViewModelBase? _currentPage;
+
+    [ObservableProperty]
+    private string _pageTitle = "Araç Kiralama Yönetim Sistemi";
+
+    [ObservableProperty]
+    private bool _isLoggedIn;
+
+    [ObservableProperty]
+    private bool _isCustomer;
+
+    [ObservableProperty]
+    private bool _isStaff;
+
+    [ObservableProperty]
+    private bool _isAdmin;
+
+    [ObservableProperty]
+    private string _currentUserName = string.Empty;
+
+    [ObservableProperty]
+    private string _currentRoleDisplay = string.Empty;
+
+    [ObservableProperty]
+    private bool _isNotificationVisible;
+
+    [ObservableProperty]
+    private string _notificationMessage = string.Empty;
+
+    [ObservableProperty]
+    private IBrush _notificationBackground = SolidColorBrush.Parse("#2563EB");
+
+    [ObservableProperty]
+    private bool _isConfirmDialogOpen;
+
+    [ObservableProperty]
+    private string _confirmTitle = string.Empty;
+
+    [ObservableProperty]
+    private string _confirmMessage = string.Empty;
+
+    public MainWindowViewModel()
+    {
+        SessionService.Instance.SessionChanged += RefreshSessionState;
+        RefreshSessionState();
+    }
+
+    /// <summary>Aktif oturumdaki kullanıcı rolüne göre sol menü yetkilerini ve başlangıç ekranını günceller.</summary>
+    public void RefreshSessionState()
+    {
+        var user = SessionService.Instance.CurrentUser;
+        IsLoggedIn = user is not null;
+        IsCustomer = user?.Role == UserRole.Customer;
+        IsStaff = user?.Role == UserRole.Staff;
+        IsAdmin = user?.Role == UserRole.Admin;
+
+        CurrentUserName = user?.FullName ?? string.Empty;
+        CurrentRoleDisplay = user?.Role switch
+        {
+            UserRole.Customer => "Müşteri",
+            UserRole.Staff => "Araç Kiralama Personeli",
+            UserRole.Admin => "Yönetici",
+            _ => string.Empty
+        };
+
+        if (!IsLoggedIn)
+        {
+            PageTitle = "Giriş ve Kayıt";
+            CurrentPage = new PlaceholderViewModel(
+                "Araç Kiralama Yönetim Sistemi",
+                "Ortak MainWindow çerçevesi hazır! Faz 1'de Giriş & Kayıt ekranı doğrudan buraya bağlanacaktır.",
+                "Grup 5");
+            return;
+        }
+
+        if (IsCustomer) NavigateCustomerVehicles();
+        else if (IsStaff) NavigateStaffRequests();
+        else if (IsAdmin) NavigateAdminFleet();
+    }
+
+    /// <summary>Üst bildirim şeridinde başarı, hata veya bilgi mesajı gösterir (Nielsen: Sistem Durumunun Görünürlüğü).</summary>
+    public void ShowNotification(string message, bool isError = false, bool isSuccess = false)
+    {
+        NotificationMessage = message;
+        NotificationBackground = isError
+            ? SolidColorBrush.Parse("#DC2626")
+            : isSuccess
+                ? SolidColorBrush.Parse("#16A34A")
+                : SolidColorBrush.Parse("#2563EB");
+        IsNotificationVisible = true;
+    }
+
+    [RelayCommand]
+    private void DismissNotification()
+    {
+        IsNotificationVisible = false;
+    }
+
+    /// <summary>Kritik işlemler öncesi kullanıcıdan onay alır (Nielsen: Hataları Önleme).</summary>
+    public void ShowConfirmation(string title, string message, Action onConfirm)
+    {
+        ConfirmTitle = title;
+        ConfirmMessage = message;
+        _pendingConfirmAction = onConfirm;
+        IsConfirmDialogOpen = true;
+    }
+
+    [RelayCommand]
+    private void ConfirmDialogAccept()
+    {
+        var action = _pendingConfirmAction;
+        _pendingConfirmAction = null;
+        IsConfirmDialogOpen = false;
+        action?.Invoke();
+    }
+
+    [RelayCommand]
+    private void ConfirmDialogCancel()
+    {
+        _pendingConfirmAction = null;
+        IsConfirmDialogOpen = false;
+    }
+
+    [RelayCommand]
+    private void NavigateCustomerVehicles()
+    {
+        if (!IsCustomer) return;
+        PageTitle = "Araç Listesi ve Filtreleme";
+        CurrentPage = new PlaceholderViewModel(PageTitle, "6 kriterli filtreleme ve hızlı arama", "Müşteri");
+    }
+
+    [RelayCommand]
+    private void NavigateCustomerRentals()
+    {
+        if (!IsCustomer) return;
+        PageTitle = "Kiralamalarım ve Geçmiş";
+        CurrentPage = new PlaceholderViewModel(PageTitle, "Talep takibi ve beklemedeki talebi iptal etme", "Müşteri");
+    }
+
+    [RelayCommand]
+    private void NavigateStaffRequests()
+    {
+        if (!IsStaff) return;
+        PageTitle = "Kiralama Talepleri";
+        CurrentPage = new PlaceholderViewModel(PageTitle, "Talep listeleme, onaylama ve reddetme", "Personel");
+    }
+
+    [RelayCommand]
+    private void NavigateStaffHandover()
+    {
+        if (!IsStaff) return;
+        PageTitle = "Araç Teslim ve İade";
+        CurrentPage = new PlaceholderViewModel(PageTitle, "Kilometre, hasar ve gecikme ücreti kaydı", "Personel");
+    }
+
+    [RelayCommand]
+    private void NavigateStaffDailySummary()
+    {
+        if (!IsStaff) return;
+        PageTitle = "Günlük İşlem Özeti";
+        CurrentPage = new PlaceholderViewModel(PageTitle, "Günlük teslim, iade, beklenen ve geciken araçlar", "Personel");
+    }
+
+    [RelayCommand]
+    private void NavigateAdminFleet()
+    {
+        if (!IsAdmin) return;
+        PageTitle = "Araç Filosu Yönetimi";
+        CurrentPage = new PlaceholderViewModel(PageTitle, "Araç ekleme, düzenleme, bakım ve pasifleştirme", "Yönetici");
+    }
+
+    [RelayCommand]
+    private void NavigateAdminUsers()
+    {
+        if (!IsAdmin) return;
+        PageTitle = "Kullanıcı Yönetimi";
+        CurrentPage = new PlaceholderViewModel(PageTitle, "Personel ekleme/kaldırma, müşteri listesi ve rol atama", "Yönetici");
+    }
+
+    [RelayCommand]
+    private void NavigateAdminReports()
+    {
+        if (!IsAdmin) return;
+        PageTitle = "Raporlar ve Analizler";
+        CurrentPage = new PlaceholderViewModel(PageTitle, "KPI kartları, LiveCharts2 grafikler ve tablolar", "Yönetici");
+    }
+
+    [RelayCommand]
+    private void RequestLogout()
+    {
+        ShowConfirmation(
+            "Oturumu Kapat",
+            "Hesabınızdan çıkış yapmak istediğinize emin misiniz?",
+            () =>
+            {
+                SessionService.Instance.Logout();
+                ShowNotification("Oturumunuz güvenle kapatıldı.", isSuccess: true);
+            });
+    }
 }
