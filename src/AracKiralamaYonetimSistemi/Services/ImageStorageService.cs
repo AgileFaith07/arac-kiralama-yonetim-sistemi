@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
 using Avalonia.Media.Imaging;
@@ -7,10 +8,12 @@ using Avalonia.Platform;
 namespace AracKiralamaYonetimSistemi.Services;
 
 /// <summary>
-/// Araç fotoğraflarının yerel veri klasörüne taşınabilir biçimde kopyalanmasını ve güvenli yüklenmesini yönetir.
+/// Araç fotoğraflarının yerel veri klasörüne taşınabilir biçimde kopyalanmasını ve önbellekli/hızlı yüklenmesini yönetir.
 /// </summary>
 public static class ImageStorageService
 {
+    private static readonly ConcurrentDictionary<string, Bitmap?> BitmapCache = new(StringComparer.OrdinalIgnoreCase);
+
     private static readonly HashSet<string> AllowedExtensions = new(StringComparer.OrdinalIgnoreCase)
     {
         ".jpg", ".jpeg", ".png", ".webp", ".bmp"
@@ -44,18 +47,24 @@ public static class ImageStorageService
         return Path.Combine("Images", fileName).Replace('\\', '/');
     }
 
-    /// <summary>Hem gömülü Avalonia kaynaklarını (avares://) hem de yerel Data/Images dosyalarını güvenli biçimde Bitmap olarak yükler.</summary>
-    public static Bitmap? LoadBitmap(string? imagePath)
+    /// <summary>Görseli yalnızca bir kez optimize genişlikte decode edip önbellekten döndürür (akıcı liste kaydırması için).</summary>
+    public static Bitmap? LoadBitmap(string? imagePath, int decodeWidth = 480)
     {
         if (string.IsNullOrWhiteSpace(imagePath))
             return null;
 
+        var cacheKey = $"{imagePath}|{decodeWidth}";
+        return BitmapCache.GetOrAdd(cacheKey, _ => LoadBitmapUncached(imagePath, decodeWidth));
+    }
+
+    private static Bitmap? LoadBitmapUncached(string imagePath, int decodeWidth)
+    {
         try
         {
             if (imagePath.StartsWith("avares://", StringComparison.OrdinalIgnoreCase))
             {
                 using var assetStream = AssetLoader.Open(new Uri(imagePath));
-                return new Bitmap(assetStream);
+                return Bitmap.DecodeToWidth(assetStream, decodeWidth);
             }
 
             var fullPath = Path.IsPathRooted(imagePath)
@@ -65,9 +74,8 @@ public static class ImageStorageService
             if (!File.Exists(fullPath))
                 return null;
 
-            // Dosyayı kilitlemeden bellek üzerinden güvenli okuma
             using var fileStream = new FileStream(fullPath, FileMode.Open, FileAccess.Read, FileShare.Read);
-            return new Bitmap(fileStream);
+            return Bitmap.DecodeToWidth(fileStream, decodeWidth);
         }
         catch (Exception)
         {

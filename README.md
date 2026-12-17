@@ -4,6 +4,8 @@
 ![Avalonia UI](https://img.shields.io/badge/Avalonia_UI-11-8B44AC?style=flat-square)
 ![SQLite](https://img.shields.io/badge/EF_Core-SQLite-003B57?style=flat-square&logo=sqlite)
 ![Architecture](https://img.shields.io/badge/Mimari-MVVM-2EA043?style=flat-square)
+![Group](https://img.shields.io/badge/Ekip-Grup_5-0969DA?style=flat-square)
+![Deadline](https://img.shields.io/badge/Son_Teslim-20_Aral%C4%B1k_2026-D93F0B?style=flat-square)
 
 **Kırklareli Üniversitesi — Yazılım Mühendisliği Bölümü**  
 **Görsel Programlama Dersi · Güz 2026 Dönem Projesi**
@@ -174,7 +176,7 @@ erDiagram
 
 İki üye de kendi modüllerini **Servis + ViewModel + Avalonia XAML + Rapor + Video Sunum** şeklinde uçtan uca geliştirir:
 
-| Sorumluluk | 🟦 Enes (Üye 1 — ~%50) | 🟩 Harun (Üye 2 — ~%50) |
+| Sorumluluk | 🟦 Enes Karaküp (Üye 1 — ~%50) | 🟩 Harun Berke Öztürk (Üye 2 — ~%50) |
 | :--- | :--- | :--- |
 | **Altyapı & Tema** | Ortak Fluent Tema, renk/rozet stilleri, `ImageStorageService`, 8–10 örnek araç görseli | `DbInitializer` (tüm roller, araçlar, tüm durumlarda kiralamalar + 1 gecikmiş örnek) |
 | **Backend Servisleri** | `ValidationHelper`, `AuthService`, `SessionService`, `VehicleService` | `RentalService` (durum makinesi, çakışma, gecikme & `LateFee`), `UserManagementService`, `ReportService` |
@@ -220,7 +222,7 @@ cd arac-kiralama-yonetim-sistemi
 
 ### Günlük Akış (VS Code veya Terminal)
 1. **Başlarken güncel kodu çek:** `git checkout main && git pull origin main` *(VS Code: Source Control → `⋯` → Pull)*
-2. **Kendi özellik dalını aç:** `git checkout -b feature/enes-auth` veya `feature/harun-personel`
+2. **Kendi özellik dalını aç:** `git checkout -b feature/faz1-auth` veya `feature/faz1-rental`
 3. **Kaydet ve gönder:** `git add .` → `git commit -m "Açıklayıcı Türkçe mesaj"` → `git push -u origin <dal-adi>`
 4. **Birleştir:** Modül bitip `dotnet build` hatasız geçtiğinde GitHub'da **`main`** dalına Pull Request aç ve birleştir.
 
