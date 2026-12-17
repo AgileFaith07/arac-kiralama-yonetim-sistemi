@@ -4,8 +4,6 @@
 ![Avalonia UI](https://img.shields.io/badge/Avalonia_UI-11-8B44AC?style=flat-square)
 ![SQLite](https://img.shields.io/badge/EF_Core-SQLite-003B57?style=flat-square&logo=sqlite)
 ![Architecture](https://img.shields.io/badge/Mimari-MVVM-2EA043?style=flat-square)
-![Group](https://img.shields.io/badge/Ekip-Grup_5_%28Enes_%26_Harun%29-0969DA?style=flat-square)
-![Deadline](https://img.shields.io/badge/Son_Teslim-20_Aral%C4%B1k_2026-D93F0B?style=flat-square)
 
 **Kırklareli Üniversitesi — Yazılım Mühendisliği Bölümü**  
 **Görsel Programlama Dersi · Güz 2026 Dönem Projesi**
