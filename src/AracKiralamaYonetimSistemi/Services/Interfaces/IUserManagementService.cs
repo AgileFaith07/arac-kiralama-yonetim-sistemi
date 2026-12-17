@@ -19,4 +19,7 @@ public interface IUserManagementService
 
     /// <summary>Kullanıcı rolünü günceller (yöneticinin kendi rolünü düşürmesi engellenir).</summary>
     Task<ServiceResult> AssignRoleAsync(int userId, UserRole newRole, int currentAdminId);
+
+    /// <summary>Pasifleştirilmiş bir kullanıcı hesabını yeniden aktif hale getirir (yanlışlıkla pasifleştirmeyi geri alma).</summary>
+    Task<ServiceResult> ReactivateUserAsync(int userId, int currentAdminId);
 }

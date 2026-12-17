@@ -1,0 +1,204 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AracKiralamaYonetimSistemi.ViewModels"
+             xmlns:lvc="using:LiveChartsCore.SkiaSharpView.Avalonia"
+             x:Class="AracKiralamaYonetimSistemi.Views.AdminReportsView"
+             x:DataType="vm:AdminReportsViewModel">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24" Spacing="16">
+            <!-- Dönem seçimi -->
+            <Border Classes="card" Padding="16,12">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+                        <Button Content="Günlük" Classes="segment" Classes.selected="{Binding IsDaily}"
+                                Command="{Binding SelectPeriodCommand}" CommandParameter="daily" />
+                        <Button Content="Haftalık" Classes="segment" Classes.selected="{Binding IsWeekly}"
+                                Command="{Binding SelectPeriodCommand}" CommandParameter="weekly" />
+                        <Button Content="Aylık" Classes="segment" Classes.selected="{Binding IsMonthly}"
+                                Command="{Binding SelectPeriodCommand}" CommandParameter="monthly" />
+                        <Button Content="Tüm Zamanlar" Classes="segment" Classes.selected="{Binding IsAllTime}"
+                                Command="{Binding SelectPeriodCommand}" CommandParameter="all" />
+                        <Button Content="Yenile" Command="{Binding LoadCommand}" Classes="secondary" Padding="14,9" Margin="6,0,0,0" />
+                    </StackPanel>
+                    <StackPanel Spacing="2" VerticalAlignment="Center">
+                        <TextBlock Text="Rapor Dönemi" FontSize="11" FontWeight="Bold" LetterSpacing="1" Foreground="{DynamicResource TextSubtleBrush}" />
+                        <TextBlock Text="{Binding PeriodLabel}" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- 4 KPI Kartı -->
+            <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="14">
+                <Border Grid.Column="0" Classes="card" Padding="18,14">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="KİRALAMA TALEBİ" FontSize="11" FontWeight="Bold" LetterSpacing="0.8" Foreground="{DynamicResource TextSubtleBrush}" />
+                        <TextBlock Text="{Binding TotalRentals}" FontSize="28" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <TextBlock Text="Dönem içinde oluşturulan talepler" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="1" Classes="card" Padding="18,14">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="TAMAMLANAN KİRALAMA" FontSize="11" FontWeight="Bold" LetterSpacing="0.8" Foreground="{DynamicResource TextSubtleBrush}" />
+                        <TextBlock Text="{Binding CompletedRentals}" FontSize="28" FontWeight="Bold" Foreground="#22C55E" />
+                        <TextBlock Text="{Binding ActiveRentalsText}" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="2" Classes="card" Padding="18,14">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="TAMAMLANAN GELİR" FontSize="11" FontWeight="Bold" LetterSpacing="0.8" Foreground="{DynamicResource TextSubtleBrush}" />
+                        <TextBlock Text="{Binding CompletedRevenueText}" FontSize="28" FontWeight="Bold" Foreground="{DynamicResource AccentTextBrush}" />
+                        <TextBlock Text="{Binding LateFeeRevenueText}" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="3" Classes="card" Padding="18,14">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="GECİKMİŞ İADE" FontSize="11" FontWeight="Bold" LetterSpacing="0.8" Foreground="{DynamicResource TextSubtleBrush}" />
+                        <TextBlock Text="{Binding OverdueCount}" FontSize="28" FontWeight="Bold" Foreground="#EF4444" />
+                        <TextBlock Text="{Binding OverdueFeeText}" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Zaman serisi + kategori dağılımı -->
+            <Grid ColumnDefinitions="2*,*" ColumnSpacing="16">
+                <Border Grid.Column="0" Classes="card" Padding="18">
+                    <Grid RowDefinitions="Auto,*" RowSpacing="8">
+                        <TextBlock Text="{Binding TimelineTitle}" FontSize="14.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <lvc:CartesianChart Grid.Row="1" Height="290"
+                                            Series="{Binding TimelineSeries}"
+                                            XAxes="{Binding TimelineXAxes}"
+                                            YAxes="{Binding TimelineYAxes}"
+                                            LegendPosition="Bottom"
+                                            LegendTextPaint="{Binding LegendTextPaint}"
+                                            LegendTextSize="12"
+                                            TooltipPosition="Top" />
+                    </Grid>
+                </Border>
+
+                <Border Grid.Column="1" Classes="card" Padding="18">
+                    <Grid RowDefinitions="Auto,Auto,*" RowSpacing="8">
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="En Çok Kiralanan Kategoriler" FontSize="14.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                            <TextBlock Text="Dönem içinde teslim edilen kiralamalar" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" />
+                        </StackPanel>
+                        <Grid Grid.Row="1" Height="180">
+                            <lvc:PieChart Series="{Binding CategorySeries}" LegendPosition="Hidden" TooltipPosition="Center"
+                                          IsVisible="{Binding HasCategoryData}" />
+                            <TextBlock Text="Bu dönemde gerçekleşen kiralama yok." IsVisible="{Binding HasNoCategoryData}"
+                                       FontSize="12.5" Foreground="{DynamicResource TextSubtleBrush}"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Grid>
+                        <ItemsControl Grid.Row="2" ItemsSource="{Binding Categories}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:CategoryRow">
+                                    <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8" Margin="0,3">
+                                        <Border Width="10" Height="10" CornerRadius="3" Background="{Binding ColorBrush}" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="1" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center">
+                                            <Run Text="{Binding Category}" FontWeight="SemiBold" />
+                                            <Run Text=" · " />
+                                            <Run Text="{Binding RentalCount}" />
+                                            <Run Text=" kiralama" />
+                                        </TextBlock>
+                                        <TextBlock Grid.Column="2" Text="{Binding RevenueText}" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="3" Text="{Binding ShareText}" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"
+                                                   MinWidth="38" TextAlignment="Right" VerticalAlignment="Center" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- En çok kiralanan araçlar + durum dağılımı -->
+            <Grid ColumnDefinitions="2*,*" ColumnSpacing="16">
+                <Border Grid.Column="0" Classes="card" Padding="18">
+                    <Grid RowDefinitions="Auto,*" RowSpacing="10">
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="En Çok Kiralanan Araçlar (İlk 5)" FontSize="14.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                            <TextBlock Text="Kiralama sayısına göre; tutar = kiralama + gecikme ücreti" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" />
+                        </StackPanel>
+                        <Grid Grid.Row="1">
+                            <DataGrid ItemsSource="{Binding TopVehicles}" Height="236"
+                                      AutoGenerateColumns="False" IsReadOnly="True"
+                                      GridLinesVisibility="Horizontal" BorderThickness="1"
+                                      BorderBrush="{DynamicResource CardBorderBrush}" CornerRadius="10" RowHeight="40">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Araç" Binding="{Binding RankedName}" x:DataType="vm:TopVehicleRow" Width="*" />
+                                    <DataGridTextColumn Header="Plaka" Binding="{Binding PlateNumber}" x:DataType="vm:TopVehicleRow" Width="112" />
+                                    <DataGridTextColumn Header="Adet" Binding="{Binding RentalCount}" x:DataType="vm:TopVehicleRow" Width="80" />
+                                    <DataGridTextColumn Header="Tutar" Binding="{Binding RevenueText}" x:DataType="vm:TopVehicleRow" Width="110" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                            <TextBlock Text="Bu dönemde teslim edilen araç yok." IsVisible="{Binding HasNoTopVehicles}"
+                                       FontSize="12.5" Foreground="{DynamicResource TextSubtleBrush}"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Column="1" Classes="card" Padding="18">
+                    <Grid RowDefinitions="Auto,*" RowSpacing="8">
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="Talep Durum Dağılımı" FontSize="14.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                            <TextBlock Text="Dönem içinde oluşturulan talepler" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" />
+                        </StackPanel>
+                        <Grid Grid.Row="1" Height="262">
+                            <lvc:PieChart Series="{Binding StatusSeries}" LegendPosition="Bottom"
+                                          LegendTextPaint="{Binding LegendTextPaint}" LegendTextSize="11.5"
+                                          TooltipPosition="Center" IsVisible="{Binding HasStatusData}" />
+                            <TextBlock Text="Bu dönemde oluşturulan talep yok." IsVisible="{Binding HasNoStatusData}"
+                                       FontSize="12.5" Foreground="{DynamicResource TextSubtleBrush}"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Grid>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- Gecikmiş iadeler -->
+            <Border Classes="card" Padding="18">
+                <Grid RowDefinitions="Auto,*" RowSpacing="10">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Ellipse Width="10" Height="10" Fill="#EF4444" VerticalAlignment="Center" />
+                        <TextBlock Text="Gecikmiş İadeler (güncel)" FontSize="14.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                    </StackPanel>
+                    <Grid Grid.Row="1">
+                        <DataGrid ItemsSource="{Binding OverdueRows}" Height="170" IsVisible="{Binding HasOverdue}"
+                                  AutoGenerateColumns="False" IsReadOnly="True"
+                                  GridLinesVisibility="Horizontal" BorderThickness="1"
+                                  BorderBrush="{DynamicResource CardBorderBrush}" CornerRadius="10" RowHeight="52">
+                            <DataGrid.Columns>
+                                <DataGridTemplateColumn Header="Araç" Width="*">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate x:DataType="vm:StaffRentalRow">
+                                            <StackPanel Margin="12,0" VerticalAlignment="Center" Spacing="2">
+                                                <TextBlock Text="{Binding VehicleTitle}" Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Text="{Binding PlateNumber}" FontSize="11.5" Foreground="{DynamicResource AccentTextBrush}" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn Header="Müşteri" Width="*">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate x:DataType="vm:StaffRentalRow">
+                                            <StackPanel Margin="12,0" VerticalAlignment="Center" Spacing="2">
+                                                <TextBlock Text="{Binding CustomerName}" Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Text="{Binding CustomerPhone}" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTextColumn Header="Planlanan İade" Binding="{Binding Rental.EndDate, StringFormat='{}{0:dd.MM.yyyy}'}" x:DataType="vm:StaffRentalRow" Width="130" />
+                                <DataGridTextColumn Header="Gecikme" Binding="{Binding OverdueDays, StringFormat='{}{0} gün'}" x:DataType="vm:StaffRentalRow" Width="96" />
+                                <DataGridTextColumn Header="Tahmini Ücret" Binding="{Binding EstimatedLateFee, StringFormat='{}{0:N0} ₺'}" x:DataType="vm:StaffRentalRow" Width="128" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <TextBlock Text="İadesi geciken araç bulunmuyor." IsVisible="{Binding HasNoOverdue}" Margin="0,8"
+                                   FontSize="12.5" Foreground="{DynamicResource TextSubtleBrush}" />
+                    </Grid>
+                </Grid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

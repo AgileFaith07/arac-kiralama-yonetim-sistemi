@@ -1,0 +1,253 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AracKiralamaYonetimSistemi.ViewModels"
+             xmlns:conv="using:AracKiralamaYonetimSistemi.Converters"
+             x:Class="AracKiralamaYonetimSistemi.Views.StaffHandoverView"
+             x:DataType="vm:StaffHandoverViewModel"
+             Padding="24">
+
+    <Grid RowDefinitions="Auto,*" RowSpacing="18">
+        <!-- Üst 4 Özet Kartı (tıklayınca listeyi filtreler) -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,*,*,*" ColumnSpacing="14">
+            <Button Grid.Column="0" Classes="kpi" Command="{Binding FilterByCommand}" CommandParameter="Teslim Bekleyen"
+                    ToolTip.Tip="Onaylanmış, teslimi bekleyen kiralamaları göster">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="TESLİM BEKLEYEN" FontSize="11" FontWeight="Bold" LetterSpacing="0.8" Foreground="{DynamicResource TextSubtleBrush}" />
+                    <TextBlock Text="{Binding AwaitingPickupCount}" FontSize="26" FontWeight="Bold" Foreground="#3B82F6" />
+                </StackPanel>
+            </Button>
+            <Button Grid.Column="1" Classes="kpi" Command="{Binding FilterByCommand}" CommandParameter="Bugün Teslim"
+                    ToolTip.Tip="Bugün başlayan kiralamaları göster">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="BUGÜN TESLİM" FontSize="11" FontWeight="Bold" LetterSpacing="0.8" Foreground="{DynamicResource TextSubtleBrush}" />
+                    <TextBlock Text="{Binding TodayPickupCount}" FontSize="26" FontWeight="Bold" Foreground="#F59E0B" />
+                </StackPanel>
+            </Button>
+            <Button Grid.Column="2" Classes="kpi" Command="{Binding FilterByCommand}" CommandParameter="Aktif Kiralama"
+                    ToolTip.Tip="Müşterideki araçları göster">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="MÜŞTERİDEKİ ARAÇ" FontSize="11" FontWeight="Bold" LetterSpacing="0.8" Foreground="{DynamicResource TextSubtleBrush}" />
+                    <TextBlock Text="{Binding ActiveCount}" FontSize="26" FontWeight="Bold" Foreground="#22C55E" />
+                </StackPanel>
+            </Button>
+            <Button Grid.Column="3" Classes="kpi" Command="{Binding FilterByCommand}" CommandParameter="Gecikmiş"
+                    ToolTip.Tip="İade tarihi geçmiş araçları göster">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="İADESİ GECİKEN" FontSize="11" FontWeight="Bold" LetterSpacing="0.8" Foreground="{DynamicResource TextSubtleBrush}" />
+                    <TextBlock Text="{Binding OverdueCount}" FontSize="26" FontWeight="Bold" Foreground="#EF4444" />
+                </StackPanel>
+            </Button>
+        </Grid>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,380" ColumnSpacing="18">
+            <!-- Sol: teslim bekleyen ve aktif kiralamalar -->
+            <Border Grid.Column="0" Classes="card" Padding="20">
+                <Grid RowDefinitions="Auto,*" RowSpacing="14">
+                    <Grid Grid.Row="0" ColumnDefinitions="*,160,Auto,Auto" ColumnSpacing="10">
+                        <TextBox Grid.Column="0" Text="{Binding SearchText}" Classes="form-input"
+                                 Watermark="Müşteri, telefon, plaka veya #kiralama no ara..." />
+                        <ComboBox Grid.Column="1" ItemsSource="{Binding FilterOptions}" SelectedItem="{Binding SelectedFilter}"
+                                  HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+                        <Button Grid.Column="2" Content="Temizle" Command="{Binding ClearFiltersCommand}" Classes="secondary" Padding="14,8" />
+                        <Button Grid.Column="3" Content="Yenile" Command="{Binding LoadCommand}" Classes="secondary" Padding="14,8" />
+                    </Grid>
+
+                    <Grid Grid.Row="1">
+                        <DataGrid ItemsSource="{Binding Rows}"
+                                  SelectedItem="{Binding SelectedRow}"
+                                  AutoGenerateColumns="False"
+                                  IsReadOnly="True"
+                                  GridLinesVisibility="Horizontal"
+                                  BorderThickness="1"
+                                  BorderBrush="{DynamicResource CardBorderBrush}"
+                                  CornerRadius="10"
+                                  RowHeight="58">
+                            <DataGrid.Columns>
+                                <DataGridTemplateColumn Header="Araç / Müşteri" Width="*">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate x:DataType="vm:StaffRentalRow">
+                                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10" Margin="8,0" VerticalAlignment="Center">
+                                                <Border Width="58" Height="38" CornerRadius="6" ClipToBounds="True"
+                                                        Background="{DynamicResource CardSubtleBackgroundBrush}">
+                                                    <Image Source="{Binding VehicleImagePath, Converter={x:Static conv:VehicleImageConverter.Instance}}"
+                                                           Stretch="UniformToFill" />
+                                                </Border>
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                                                    <TextBlock Text="{Binding VehicleTitle}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock FontSize="11.5" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextMutedBrush}">
+                                                        <Run Text="{Binding PlateNumber}" Foreground="{DynamicResource AccentTextBrush}" />
+                                                        <Run Text=" · " />
+                                                        <Run Text="{Binding CustomerName}" />
+                                                    </TextBlock>
+                                                </StackPanel>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+
+                                <DataGridTemplateColumn Header="Tarih" Width="132">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate x:DataType="vm:StaffRentalRow">
+                                            <StackPanel VerticalAlignment="Center" Margin="10,0" Spacing="2">
+                                                <TextBlock Text="{Binding ShortDateRangeText}" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                                <TextBlock Text="{Binding HandoverInfoText}" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+
+                                <DataGridTemplateColumn Header="Durum" Width="112">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate x:DataType="vm:StaffRentalRow">
+                                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="3"
+                                                        ToolTip.Tip="{Binding HandoverActionText}">
+                                                <Border Background="{Binding Status, Converter={x:Static conv:StatusConverters.RentalStatusBrush}}"
+                                                        CornerRadius="12" Padding="10,3" HorizontalAlignment="Center">
+                                                    <TextBlock Text="{Binding StatusText}" Foreground="White" FontSize="11" FontWeight="SemiBold" />
+                                                </Border>
+                                                <Border Background="#DC2626" CornerRadius="10" Padding="8,2" HorizontalAlignment="Center" IsVisible="{Binding IsOverdue}">
+                                                    <TextBlock Text="GECİKMİŞ" Foreground="White" FontSize="10" FontWeight="Bold" />
+                                                </Border>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <Border Classes="card" IsVisible="{Binding IsEmpty}" MaxWidth="380"
+                                HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <StackPanel Spacing="8" HorizontalAlignment="Center">
+                                <TextBlock Text="Teslim veya iade bekleyen kayıt yok" FontSize="15" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center" />
+                                <TextBlock Text="Onaylanan talepler burada teslim için, müşterideki araçlar ise iade için listelenir."
+                                           FontSize="12.5" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" TextAlignment="Center" />
+                                <Button Content="Filtreleri Temizle" Command="{Binding ClearFiltersCommand}" Classes="secondary"
+                                        HorizontalAlignment="Center" Padding="14,8" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- Sağ: teslim / iade formu -->
+            <Border Grid.Column="1" Classes="card" Padding="20">
+                <Grid>
+                    <StackPanel IsVisible="{Binding HasNoSelection}" Spacing="10"
+                                VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="290">
+                        <PathIcon Width="40" Height="40" Foreground="{DynamicResource TextSubtleBrush}" HorizontalAlignment="Center"
+                                  Data="M7,14A2,2 0 0,1 5,12A2,2 0 0,1 7,10A2,2 0 0,1 9,12A2,2 0 0,1 7,14M12.65,10C11.83,7.67 9.61,6 7,6A6,6 0 0,0 1,12A6,6 0 0,0 7,18C9.61,18 11.83,16.33 12.65,14H17V18H21V14H23V10H12.65Z" />
+                        <TextBlock Text="Kiralama seçilmedi" FontSize="15" FontWeight="SemiBold" HorizontalAlignment="Center"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <TextBlock Text="Onaylı bir kiralama seçerseniz teslim formu, müşterideki bir aracı seçerseniz iade formu açılır."
+                                   FontSize="12.5" TextWrapping="Wrap" TextAlignment="Center" Foreground="{DynamicResource TextMutedBrush}" />
+                    </StackPanel>
+
+                    <ScrollViewer IsVisible="{Binding HasSelection}" VerticalScrollBarVisibility="Auto">
+                        <StackPanel Spacing="13" Margin="0,0,6,0">
+                            <DockPanel>
+                                <Border DockPanel.Dock="Right" CornerRadius="12" Padding="12,4" VerticalAlignment="Center"
+                                        Background="{Binding SelectedRow.Status, Converter={x:Static conv:StatusConverters.RentalStatusBrush}}">
+                                    <TextBlock Text="{Binding SelectedRow.StatusText}" Foreground="White" FontSize="12" FontWeight="SemiBold" />
+                                </Border>
+                                <TextBlock Text="{Binding FormTitle}" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                            </DockPanel>
+
+                            <!-- Araç ve müşteri özeti -->
+                            <Border Classes="subtle-box">
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                                    <Border Width="92" Height="62" CornerRadius="8" ClipToBounds="True" VerticalAlignment="Top"
+                                            Background="{DynamicResource CardBackgroundBrush}">
+                                        <Image Source="{Binding SelectedRow.VehicleImagePath, Converter={x:Static conv:VehicleImageConverter.Instance}}"
+                                               Stretch="UniformToFill" />
+                                    </Border>
+                                    <StackPanel Grid.Column="1" Spacing="2">
+                                        <TextBlock Text="{Binding SelectedRow.VehicleTitle}" FontSize="14.5" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap" />
+                                        <TextBlock Text="{Binding SelectedRow.PlateNumber}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AccentTextBrush}" />
+                                        <TextBlock Text="{Binding SelectedRow.CustomerName}" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,0" />
+                                        <TextBlock Text="{Binding SelectedRow.CustomerPhone}" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <Border Classes="subtle-box">
+                                <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="7" ColumnSpacing="12">
+                                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Tarih aralığı" Classes="info-label" />
+                                    <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding SelectedRow.DateRangeText}" Classes="info-value" />
+                                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Süre / günlük ücret" Classes="info-label" />
+                                    <TextBlock Grid.Row="1" Grid.Column="1" Classes="info-value">
+                                        <Run Text="{Binding SelectedRow.RentalDaysText}" />
+                                        <Run Text=" · " />
+                                        <Run Text="{Binding SelectedRow.DailyRateText}" />
+                                    </TextBlock>
+                                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Kiralama tutarı" Classes="info-label" />
+                                    <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding SelectedRow.TotalPriceText}" Classes="info-value" />
+                                    <TextBlock Grid.Row="3" Grid.Column="0" Text="{Binding ReferenceMileageLabel}" Classes="info-label" />
+                                    <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding ReferenceMileageText}" Classes="info-value" />
+                                </Grid>
+                            </Border>
+
+                            <!-- Teslim engeli (ör. araç önceki müşteride gecikmiş) -->
+                            <Border Classes="danger-card" IsVisible="{Binding HasBlockingWarning}">
+                                <StackPanel Spacing="3">
+                                    <TextBlock Text="TESLİM EDİLEMEZ" Foreground="White" FontSize="11" FontWeight="Bold" LetterSpacing="1" />
+                                    <TextBlock Text="{Binding BlockingWarning}" Foreground="White" FontSize="13" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Kırmızı gecikme ücreti uyarı kartı (iade modu) -->
+                            <Border Classes="danger-card" IsVisible="{Binding HasLateFeeWarning}">
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="{Binding LateFeeWarningText}" Foreground="White" FontSize="14" FontWeight="Bold" TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding LateFeeDetailText}" Foreground="#FEE2E2" FontSize="12" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Kilometre -->
+                            <StackPanel>
+                                <TextBlock Text="{Binding MileageFieldLabel}" Classes="field-label" />
+                                <TextBox Text="{Binding MileageText}" Classes="form-input" Watermark="Örn. 24500" />
+                                <TextBlock Text="{Binding MileageWarning}" IsVisible="{Binding HasMileageWarning}" Margin="0,6,0,0"
+                                           FontSize="12.5" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{DynamicResource ErrorTextBrush}" />
+                                <TextBlock Text="{Binding DrivenKmText}" IsVisible="{Binding HasDrivenKm}" Margin="0,6,0,0"
+                                           FontSize="12" Foreground="{DynamicResource TextMutedBrush}" />
+                            </StackPanel>
+
+                            <!-- Hasar -->
+                            <StackPanel Spacing="8">
+                                <CheckBox IsChecked="{Binding HasDamage}" Content="Araçta hasar tespit edildi"
+                                          Foreground="{DynamicResource TextSecondaryBrush}" />
+                                <TextBox Text="{Binding DamageNotes}" Classes="form-input" AcceptsReturn="True" TextWrapping="Wrap"
+                                         Height="74" MaxLength="300"
+                                         Watermark="Hasar / durum notu (hasar işaretlendiyse zorunlu)" />
+                            </StackPanel>
+
+                            <!-- Ödenecek toplam (iade modu) -->
+                            <Border Classes="subtle-box" IsVisible="{Binding IsReturnMode}">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding GrandTotalText}" FontSize="18" FontWeight="Bold"
+                                               Foreground="{DynamicResource AccentTextBrush}" VerticalAlignment="Center" />
+                                    <StackPanel>
+                                        <TextBlock Text="Toplam tutar" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                        <TextBlock Text="Kiralama + gecikme ücreti" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+
+                            <Border Classes="error-box" IsVisible="{Binding HasFormError}">
+                                <TextBlock Text="{Binding FormErrorMessage}" Foreground="{DynamicResource ErrorTextBrush}"
+                                           FontSize="13" FontWeight="SemiBold" TextWrapping="Wrap" />
+                            </Border>
+
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                                <Button Grid.Column="0" Content="Vazgeç" Command="{Binding ClearSelectionCommand}" Classes="secondary" />
+                                <Button Grid.Column="1" Content="{Binding SubmitButtonText}" Command="{Binding RequestSubmitCommand}"
+                                        IsEnabled="{Binding CanSubmit}" Classes="primary" HorizontalAlignment="Stretch" />
+                            </Grid>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

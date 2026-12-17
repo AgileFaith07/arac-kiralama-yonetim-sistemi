@@ -20,7 +20,9 @@ public partial class MainWindowViewModel : ViewModelBase
 {
     private readonly IAuthService _authService = new AuthService();
     private readonly IVehicleService _vehicleService = new VehicleService();
-    private readonly IRentalService _rentalService = new TempCustomerRentalService();
+    private readonly IRentalService _rentalService = new RentalService();
+    private readonly IUserManagementService _userManagementService = new UserManagementService();
+    private readonly IReportService _reportService = new ReportService();
     private Action? _pendingConfirmAction;
     private CancellationTokenSource? _notificationCts;
 
@@ -242,15 +244,18 @@ public partial class MainWindowViewModel : ViewModelBase
     {
         if (!IsStaff) return;
         PageTitle = "Kiralama Talepleri";
-        CurrentPage = new PlaceholderViewModel(PageTitle, "Talep listeleme, onaylama ve reddetme", "Personel");
+        CurrentPage = new StaffRequestsViewModel(_rentalService, ShowNotification, ShowConfirmation, rentalId => OpenStaffHandover(rentalId));
     }
 
     [RelayCommand]
-    private void NavigateStaffHandover()
+    private void NavigateStaffHandover() => OpenStaffHandover(null);
+
+    /// <summary>Teslim ve iade ekranını açar; kiralama numarası verilirse o kaydı seçili getirir.</summary>
+    private void OpenStaffHandover(int? rentalId)
     {
         if (!IsStaff) return;
         PageTitle = "Araç Teslim ve İade";
-        CurrentPage = new PlaceholderViewModel(PageTitle, "Kilometre, hasar ve gecikme ücreti kaydı", "Personel");
+        CurrentPage = new StaffHandoverViewModel(_rentalService, ShowNotification, ShowConfirmation, rentalId);
     }
 
     [RelayCommand]
@@ -258,7 +263,7 @@ public partial class MainWindowViewModel : ViewModelBase
     {
         if (!IsStaff) return;
         PageTitle = "Günlük İşlem Özeti";
-        CurrentPage = new PlaceholderViewModel(PageTitle, "Günlük teslim, iade, beklenen ve geciken araçlar", "Personel");
+        CurrentPage = new StaffDailySummaryViewModel(_reportService, rentalId => OpenStaffHandover(rentalId));
     }
 
     [RelayCommand]
@@ -274,7 +279,7 @@ public partial class MainWindowViewModel : ViewModelBase
     {
         if (!IsAdmin) return;
         PageTitle = "Kullanıcı Yönetimi";
-        CurrentPage = new PlaceholderViewModel(PageTitle, "Personel ekleme/kaldırma, müşteri listesi ve rol atama", "Yönetici");
+        CurrentPage = new AdminUsersViewModel(_userManagementService, ShowNotification, ShowConfirmation);
     }
 
     [RelayCommand]
@@ -282,7 +287,7 @@ public partial class MainWindowViewModel : ViewModelBase
     {
         if (!IsAdmin) return;
         PageTitle = "Raporlar ve Analizler";
-        CurrentPage = new PlaceholderViewModel(PageTitle, "KPI kartları, LiveCharts2 grafikler ve tablolar", "Yönetici");
+        CurrentPage = new AdminReportsViewModel(_reportService);
     }
 
     [RelayCommand]

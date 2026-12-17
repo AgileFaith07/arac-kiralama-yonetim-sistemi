@@ -15,8 +15,8 @@
 | Faz | Kapsam | Sorumlu | Hedef Tarih | Durum |
 | :--- | :--- | :--- | :--- | :--- |
 | **Faz 0** | İdari Kayıt, Repo ve Ortak Mimari İskelet | 👥 Birlikte | 17 Aralık | 🟢 Tamamlandı |
-| **Faz 1** | İlk Dikey Dilimler (Auth/Filo & Durum Motoru/Personel) | 🟦 Enes Karaküp · 🟩 Harun Berke Öztürk | 17–18 Aralık | 🟡 Devam Ediyor |
-| **Faz 2** | İkinci Dikey Dilimler (Müşteri & Özet/Kullanıcı/Rapor) | 🟦 Enes Karaküp · 🟩 Harun Berke Öztürk | 18–19 Aralık | ⚪ Beklemede |
+| **Faz 1** | İlk Dikey Dilimler (Auth/Filo & Durum Motoru/Personel) | 🟦 Enes Karaküp · 🟩 Harun Berke Öztürk | 17–18 Aralık | 🟢 Tamamlandı |
+| **Faz 2** | İkinci Dikey Dilimler (Müşteri & Özet/Kullanıcı/Rapor) | 🟦 Enes Karaküp · 🟩 Harun Berke Öztürk | 18–19 Aralık | 🟢 Tamamlandı |
 | **Faz 3** | Entegrasyon, 8 Kabul Testi ve Nielsen UX Kontrolü | 👥 Birlikte | 19 Aralık | ⚪ Beklemede |
 
 - [x] Teams `Görsel_Programlama_Proje_Grupları` Excel kaydı yapıldı (**Grup 5**)
@@ -47,12 +47,12 @@
 
 ### 🟩 Harun Berke Öztürk (Seed Data · Kiralama Motoru · Personel Operasyonları)
 - [x] `DbInitializer` yazıldı (1 Yönetici, 1 Personel, 2 Müşteri, 8–10 araç, tüm durumlarda kiralamalar + 1 gecikmiş kiralama) (Enes Karaküp tarafından yapıldı)
-- [ ] `RentalService` — Tarih doğrulamaları ve `[Start, End)` çakışma kontrolü (gecikmiş aktif kiralama koruması dahil)
-- [ ] `RentalService` — Onay anında müsaitliğin yeniden kontrolü ve `DailyRateSnapshot` ücret + `LateFee` hesabı
-- [ ] `RentalService` — Durum makinesi (geçersiz geçiş engeli + gecikmiş aracın yeniden teslim engeli)
-- [ ] `RentalService` — Teslim/İade `RentalHandover` kaydı (`İade Km >= Teslim Km` + araç km güncelleme)
-- [ ] **Ekran 1:** Personel — Kiralama Talep Listesi (müşteri bilgileri, durum filtresi, Onayla/Reddet)
-- [ ] **Ekran 2:** Personel — Araç Teslim & İade ekranı (km, hasar, kırmızı gecikme ücreti uyarı kartı)
+- [x] `RentalService` — Tarih doğrulamaları ve `[Start, End)` çakışma kontrolü (gecikmiş aktif kiralama koruması dahil)
+- [x] `RentalService` — Onay anında müsaitliğin yeniden kontrolü ve `DailyRateSnapshot` ücret + `LateFee` hesabı
+- [x] `RentalService` — Durum makinesi (geçersiz geçiş engeli + gecikmiş aracın yeniden teslim engeli)
+- [x] `RentalService` — Teslim/İade `RentalHandover` kaydı (`İade Km >= Teslim Km` + araç km güncelleme)
+- [x] **Ekran 1:** Personel — Kiralama Talep Listesi (müşteri bilgileri, durum filtresi, Onayla/Reddet)
+- [x] **Ekran 2:** Personel — Araç Teslim & İade ekranı (km, hasar, kırmızı gecikme ücreti uyarı kartı)
 
 ---
 
@@ -64,11 +64,11 @@
 - [x] **Ekran 5:** Müşteri — Kiralama Takip & Geçmiş (durum rozetleri, gecikme uyarısı, sadece *Beklemede* iptal)
 
 ### 🟩 Harun Berke Öztürk (Günlük Özet · Kullanıcılar · Raporlar)
-- [ ] **Ekran 3:** Personel — Günlük İşlem Özeti (bugün teslim edilen, iade edilen, teslimi beklenen, iadesi geciken)
-- [ ] `UserManagementService` (personel ekle/kaldır, müşteri listeleme, rol atama, kendi rolünü kaldırma koruması)
-- [ ] **Ekran 4:** Yönetici — Kullanıcı Yönetimi ekranı
-- [ ] `ReportService` (günlük/haftalık/aylık sayılar, tamamlanan gelir, gecikme geliri, en çok kiralanan araç/kategori, gecikmiş iadeler)
-- [ ] **Ekran 5:** Yönetici — Raporlar Dashboard (4 KPI kartı + LiveCharts2 grafikler + DataGrid tabloları)
+- [x] **Ekran 3:** Personel — Günlük İşlem Özeti (bugün teslim edilen, iade edilen, teslimi beklenen, iadesi geciken)
+- [x] `UserManagementService` (personel ekle/kaldır, müşteri listeleme, rol atama, kendi rolünü kaldırma koruması)
+- [x] **Ekran 4:** Yönetici — Kullanıcı Yönetimi ekranı
+- [x] `ReportService` (günlük/haftalık/aylık sayılar, tamamlanan gelir, gecikme geliri, en çok kiralanan araç/kategori, gecikmiş iadeler)
+- [x] **Ekran 5:** Yönetici — Raporlar Dashboard (4 KPI kartı + LiveCharts2 grafikler + DataGrid tabloları)
 
 ---
 
@@ -95,9 +95,10 @@
 - [ ] Harun'un bölümlerini şablonda birleştirip son format denetimi ve PDF dışa aktarımı
 
 ### 🟩 Harun Berke Öztürk
-- [ ] Bölüm 3 (*Veritabanı/ER + MVVM, Kontroller, Data Binding ve Command örnekleri*)
-- [ ] Bölüm 5 (*Hata Yönetimi*), Bölüm 6 (*Durum Takibi*), Bölüm 7 (*Raporlar ve Analizler*)
-- [ ] Bölüm 8 (*Nielsen İlkeleri — 3 ilke*) + ilgili ekran görüntüleri
+> Bölümler: [`Rapor/Harun_Berke_Ozturk_Rapor_Bolum_3-5-6-7-8.docx`](./Rapor/) — şekil/tablo numaraları bölüm bazlıdır (Şekil 3.1, Tablo 5.1 …); ekran görüntüleri `Rapor/ekran-goruntuleri/` klasöründedir.
+- [x] Bölüm 3 (*Veritabanı/ER + MVVM, Kontroller, Data Binding ve Command örnekleri*)
+- [x] Bölüm 5 (*Hata Yönetimi*), Bölüm 6 (*Durum Takibi*), Bölüm 7 (*Raporlar ve Analizler*)
+- [x] Bölüm 8 (*Nielsen İlkeleri — 3 ilke*) + ilgili ekran görüntüleri
 
 ### 📋 Son Format Kontrolü *(👥 Birlikte)*
 - [ ] Yazı tipi: **Times New Roman, 12 punto**, **1.5 satır aralığı**
