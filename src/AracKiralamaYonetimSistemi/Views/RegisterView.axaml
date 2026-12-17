@@ -1,100 +1,147 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:AracKiralamaYonetimSistemi.ViewModels"
+             xmlns:controls="using:AracKiralamaYonetimSistemi.Controls"
              x:Class="AracKiralamaYonetimSistemi.Views.RegisterView"
              x:DataType="vm:RegisterViewModel">
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <Border Classes="card"
-                Width="470"
-                HorizontalAlignment="Center"
-                VerticalAlignment="Center"
-                Margin="0,12">
-            <StackPanel Spacing="14">
-                <StackPanel Spacing="4" HorizontalAlignment="Center" Margin="0,0,0,4">
-                    <TextBlock Text="Yeni Müşteri Kaydı"
-                               FontSize="23"
+    <Grid ColumnDefinitions="1.02*,0.98*">
+        <!-- Sol Kurumsal Marka Paneli -->
+        <Border Grid.Column="0"
+                Background="{DynamicResource HeroBackgroundBrush}"
+                BorderBrush="{DynamicResource CardBorderBrush}"
+                BorderThickness="0,0,1,0">
+            <DockPanel Margin="56,48">
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="12">
+                    <controls:BrandLogo Width="56" Height="56" />
+                    <StackPanel VerticalAlignment="Center" Spacing="2">
+                        <TextBlock Text="ARAÇ KİRALAMA" FontSize="16" FontWeight="Bold" LetterSpacing="1.5" Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <TextBlock Text="Yönetim Sistemi · Grup 5" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" />
+                    </StackPanel>
+                </StackPanel>
+
+                <TextBlock DockPanel.Dock="Bottom"
+                           Text="Kırklareli Üniversitesi · Yazılım Mühendisliği · Görsel Programlama"
+                           FontSize="12"
+                           Foreground="{DynamicResource TextSubtleBrush}" />
+
+                <StackPanel VerticalAlignment="Center" Spacing="22" MaxWidth="450" HorizontalAlignment="Left">
+                    <Border Width="52" Height="4" CornerRadius="2" Background="{DynamicResource AccentBrush}" HorizontalAlignment="Left" />
+                    <TextBlock Text="Saniyeler İçinde&#x0a;Müşteri Hesabınızı&#x0a;Oluşturun."
+                               FontSize="36"
                                FontWeight="Bold"
-                               Foreground="White"
-                               HorizontalAlignment="Center" />
-                    <TextBlock Text="Bilgilerinizi eksiksiz doldurarak hemen hesap oluşturun."
-                               FontSize="13"
-                               Foreground="#94A3B8"
-                               HorizontalAlignment="Center" />
-                </StackPanel>
-
-                <StackPanel>
-                    <TextBlock Text="Ad Soyad *" Classes="field-label" />
-                    <TextBox Text="{Binding FullName}"
-                             Classes="form-input"
-                             Watermark="Örn. Zeynep Demir" />
-                </StackPanel>
-
-                <StackPanel>
-                    <TextBlock Text="E-posta Adresi *" Classes="field-label" />
-                    <TextBox Text="{Binding Email}"
-                             Classes="form-input"
-                             Watermark="ornek@arackiralama.com" />
-                </StackPanel>
-
-                <StackPanel>
-                    <TextBlock Text="Telefon Numarası *" Classes="field-label" />
-                    <TextBox Text="{Binding Phone}"
-                             Classes="form-input"
-                             Watermark="05XX XXX XX XX" />
-                </StackPanel>
-
-                <StackPanel Spacing="8">
-                    <TextBlock Text="Parola *" Classes="field-label" />
-                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                        <TextBox Grid.Column="0"
-                                 Text="{Binding Password}"
-                                 PasswordChar="{Binding PasswordMaskChar}"
-                                 Classes="form-input"
-                                 Watermark="Güçlü bir parola belirleyiniz" />
-                        <Button Grid.Column="1"
-                                Content="{Binding PasswordToggleText}"
-                                Command="{Binding TogglePasswordVisibilityCommand}"
-                                Classes="secondary"
-                                Width="74" />
-                    </Grid>
-
-                    <!-- Canlı Parola Kuralı İpuçları (Nielsen: Hatırlama Yerine Tanıma) -->
-                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="4" Margin="2,2,0,0">
-                        <TextBlock Grid.Row="0" Grid.Column="0" Text="● En az 8 karakter" FontSize="12" Foreground="{Binding LengthRuleBrush}" />
-                        <TextBlock Grid.Row="0" Grid.Column="1" Text="● En az 1 büyük harf" FontSize="12" Foreground="{Binding UpperRuleBrush}" />
-                        <TextBlock Grid.Row="1" Grid.Column="0" Text="● En az 1 küçük harf" FontSize="12" Foreground="{Binding LowerRuleBrush}" />
-                        <TextBlock Grid.Row="1" Grid.Column="1" Text="● En az 1 rakam" FontSize="12" Foreground="{Binding DigitRuleBrush}" />
-                    </Grid>
-                </StackPanel>
-
-                <Border Classes="error-box" IsVisible="{Binding HasError}">
-                    <TextBlock Text="{Binding ErrorMessage}"
-                               Foreground="#FCA5A5"
-                               FontSize="13"
+                               LineHeight="44"
+                               Foreground="{DynamicResource TextPrimaryBrush}" />
+                    <TextBlock Text="Kayıt olduktan sonra filodaki tüm müsait araçları filtreleyebilir, tarih aralığı seçerek anında kiralama talebi oluşturabilirsiniz."
+                               FontSize="15"
+                               LineHeight="23"
+                               Foreground="{DynamicResource TextMutedBrush}"
                                TextWrapping="Wrap" />
-                </Border>
-
-                <Button Content="Kayıt Ol"
-                        Command="{Binding RegisterCommand}"
-                        IsEnabled="{Binding IsNotBusy}"
-                        IsDefault="True"
-                        Classes="primary"
-                        HorizontalAlignment="Stretch"
-                        Margin="0,4,0,0" />
-
-                <StackPanel Orientation="Horizontal"
-                            HorizontalAlignment="Center"
-                            Spacing="4">
-                    <TextBlock Text="Zaten hesabınız var mı?"
-                               Foreground="#94A3B8"
-                               VerticalAlignment="Center" />
-                    <Button Content="Giriş Yap"
-                            Command="{Binding GoToLoginCommand}"
-                            Classes="link"
-                            FontWeight="SemiBold" />
                 </StackPanel>
-            </StackPanel>
+            </DockPanel>
         </Border>
-    </ScrollViewer>
+
+        <!-- Sağ Kayıt Formu Alanı -->
+        <ScrollViewer Grid.Column="1" Background="{DynamicResource AppBackgroundBrush}" VerticalScrollBarVisibility="Auto">
+            <Border Classes="card-elevated"
+                    Width="450"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Margin="24,64,24,24">
+                <StackPanel Spacing="15">
+                    <StackPanel Spacing="4" Margin="0,0,0,4">
+                        <TextBlock Text="Yeni Müşteri Kaydı"
+                                   FontSize="24"
+                                   FontWeight="Bold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <TextBlock Text="Tüm zorunlu alanları eksiksiz doldurunuz."
+                                   FontSize="13"
+                                   Foreground="{DynamicResource TextMutedBrush}" />
+                    </StackPanel>
+
+                    <StackPanel>
+                        <TextBlock Text="Ad Soyad *" Classes="field-label" />
+                        <TextBox Text="{Binding FullName}"
+                                 Classes="form-input"
+                                 Watermark="Örn. Zeynep Demir" />
+                    </StackPanel>
+
+                    <StackPanel>
+                        <TextBlock Text="E-posta Adresi *" Classes="field-label" />
+                        <TextBox Text="{Binding Email}"
+                                 Classes="form-input"
+                                 Watermark="ornek@arackiralama.com" />
+                    </StackPanel>
+
+                    <StackPanel>
+                        <TextBlock Text="Telefon Numarası *" Classes="field-label" />
+                        <TextBox Text="{Binding Phone}"
+                                 Classes="form-input"
+                                 Watermark="05XX XXX XX XX" />
+                    </StackPanel>
+
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Parola *" Classes="field-label" />
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <TextBox Grid.Column="0"
+                                     Text="{Binding Password}"
+                                     PasswordChar="{Binding PasswordMaskChar}"
+                                     Classes="form-input"
+                                     Watermark="Güçlü bir parola belirleyiniz" />
+                            <Button Grid.Column="1"
+                                    Content="{Binding PasswordToggleText}"
+                                    Command="{Binding TogglePasswordVisibilityCommand}"
+                                    Classes="secondary"
+                                    Width="76" />
+                        </Grid>
+
+                        <!-- Canlı Parola Kuralı Göstergeleri -->
+                        <Border Background="{DynamicResource CardSubtleBackgroundBrush}"
+                                BorderBrush="{DynamicResource CardBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Padding="12,9">
+                            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="5">
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="● En az 8 karakter" FontSize="12" Foreground="{Binding LengthRuleBrush}" />
+                                <TextBlock Grid.Row="0" Grid.Column="1" Text="● En az 1 büyük harf" FontSize="12" Foreground="{Binding UpperRuleBrush}" />
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="● En az 1 küçük harf" FontSize="12" Foreground="{Binding LowerRuleBrush}" />
+                                <TextBlock Grid.Row="1" Grid.Column="1" Text="● En az 1 rakam" FontSize="12" Foreground="{Binding DigitRuleBrush}" />
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+
+                    <Border Classes="error-box" IsVisible="{Binding HasError}">
+                        <TextBlock Text="{Binding ErrorMessage}"
+                                   Foreground="{DynamicResource ErrorTextBrush}"
+                                   FontSize="13"
+                                   TextWrapping="Wrap" />
+                    </Border>
+
+                    <Button Content="Kayıt Ol"
+                            Command="{Binding RegisterCommand}"
+                            IsEnabled="{Binding IsNotBusy}"
+                            IsDefault="True"
+                            Classes="primary"
+                            HorizontalAlignment="Stretch"
+                            Margin="0,4,0,0" />
+
+                    <Border Height="1" Background="{DynamicResource DividerBrush}" Margin="0,2" />
+
+                    <StackPanel Orientation="Horizontal"
+                                HorizontalAlignment="Center"
+                                Spacing="4">
+                        <TextBlock Text="Zaten hesabınız var mı?"
+                                   Foreground="{DynamicResource TextMutedBrush}"
+                                   FontSize="13.5"
+                                   VerticalAlignment="Center" />
+                        <Button Content="Giriş Yap"
+                                Command="{Binding GoToLoginCommand}"
+                                Classes="link"
+                                FontSize="13.5"
+                                FontWeight="SemiBold" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </ScrollViewer>
+    </Grid>
 </UserControl>

@@ -1,20 +1,26 @@
 ﻿using System;
+using Avalonia;
 using Avalonia.Media;
+using Avalonia.Styling;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using AracKiralamaYonetimSistemi.Models;
 using AracKiralamaYonetimSistemi.Services;
 using AracKiralamaYonetimSistemi.Services.Interfaces;
+using System.Threading;
+using System.Threading.Tasks;
+using Avalonia.Threading;
 
 namespace AracKiralamaYonetimSistemi.ViewModels;
 
 /// <summary>
-/// Ana pencere çerçevesini, rol bazlı sol menü görünürlüğünü, bildirim şeridini ve onay diyaloğunu yönetir.
+/// Ana pencere çerçevesini, rol bazlı sol menü görünürlüğünü, canlı tema geçişini, bildirim şeridini ve onay diyaloğunu yönetir.
 /// </summary>
 public partial class MainWindowViewModel : ViewModelBase
 {
     private readonly IAuthService _authService = new AuthService();
     private Action? _pendingConfirmAction;
+    private CancellationTokenSource? _notificationCts;
 
     [ObservableProperty]
     private ViewModelBase? _currentPage;
@@ -23,6 +29,7 @@ public partial class MainWindowViewModel : ViewModelBase
     private string _pageTitle = "Araç Kiralama Yönetim Sistemi";
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsNotLoggedIn))]
     private bool _isLoggedIn;
 
     [ObservableProperty]
@@ -33,6 +40,11 @@ public partial class MainWindowViewModel : ViewModelBase
 
     [ObservableProperty]
     private bool _isAdmin;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsLightTheme))]
+    [NotifyPropertyChangedFor(nameof(ThemeToggleLabel))]
+    private bool _isDarkTheme = true;
 
     [ObservableProperty]
     private string _currentUserName = string.Empty;
@@ -58,10 +70,27 @@ public partial class MainWindowViewModel : ViewModelBase
     [ObservableProperty]
     private string _confirmMessage = string.Empty;
 
+    public bool IsNotLoggedIn => !IsLoggedIn;
+    public bool IsLightTheme => !IsDarkTheme;
+    public string ThemeToggleLabel => IsDarkTheme ? "Açık Tema" : "Koyu Tema";
+
     public MainWindowViewModel()
     {
         SessionService.Instance.SessionChanged += RefreshSessionState;
         RefreshSessionState();
+    }
+
+    /// <summary>Uygulama genelinde koyu ve açık tema arasında anlık geçiş yapar.</summary>
+    [RelayCommand]
+    private void ToggleTheme()
+    {
+        IsDarkTheme = !IsDarkTheme;
+        if (Application.Current is not null)
+        {
+            Application.Current.RequestedThemeVariant = IsDarkTheme
+                ? ThemeVariant.Dark
+                : ThemeVariant.Light;
+        }
     }
 
     /// <summary>Aktif oturumdaki kullanıcı rolüne göre sol menü yetkilerini ve başlangıç ekranını günceller.</summary>
@@ -122,9 +151,13 @@ public partial class MainWindowViewModel : ViewModelBase
             onNavigateToLogin: () => OpenLoginView());
     }
 
-    /// <summary>Üst bildirim şeridinde başarı, hata veya bilgi mesajı gösterir (Nielsen: Sistem Durumunun Görünürlüğü).</summary>
+    /// <summary>Sağ altta otomatik kapanan bildirim (toast) gösterir (Nielsen: Sistem Durumunun Görünürlüğü).</summary>
     public void ShowNotification(string message, bool isError = false, bool isSuccess = false)
     {
+        _notificationCts?.Cancel();
+        _notificationCts = new CancellationTokenSource();
+        var token = _notificationCts.Token;
+
         NotificationMessage = message;
         NotificationBackground = isError
             ? SolidColorBrush.Parse("#DC2626")
@@ -132,11 +165,19 @@ public partial class MainWindowViewModel : ViewModelBase
                 ? SolidColorBrush.Parse("#16A34A")
                 : SolidColorBrush.Parse("#2563EB");
         IsNotificationVisible = true;
-    }
+
+        var durationMs = isError ? 6000 : 4000;
+        _ = Task.Delay(durationMs, token).ContinueWith(t =>
+        {
+            if (!t.IsCanceled)
+                Dispatcher.UIThread.Post(() => IsNotificationVisible = false);
+        }, TaskScheduler.Default);
+     }
 
     [RelayCommand]
     private void DismissNotification()
     {
+        _notificationCts?.Cancel();
         IsNotificationVisible = false;
     }
 
