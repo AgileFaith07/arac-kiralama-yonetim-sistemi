@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using AracKiralamaYonetimSistemi.Models;
 using AracKiralamaYonetimSistemi.Services;
+using AracKiralamaYonetimSistemi.Services.Interfaces;
 
 namespace AracKiralamaYonetimSistemi.ViewModels;
 
@@ -12,6 +13,7 @@ namespace AracKiralamaYonetimSistemi.ViewModels;
 /// </summary>
 public partial class MainWindowViewModel : ViewModelBase
 {
+    private readonly IAuthService _authService = new AuthService();
     private Action? _pendingConfirmAction;
 
     [ObservableProperty]
@@ -82,17 +84,42 @@ public partial class MainWindowViewModel : ViewModelBase
 
         if (!IsLoggedIn)
         {
-            PageTitle = "Giriş ve Kayıt";
-            CurrentPage = new PlaceholderViewModel(
-                "Araç Kiralama Yönetim Sistemi",
-                "Ortak MainWindow çerçevesi hazır! Faz 1'de Giriş & Kayıt ekranı doğrudan buraya bağlanacaktır.",
-                "Grup 5");
+            OpenLoginView();
             return;
         }
 
         if (IsCustomer) NavigateCustomerVehicles();
         else if (IsStaff) NavigateStaffRequests();
         else if (IsAdmin) NavigateAdminFleet();
+    }
+
+    /// <summary>Giriş ekranını açar ve başarılı girişte oturumu başlatır.</summary>
+    private void OpenLoginView(string? prefillEmail = null)
+    {
+        PageTitle = "Giriş Yap";
+        CurrentPage = new LoginViewModel(
+            _authService,
+            onLoginSuccess: user =>
+            {
+                SessionService.Instance.Login(user);
+                ShowNotification($"Hoş geldiniz, {user.FullName}!", isSuccess: true);
+            },
+            onNavigateToRegister: OpenRegisterView,
+            prefillEmail: prefillEmail);
+    }
+
+    /// <summary>Yeni müşteri kayıt ekranını açar.</summary>
+    private void OpenRegisterView()
+    {
+        PageTitle = "Yeni Müşteri Kaydı";
+        CurrentPage = new RegisterViewModel(
+            _authService,
+            onRegisterSuccess: email =>
+            {
+                OpenLoginView(email);
+                ShowNotification("Kayıt başarıyla tamamlandı! E-posta ve parolanızla giriş yapabilirsiniz.", isSuccess: true);
+            },
+            onNavigateToLogin: () => OpenLoginView());
     }
 
     /// <summary>Üst bildirim şeridinde başarı, hata veya bilgi mesajı gösterir (Nielsen: Sistem Durumunun Görünürlüğü).</summary>

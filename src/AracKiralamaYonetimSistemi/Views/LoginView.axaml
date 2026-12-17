@@ -1,0 +1,77 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AracKiralamaYonetimSistemi.ViewModels"
+             x:Class="AracKiralamaYonetimSistemi.Views.LoginView"
+             x:DataType="vm:LoginViewModel">
+
+    <Border Classes="card"
+            Width="430"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center">
+        <StackPanel Spacing="16">
+            <StackPanel Spacing="6" HorizontalAlignment="Center" Margin="0,0,0,6">
+                <TextBlock Text="🚗" FontSize="34" HorizontalAlignment="Center" />
+                <TextBlock Text="Giriş Yap"
+                           FontSize="24"
+                           FontWeight="Bold"
+                           Foreground="White"
+                           HorizontalAlignment="Center" />
+                <TextBlock Text="Araç Kiralama Yönetim Sistemi · Grup 5"
+                           FontSize="13"
+                           Foreground="#94A3B8"
+                           HorizontalAlignment="Center" />
+            </StackPanel>
+
+            <StackPanel>
+                <TextBlock Text="E-posta Adresi" Classes="field-label" />
+                <TextBox Text="{Binding Email}"
+                         Classes="form-input"
+                         Watermark="ornek@arackiralama.com" />
+            </StackPanel>
+
+            <StackPanel>
+                <TextBlock Text="Parola" Classes="field-label" />
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <TextBox Grid.Column="0"
+                             Text="{Binding Password}"
+                             PasswordChar="{Binding PasswordMaskChar}"
+                             Classes="form-input"
+                             Watermark="Parolanızı giriniz" />
+                    <Button Grid.Column="1"
+                            Content="{Binding PasswordToggleText}"
+                            Command="{Binding TogglePasswordVisibilityCommand}"
+                            Classes="secondary"
+                            Width="74" />
+                </Grid>
+            </StackPanel>
+
+            <Border Classes="error-box" IsVisible="{Binding HasError}">
+                <TextBlock Text="{Binding ErrorMessage}"
+                           Foreground="#FCA5A5"
+                           FontSize="13"
+                           TextWrapping="Wrap" />
+            </Border>
+
+            <Button Content="Giriş Yap"
+                    Command="{Binding LoginCommand}"
+                    IsEnabled="{Binding IsNotBusy}"
+                    IsDefault="True"
+                    Classes="primary"
+                    HorizontalAlignment="Stretch"
+                    Margin="0,4,0,0" />
+
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Center"
+                        Spacing="4"
+                        Margin="0,4,0,0">
+                <TextBlock Text="Hesabınız yok mu?"
+                           Foreground="#94A3B8"
+                           VerticalAlignment="Center" />
+                <Button Content="Kayıt Ol"
+                        Command="{Binding GoToRegisterCommand}"
+                        Classes="link"
+                        FontWeight="SemiBold" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

@@ -1,0 +1,92 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Ortak Kart Stili -->
+    <Style Selector="Border.card">
+        <Setter Property="Background" Value="#1E293B" />
+        <Setter Property="BorderBrush" Value="#334155" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Padding" Value="24" />
+    </Style>
+
+    <!-- Form Etiketleri -->
+    <Style Selector="TextBlock.field-label">
+        <Setter Property="Foreground" Value="#CBD5E1" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Margin" Value="0,0,0,4" />
+    </Style>
+
+    <!-- Form Metin Kutuları -->
+    <Style Selector="TextBox.form-input">
+        <Setter Property="Background" Value="#0F172A" />
+        <Setter Property="BorderBrush" Value="#334155" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Padding" Value="12,10" />
+        <Setter Property="FontSize" Value="14" />
+    </Style>
+
+    <!-- Hata Uyarı Kutusu -->
+    <Style Selector="Border.error-box">
+        <Setter Property="Background" Value="#450A0A" />
+        <Setter Property="BorderBrush" Value="#DC2626" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Padding" Value="12,10" />
+    </Style>
+
+    <!-- Birincil Aksiyon Butonu -->
+    <Style Selector="Button.primary">
+        <Setter Property="Background" Value="#2563EB" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Padding" Value="16,11" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="#1D4ED8" />
+        <Setter Property="Foreground" Value="White" />
+    </Style>
+
+    <!-- İkincil Buton -->
+    <Style Selector="Button.secondary">
+        <Setter Property="Background" Value="#334155" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Padding" Value="14,10" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.secondary:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="#475569" />
+        <Setter Property="Foreground" Value="White" />
+    </Style>
+
+    <!-- Tehlike / Silme / İptal Butonu -->
+    <Style Selector="Button.danger">
+        <Setter Property="Background" Value="#DC2626" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Padding" Value="14,10" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.danger:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="#B91C1C" />
+        <Setter Property="Foreground" Value="White" />
+    </Style>
+
+    <!-- Bağlantı Görünümlü Buton -->
+    <Style Selector="Button.link">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Foreground" Value="#60A5FA" />
+        <Setter Property="Padding" Value="4,2" />
+    </Style>
+    <Style Selector="Button.link:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="#93C5FD" />
+    </Style>
+</Styles>
