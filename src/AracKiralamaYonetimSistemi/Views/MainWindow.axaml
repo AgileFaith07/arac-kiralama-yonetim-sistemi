@@ -7,7 +7,7 @@
         mc:Ignorable="d" d:DesignWidth="1240" d:DesignHeight="760"
         x:Class="AracKiralamaYonetimSistemi.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
-        Icon="/Assets/avalonia-logo.ico"
+        Icon="/Assets/alvero-logo.ico"
         Title="Alvero Oto Kiralama — Araç Kiralama Yönetim Sistemi"
         Width="1240" Height="760"
         MinWidth="960" MinHeight="620"
