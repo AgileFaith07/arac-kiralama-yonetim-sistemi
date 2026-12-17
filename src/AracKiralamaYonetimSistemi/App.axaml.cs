@@ -6,6 +6,7 @@ using System.Linq;
 using Avalonia.Markup.Xaml;
 using AracKiralamaYonetimSistemi.ViewModels;
 using AracKiralamaYonetimSistemi.Views;
+using AracKiralamaYonetimSistemi.Data;
 
 namespace AracKiralamaYonetimSistemi;
 
@@ -23,6 +24,10 @@ public partial class App : Application
             // Avoid duplicate validations from both Avalonia and the CommunityToolkit. 
             // More info: https://docs.avaloniaui.net/docs/guides/development-guides/data-validation#manage-validationplugins
             DisableAvaloniaDataAnnotationValidation();
+            using (var db = new AppDbContext())
+            {
+                db.Database.EnsureCreated();
+            }
             desktop.MainWindow = new MainWindow
             {
                 DataContext = new MainWindowViewModel(),
