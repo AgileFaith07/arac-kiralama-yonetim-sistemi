@@ -1,0 +1,257 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AracKiralamaYonetimSistemi.ViewModels"
+             xmlns:models="using:AracKiralamaYonetimSistemi.Models"
+             xmlns:conv="using:AracKiralamaYonetimSistemi.Converters"
+             x:Class="AracKiralamaYonetimSistemi.Views.AdminFleetView"
+             x:DataType="vm:AdminFleetViewModel"
+             Padding="24">
+
+    <Grid RowDefinitions="Auto,*" RowSpacing="18">
+        <!-- Üst 4 KPI Özet Kartı -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,*,*,*" ColumnSpacing="14">
+            <Border Grid.Column="0" Classes="card" Padding="18,14">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="TOPLAM FİLO" FontSize="11" FontWeight="Bold" LetterSpacing="0.8" Foreground="{DynamicResource TextSubtleBrush}" />
+                    <TextBlock Text="{Binding TotalCount}" FontSize="26" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" Classes="card" Padding="18,14">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="MÜSAİT ARAÇLAR" FontSize="11" FontWeight="Bold" LetterSpacing="0.8" Foreground="{DynamicResource TextSubtleBrush}" />
+                    <TextBlock Text="{Binding AvailableCount}" FontSize="26" FontWeight="Bold" Foreground="#22C55E" />
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="2" Classes="card" Padding="18,14">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="BAKIMDA" FontSize="11" FontWeight="Bold" LetterSpacing="0.8" Foreground="{DynamicResource TextSubtleBrush}" />
+                    <TextBlock Text="{Binding MaintenanceCount}" FontSize="26" FontWeight="Bold" Foreground="#F59E0B" />
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="3" Classes="card" Padding="18,14">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="PASİF ARAÇLAR" FontSize="11" FontWeight="Bold" LetterSpacing="0.8" Foreground="{DynamicResource TextSubtleBrush}" />
+                    <TextBlock Text="{Binding InactiveCount}" FontSize="26" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Alt 2 Sütun: Sol Araç Tablosu + Sağ 10 Alanlı Ekle/Düzenle Paneli -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,400" ColumnSpacing="18">
+            <!-- Sol: Arama, Liste ve Hızlı Durum İşlemleri -->
+            <Border Grid.Column="0" Classes="card" Padding="20">
+                <Grid RowDefinitions="Auto,*,Auto" RowSpacing="14">
+                    <!-- Arama ve Filtre Çubuğu -->
+                    <Grid Grid.Row="0" ColumnDefinitions="*,140,Auto" ColumnSpacing="10">
+                        <TextBox Grid.Column="0"
+                                 Text="{Binding SearchText}"
+                                 Classes="form-input"
+                                 Watermark="Plaka, marka, model veya kategori ara..." />
+                        <ComboBox Grid.Column="1"
+                                  ItemsSource="{Binding StatusFilterOptions}"
+                                  SelectedItem="{Binding SelectedStatusFilter}"
+                                  HorizontalAlignment="Stretch"
+                                  VerticalAlignment="Stretch" />
+                        <Button Grid.Column="2"
+                                Content="+ Yeni Araç"
+                                Command="{Binding StartNewVehicleCommand}"
+                                Classes="primary"
+                                Padding="16,10" />
+                    </Grid>
+
+                    <!-- Araç Filosu Tablosu -->
+                    <DataGrid Grid.Row="1"
+                              ItemsSource="{Binding Vehicles}"
+                              SelectedItem="{Binding SelectedVehicle}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              GridLinesVisibility="Horizontal"
+                              BorderThickness="1"
+                              BorderBrush="{DynamicResource CardBorderBrush}"
+                              CornerRadius="10"
+                              RowHeight="52">
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Header="Fotoğraf" Width="74">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate x:DataType="models:Vehicle">
+                                        <Border Width="54" Height="36" CornerRadius="6" ClipToBounds="True"
+                                                Background="{DynamicResource CardSubtleBackgroundBrush}"
+                                                BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1"
+                                                HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <Grid>
+                                                <PathIcon Width="18" Height="18" Foreground="{DynamicResource TextSubtleBrush}"
+                                                          Data="M5,11L6.5,6.5H17.5L19,11M17.5,16A1.5,1.5 0 0,1 16,14.5A1.5,1.5 0 0,1 17.5,13A1.5,1.5 0 0,1 19,14.5A1.5,1.5 0 0,1 17.5,16M6.5,16A1.5,1.5 0 0,1 5,14.5A1.5,1.5 0 0,1 6.5,13A1.5,1.5 0 0,1 8,14.5A1.5,1.5 0 0,1 6.5,16M18.92,6C18.72,5.42 18.16,5 17.5,5H6.5C5.84,5 5.28,5.42 5.08,6L3,12V20A1,1 0 0,0 4,21H5A1,1 0 0,0 6,20V19H18V20A1,1 0 0,0 19,21H20A1,1 0 0,0 21,20V12L18.92,6Z" />
+                                                <Image Source="{Binding ImagePath, Converter={x:Static conv:VehicleImageConverter.Instance}}"
+                                                       Stretch="UniformToFill" />
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTextColumn Header="Plaka" Binding="{Binding PlateNumber}" x:DataType="models:Vehicle" Width="110" />
+                            <DataGridTextColumn Header="Araç" Binding="{Binding DisplayName}" x:DataType="models:Vehicle" Width="*" />
+                            <DataGridTextColumn Header="Kategori" Binding="{Binding Category}" x:DataType="models:Vehicle" Width="95" />
+                            <DataGridTextColumn Header="Yakıt / Vites" Binding="{Binding FuelType}" x:DataType="models:Vehicle" Width="90" />
+                            <DataGridTextColumn Header="Km" Binding="{Binding Mileage, StringFormat='{}{0:N0}'}" x:DataType="models:Vehicle" Width="85" />
+                            <DataGridTextColumn Header="Günlük (₺)" Binding="{Binding DailyRate, StringFormat='{}{0:N0} ₺'}" x:DataType="models:Vehicle" Width="100" />
+
+                            <DataGridTemplateColumn Header="Durum" Width="100">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate x:DataType="models:Vehicle">
+                                        <Border Background="{Binding Status, Converter={x:Static conv:StatusConverters.VehicleStatusBrush}}"
+                                                CornerRadius="12"
+                                                Padding="10,4"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Status, Converter={x:Static conv:StatusConverters.VehicleStatusText}}"
+                                                       Foreground="White"
+                                                       FontSize="11.5"
+                                                       FontWeight="SemiBold" />
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <!-- Seçili Araç Hızlı İşlemleri -->
+                    <DockPanel Grid.Row="2" IsVisible="{Binding HasSelectedVehicle}">
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+                            <Button Content="Müsait Yap" Command="{Binding SetSelectedAvailableCommand}" Classes="secondary" Padding="12,8" />
+                            <Button Content="Bakıma Al" Command="{Binding SetSelectedMaintenanceCommand}" Classes="secondary" Padding="12,8" />
+                            <Button Content="Sil / Pasifleştir" Command="{Binding RequestDeleteSelectedCommand}" Classes="danger" Padding="12,8" />
+                        </StackPanel>
+                        <TextBlock Text="Seçili araç üzerinde hızlı durum veya kaldırma işlemi yapabilirsiniz."
+                                   FontSize="12.5"
+                                   Foreground="{DynamicResource TextMutedBrush}"
+                                   VerticalAlignment="Center" />
+                    </DockPanel>
+                </Grid>
+            </Border>
+
+            <!-- Sağ: 10 Alanlı Araç Ekle / Düzenle Formu -->
+            <Border Grid.Column="1" Classes="card" Padding="20">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Spacing="12" Margin="0,0,6,0">
+                        <TextBlock Text="{Binding FormHeaderTitle}"
+                                   FontSize="18"
+                                   FontWeight="Bold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+
+                        <!-- Fotoğraf Önizleme ve Dosya Seçici -->
+                        <StackPanel Spacing="8">
+                            <Border Height="132"
+                                    CornerRadius="10"
+                                    ClipToBounds="True"
+                                    Background="{DynamicResource CardSubtleBackgroundBrush}"
+                                    BorderBrush="{DynamicResource CardBorderBrush}"
+                                    BorderThickness="1">
+                                <Grid>
+                                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="6">
+                                        <PathIcon Width="32" Height="32" Foreground="{DynamicResource TextSubtleBrush}"
+                                                  Data="M5,11L6.5,6.5H17.5L19,11M17.5,16A1.5,1.5 0 0,1 16,14.5A1.5,1.5 0 0,1 17.5,13A1.5,1.5 0 0,1 19,14.5A1.5,1.5 0 0,1 17.5,16M6.5,16A1.5,1.5 0 0,1 5,14.5A1.5,1.5 0 0,1 6.5,13A1.5,1.5 0 0,1 8,14.5A1.5,1.5 0 0,1 6.5,16M18.92,6C18.72,5.42 18.16,5 17.5,5H6.5C5.84,5 5.28,5.42 5.08,6L3,12V20A1,1 0 0,0 4,21H5A1,1 0 0,0 6,20V19H18V20A1,1 0 0,0 19,21H20A1,1 0 0,0 21,20V12L18.92,6Z" />
+                                        <TextBlock Text="Araç fotoğrafı seçilmedi" FontSize="12" Foreground="{DynamicResource TextSubtleBrush}" />
+                                    </StackPanel>
+                                    <Image Source="{Binding PreviewBitmap}" Stretch="UniformToFill" />
+                                </Grid>
+                            </Border>
+
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <Button Grid.Column="0"
+                                        Content="Fotoğraf Seç..."
+                                        Click="OnSelectPhotoClick"
+                                        Classes="secondary"
+                                        HorizontalAlignment="Stretch"
+                                        Padding="10,8" />
+                                <Button Grid.Column="1"
+                                        Content="Kaldır"
+                                        Command="{Binding ClearPhotoCommand}"
+                                        Classes="secondary"
+                                        Padding="12,8" />
+                            </Grid>
+                        </StackPanel>
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Plaka *" Classes="field-label" />
+                                <TextBox Text="{Binding PlateNumber}" Classes="form-input" Watermark="34 ABC 123" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="Model Yılı *" Classes="field-label" />
+                                <TextBox Text="{Binding YearText}" Classes="form-input" Watermark="2024" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Marka *" Classes="field-label" />
+                                <TextBox Text="{Binding Brand}" Classes="form-input" Watermark="Toyota" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="Model *" Classes="field-label" />
+                                <TextBox Text="{Binding Model}" Classes="form-input" Watermark="Corolla" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Kategori *" Classes="field-label" />
+                                <ComboBox ItemsSource="{Binding CategoryOptions}" SelectedItem="{Binding Category}" HorizontalAlignment="Stretch" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="Yakıt Türü *" Classes="field-label" />
+                                <ComboBox ItemsSource="{Binding FuelOptions}" SelectedItem="{Binding FuelType}" HorizontalAlignment="Stretch" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Vites Türü *" Classes="field-label" />
+                                <ComboBox ItemsSource="{Binding TransmissionOptions}" SelectedItem="{Binding Transmission}" HorizontalAlignment="Stretch" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="Araç Durumu *" Classes="field-label" />
+                                <ComboBox ItemsSource="{Binding VehicleStatusOptions}" SelectedIndex="{Binding SelectedStatusIndex}" HorizontalAlignment="Stretch" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Kilometre *" Classes="field-label" />
+                                <TextBox Text="{Binding MileageText}" Classes="form-input" Watermark="25000" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="Günlük Ücret (₺) *" Classes="field-label" />
+                                <TextBox Text="{Binding DailyRateText}" Classes="form-input" Watermark="1750" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Border Classes="error-box" IsVisible="{Binding HasFormError}">
+                            <TextBlock Text="{Binding FormErrorMessage}"
+                                       Foreground="{DynamicResource ErrorTextBrush}"
+                                       FontSize="12.5"
+                                       TextWrapping="Wrap" />
+                        </Border>
+
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" Margin="0,4,0,0">
+                            <Button Grid.Column="0"
+                                    Content="{Binding SaveButtonText}"
+                                    Command="{Binding SaveVehicleCommand}"
+                                    IsEnabled="{Binding IsNotBusy}"
+                                    Classes="primary"
+                                    HorizontalAlignment="Stretch" />
+                            <Button Grid.Column="1"
+                                    Content="Temizle"
+                                    Command="{Binding StartNewVehicleCommand}"
+                                    Classes="secondary" />
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

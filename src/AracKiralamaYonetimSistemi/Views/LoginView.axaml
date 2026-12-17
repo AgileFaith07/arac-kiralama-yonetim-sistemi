@@ -15,8 +15,8 @@
                 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="12">
                     <controls:BrandLogo Width="56" Height="56" />
                     <StackPanel VerticalAlignment="Center" Spacing="2">
-                        <TextBlock Text="ARAÇ KİRALAMA" FontSize="16" FontWeight="Bold" LetterSpacing="1.5" Foreground="{DynamicResource TextPrimaryBrush}" />
-                        <TextBlock Text="Yönetim Sistemi · Grup 5" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" />
+                        <TextBlock Text="ALVERO" FontSize="19" FontWeight="Bold" LetterSpacing="2" Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <TextBlock Text="Oto Kiralama · Grup 5" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" />
                     </StackPanel>
                 </StackPanel>
 

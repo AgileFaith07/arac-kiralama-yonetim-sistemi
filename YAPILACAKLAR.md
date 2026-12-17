@@ -43,13 +43,13 @@
 
 ### 🟦 Enes (Tema · Kimlik Doğrulama · Araç Filosu)
 - [x] Ortak Fluent tema, renk paleti ve durum rozeti dönüştürücüleri (`Styles/AppStyles.axaml`, `Converters/`)
-- [ ] 8–10 adet örnek araç fotoğrafının `Assets/Vehicles/` klasörüne eklenmesi
+- [x] 8–10 adet örnek araç fotoğrafının `Assets/Vehicles/` klasörüne eklenmesi (21 araç eklendi)
 - [x] `ValidationHelper` yazıldı (zorunlu alan, e-posta, parola güçlülüğü, plaka/ücret — birebir hata mesajları)
 - [x] `AuthService` (PBKDF2 şifre hashleme, giriş/kayıt) ve `SessionService` tamamlandı
 - [x] **Ekran 1:** Giriş ve Kayıt ekranları (XAML + ViewModel)
-- [ ] `ImageStorageService` yazıldı (fotoğrafı yerel `Data/Images/` klasörüne kopyalama)
-- [ ] `VehicleService` tamamlandı (CRUD, benzersiz plaka, pozitif ücret, bakım/pasifleştirme kuralları)
-- [ ] **Ekran 2:** Yönetici — Araç Filosu Yönetimi (10 alanlı form + fotoğraf seçici + bakım/pasif)
+- [x] `ImageStorageService` yazıldı (fotoğrafı yerel `Data/Images/` klasörüne kopyalama)
+- [x] `VehicleService` tamamlandı (CRUD, benzersiz plaka, pozitif ücret, bakım/pasifleştirme kuralları)
+- [x] **Ekran 2:** Yönetici — Araç Filosu Yönetimi (10 alanlı form + fotoğraf seçici + bakım/pasif)
 
 ### 🟩 Harun (Seed Data · Kiralama Motoru · Personel Operasyonları)
 - [ ] `DbInitializer` yazıldı (1 Yönetici, 1 Personel, 2 Müşteri, 8–10 araç, tüm durumlarda kiralamalar + 1 gecikmiş kiralama)

@@ -8,7 +8,7 @@
         x:Class="AracKiralamaYonetimSistemi.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
         Icon="/Assets/avalonia-logo.ico"
-        Title="Araç Kiralama Yönetim Sistemi — Grup 5"
+        Title="Alvero Oto Kiralama — Araç Kiralama Yönetim Sistemi"
         Width="1240" Height="760"
         MinWidth="960" MinHeight="620"
         WindowStartupLocation="CenterScreen"
@@ -34,11 +34,12 @@
                     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="10" Margin="2,0,4,28">
                         <controls:BrandLogo Width="46" Height="46" />
                         <StackPanel VerticalAlignment="Center" Spacing="2">
-                            <TextBlock Text="Araç Kiralama"
-                                       FontSize="17"
+                            <TextBlock Text="ALVERO"
+                                       FontSize="18"
                                        FontWeight="Bold"
+                                       LetterSpacing="1.5"
                                        Foreground="{DynamicResource TextPrimaryBrush}" />
-                            <TextBlock Text="Yönetim Sistemi · Grup 5"
+                            <TextBlock Text="Oto Kiralama · Grup 5"
                                        FontSize="11"
                                        Foreground="{DynamicResource TextMutedBrush}" />
                         </StackPanel>
@@ -180,7 +181,7 @@
                                     CornerRadius="8"
                                     Padding="12,6"
                                     VerticalAlignment="Center">
-                                <TextBlock Text="Grup 5 · Araç Kiralama"
+                                <TextBlock Text="Alvero Oto Kiralama · Grup 5"
                                            FontSize="12"
                                            Foreground="{DynamicResource TextMutedBrush}" />
                             </Border>
