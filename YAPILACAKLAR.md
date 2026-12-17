@@ -5,7 +5,7 @@
 **Proje Özeti ve Kurallar:** 👉 [README.md](./README.md)
 
 > [!TIP]
-> - **Takip Kuralı:** Bir görevi tamamladığınızda `[ ]` kutusunu `[x]` yapın. Merge çakışması yaşamamak için bu dosyadaki güncellemeleri yalnızca `dev` dalında yapmanız önerilir.
+> - **Takip Kuralı:** Bir görevi tamamladığınızda `[ ]` kutusunu `[x]` yapın. Tüm işler `feature/...` dallarında geliştirilip Pull Request ile `main` dalına birleştirilir.
 > - **Kodlama ve Yorum Standardı:** Oluşturulan her sınıf, arayüz ve kritik iş kuralı metodunun üstüne `/// <summary>` ile 1–2 cümlelik kısa Türkçe görev özeti eklenir. `Id` veya `Brand` gibi amacı zaten açık olan satırlar için gereksiz yorum eklenmez.
 
 ---
@@ -14,8 +14,8 @@
 
 | Faz | Kapsam | Sorumlu | Hedef Tarih | Durum |
 | :--- | :--- | :--- | :--- | :--- |
-| **Faz 0** | İdari Kayıt, Repo ve Ortak Mimari İskelet | 👥 Birlikte | 17 Aralık | 🟡 Devam Ediyor |
-| **Faz 1** | İlk Dikey Dilimler (Auth/Filo & Durum Motoru/Personel) | 🟦 Enes · 🟩 Harun | 17–18 Aralık | ⚪ Beklemede |
+| **Faz 0** | İdari Kayıt, Repo ve Ortak Mimari İskelet | 👥 Birlikte | 17 Aralık | 🟢 Tamamlandı |
+| **Faz 1** | İlk Dikey Dilimler (Auth/Filo & Durum Motoru/Personel) | 🟦 Enes · 🟩 Harun | 17–18 Aralık | 🟡 Devam Ediyor |
 | **Faz 2** | İkinci Dikey Dilimler (Müşteri & Özet/Kullanıcı/Rapor) | 🟦 Enes · 🟩 Harun | 18–19 Aralık | ⚪ Beklemede |
 | **Faz 3** | Entegrasyon, 8 Kabul Testi ve Nielsen UX Kontrolü | 👥 Birlikte | 19 Aralık | ⚪ Beklemede |
 | **Faz 4** | Akademik Proje Raporu (9 Bölüm + PDF) | 🟦 Enes · 🟩 Harun | 19–20 Aralık | ⚪ Beklemede |
@@ -26,16 +26,16 @@
 ## Faz 0 · İdari Hazırlık ve Ortak İskelet *(👥 Birlikte)*
 
 - [x] Teams `Görsel_Programlama_Proje_Grupları` Excel kaydı yapıldı (**Grup 5**)
-- [x] GitHub üzerinde **Private** depo açıldı ve `main` / `dev` dalları oluşturuldu
+- [x] GitHub üzerinde **Private** depo açıldı ve `main` ana dalı yapılandırıldı
 - [x] `.gitignore`, `README.md` ve `YAPILACAKLAR.md` hazırlandı
-- [ ] Harun GitHub Collaborator olarak eklendi ve daveti kabul etti
+- [x] Harun GitHub Collaborator olarak eklendi ve daveti kabul etti
 - [x] `.NET 8` + `Avalonia UI 11` MVVM solution oluşturuldu (`src/AracKiralamaYonetimSistemi`)
 - [x] NuGet paketleri kuruldu (`Avalonia.Desktop`, `Fluent`, `DataGrid`, `CommunityToolkit.Mvvm`, `EF Core SQLite`)
 - [x] `LiveChartsCore.SkiaSharpView.Avalonia` paketi eklendi ve derleme testi geçti
 - [x] 4 tablo modeli (`User`, `Vehicle`, `Rental`, `RentalHandover`) ve Enum'lar tanımlandı
 - [x] `AppDbContext` kuruldu (göreceli SQLite yolu, Unique plaka/e-posta ve FK ilişkileri)
 - [x] 5 ortak servis arayüzü (`IAuthService`, `IVehicleService`, `IRentalService`, `IUserManagementService`, `IReportService`) tanımlandı
-- [ ] `MainWindow` rol bazlı sol menü, bildirim banner'ı ve onay diyaloğu iskeleti oluşturuldu
+- [x] `MainWindow` rol bazlı sol menü, bildirim banner'ı ve onay diyaloğu iskeleti oluşturuldu
 
 ---
 
@@ -80,7 +80,7 @@
 
 ## Faz 3 · Entegrasyon ve 8 Zorunlu Kabul Testi *(👥 Birlikte)*
 
-- [ ] Tüm dallar `dev` üzerinde birleştirildi ve sıfır hatayla derleniyor
+- [ ] Tüm dallar `main` üzerinde birleştirildi ve sıfır hatayla derleniyor
 - [ ] **Test 1 — Çoklu Rol:** Müşteri, Personel ve Yönetici yalnızca kendi yetki ekranlarını görüyor
 - [ ] **Test 2 — Kayıt Doğrulama:** Boş alanda `"Ad-soyad alanı boş bırakılamaz."`, zayıf parolada birebir parola hatası çıkıyor
 - [ ] **Test 3 — Çakışma & Yeniden Kontrol:** Aynı tarihe 2 talep açıldı → ilki onaylandı → ikincisinde `"Bu araç seçilen tarih aralığında müsait değildir."` çıktı

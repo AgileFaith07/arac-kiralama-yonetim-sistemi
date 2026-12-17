@@ -218,16 +218,15 @@ Görsel Programlama Dönem Ödevi/
 ```bash
 git clone https://github.com/AgileFaith07/arac-kiralama-yonetim-sistemi.git
 cd arac-kiralama-yonetim-sistemi
-git checkout dev
 ```
 
 ### Günlük Akış (VS Code veya Terminal)
-1. **Başlarken çek:** `git checkout dev && git pull origin dev` *(VS Code: Source Control → `⋯` → Pull)*
-2. **Kendi dalında geliştir:** `git checkout -b feature/enes-auth` veya `feature/harun-personel`
-3. **Kaydet ve gönder:** `git add .` → `git commit -m "feat: ..."` → `git push -u origin <dal-adi>`
-4. **Birleştir:** Modül bitince GitHub'da `dev` dalına Pull Request aç. `main` dalı yalnızca test edilmiş sürümler içindir.
+1. **Başlarken güncel kodu çek:** `git checkout main && git pull origin main` *(VS Code: Source Control → `⋯` → Pull)*
+2. **Kendi özellik dalını aç:** `git checkout -b feature/enes-auth` veya `feature/harun-personel`
+3. **Kaydet ve gönder:** `git add .` → `git commit -m "Açıklayıcı Türkçe mesaj"` → `git push -u origin <dal-adi>`
+4. **Birleştir:** Modül bitip `dotnet build` hatasız geçtiğinde GitHub'da **`main`** dalına Pull Request aç ve birleştir.
 
-### Çalıştırma *(Faz 0 Sonrası)*
+### Çalıştırma
 ```bash
 dotnet restore
 dotnet build
@@ -235,7 +234,7 @@ dotnet run --project src/AracKiralamaYonetimSistemi
 ```
 
 > [!WARNING]
-> Çakışmayı önlemek için yerel `.db` dosyalarını kesinlikle commit'lemeyin (`.gitignore` otomatik gizler) ve `YAPILACAKLAR.md` tik güncellemelerini yalnızca `dev` dalında yapın.
+> Çakışmayı önlemek için yerel `.db` dosyalarını kesinlikle commit'lemeyin (`.gitignore` otomatik gizler) ve `YAPILACAKLAR.md` tik güncellemelerini yalnızca kendi PR'ınızla veya doğrudan güncel `main` üzerinde yapın.
 
 ---
 
