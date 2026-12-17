@@ -19,6 +19,7 @@ namespace AracKiralamaYonetimSistemi.ViewModels;
 public partial class MainWindowViewModel : ViewModelBase
 {
     private readonly IAuthService _authService = new AuthService();
+    private readonly IVehicleService _vehicleService = new VehicleService();
     private Action? _pendingConfirmAction;
     private CancellationTokenSource? _notificationCts;
 
@@ -251,7 +252,7 @@ public partial class MainWindowViewModel : ViewModelBase
     {
         if (!IsAdmin) return;
         PageTitle = "Araç Filosu Yönetimi";
-        CurrentPage = new PlaceholderViewModel(PageTitle, "Araç ekleme, düzenleme, bakım ve pasifleştirme", "Yönetici");
+        CurrentPage = new AdminFleetViewModel(_vehicleService, ShowNotification, ShowConfirmation);
     }
 
     [RelayCommand]
