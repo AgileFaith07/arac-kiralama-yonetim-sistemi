@@ -1,0 +1,237 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AracKiralamaYonetimSistemi.ViewModels"
+             x:Class="AracKiralamaYonetimSistemi.Views.AdminUsersView"
+             x:DataType="vm:AdminUsersViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="Grid.blurred">
+            <Setter Property="Effect" Value="blur(8)" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid>
+        <Grid Classes.blurred="{Binding IsAddStaffOpen}" Margin="24" RowDefinitions="Auto,*" RowSpacing="18">
+            <!-- Üst 4 Özet Kartı (tıklayınca rol filtresi uygular) -->
+            <Grid Grid.Row="0" ColumnDefinitions="*,*,*,*" ColumnSpacing="14">
+                <Button Grid.Column="0" Classes="kpi" Command="{Binding FilterByCommand}" CommandParameter="Tümü" ToolTip.Tip="Tüm kullanıcıları göster">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="TOPLAM KULLANICI" FontSize="11" FontWeight="Bold" LetterSpacing="0.8" Foreground="{DynamicResource TextSubtleBrush}" />
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <TextBlock Text="{Binding TotalCount}" FontSize="26" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                            <TextBlock Text="{Binding InactiveText}" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </StackPanel>
+                </Button>
+                <Button Grid.Column="1" Classes="kpi" Command="{Binding FilterByCommand}" CommandParameter="Müşteri" ToolTip.Tip="Müşterileri listele">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="MÜŞTERİ" FontSize="11" FontWeight="Bold" LetterSpacing="0.8" Foreground="{DynamicResource TextSubtleBrush}" />
+                        <TextBlock Text="{Binding CustomerCount}" FontSize="26" FontWeight="Bold" Foreground="#14B8A6" />
+                    </StackPanel>
+                </Button>
+                <Button Grid.Column="2" Classes="kpi" Command="{Binding FilterByCommand}" CommandParameter="Personel" ToolTip.Tip="Personeli listele">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="PERSONEL" FontSize="11" FontWeight="Bold" LetterSpacing="0.8" Foreground="{DynamicResource TextSubtleBrush}" />
+                        <TextBlock Text="{Binding StaffCount}" FontSize="26" FontWeight="Bold" Foreground="#3B82F6" />
+                    </StackPanel>
+                </Button>
+                <Button Grid.Column="3" Classes="kpi" Command="{Binding FilterByCommand}" CommandParameter="Yönetici" ToolTip.Tip="Yöneticileri listele">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="YÖNETİCİ" FontSize="11" FontWeight="Bold" LetterSpacing="0.8" Foreground="{DynamicResource TextSubtleBrush}" />
+                        <TextBlock Text="{Binding AdminCount}" FontSize="26" FontWeight="Bold" Foreground="#A78BFA" />
+                    </StackPanel>
+                </Button>
+            </Grid>
+
+            <Grid Grid.Row="1" ColumnDefinitions="*,350" ColumnSpacing="18">
+                <!-- Sol: Kullanıcı tablosu -->
+                <Border Grid.Column="0" Classes="card" Padding="20">
+                    <Grid RowDefinitions="Auto,*" RowSpacing="14">
+                        <Grid Grid.Row="0" ColumnDefinitions="*,136,Auto,Auto" ColumnSpacing="10">
+                            <TextBox Grid.Column="0" Text="{Binding SearchText}" Classes="form-input" Watermark="Ad soyad, e-posta veya telefon ara..." />
+                            <ComboBox Grid.Column="1" ItemsSource="{Binding RoleFilterOptions}" SelectedItem="{Binding SelectedRoleFilter}"
+                                      HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+                            <Button Grid.Column="2" Content="Temizle" Command="{Binding ClearFiltersCommand}" Classes="secondary" Padding="14,8" />
+                            <Button Grid.Column="3" Content="+ Personel Ekle" Command="{Binding OpenAddStaffCommand}" Classes="primary" Padding="16,10" />
+                        </Grid>
+
+                        <Grid Grid.Row="1">
+                            <DataGrid ItemsSource="{Binding Users}"
+                                      SelectedItem="{Binding SelectedUser}"
+                                      AutoGenerateColumns="False"
+                                      IsReadOnly="True"
+                                      GridLinesVisibility="Horizontal"
+                                      BorderThickness="1"
+                                      BorderBrush="{DynamicResource CardBorderBrush}"
+                                      CornerRadius="10"
+                                      RowHeight="56">
+                                <DataGrid.Columns>
+                                    <DataGridTemplateColumn Header="Kullanıcı" Width="*">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate x:DataType="vm:UserRow">
+                                                <StackPanel Margin="10,0" VerticalAlignment="Center" Spacing="2">
+                                                    <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock Text="{Binding Email}" FontSize="11.5"
+                                                               Foreground="{DynamicResource TextMutedBrush}" TextTrimming="CharacterEllipsis" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTextColumn Header="Telefon" Binding="{Binding Phone}" x:DataType="vm:UserRow" Width="146" />
+                                    <DataGridTemplateColumn Header="Rol" Width="100">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate x:DataType="vm:UserRow">
+                                                <Border Background="{Binding RoleBrush}" CornerRadius="12" Padding="10,3"
+                                                        HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding RoleText}" Foreground="White" FontSize="11" FontWeight="SemiBold" />
+                                                </Border>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTemplateColumn Header="Durum" Width="84">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate x:DataType="vm:UserRow">
+                                                <Border Background="{Binding StatusBrush}" CornerRadius="12" Padding="10,3"
+                                                        HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding StatusText}" Foreground="White" FontSize="11" FontWeight="SemiBold" />
+                                                </Border>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+
+                            <Border Classes="card" IsVisible="{Binding IsEmpty}" MaxWidth="360" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <StackPanel Spacing="8" HorizontalAlignment="Center">
+                                    <TextBlock Text="Bu filtreye uyan kullanıcı yok" FontSize="15" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center" />
+                                    <Button Content="Filtreleri Temizle" Command="{Binding ClearFiltersCommand}" Classes="secondary"
+                                            HorizontalAlignment="Center" Padding="14,8" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <!-- Sağ: Seçili kullanıcı ve işlemleri -->
+                <Border Grid.Column="1" Classes="card" Padding="20">
+                    <Grid>
+                        <StackPanel IsVisible="{Binding HasNoSelection}" Spacing="10" MaxWidth="270"
+                                    VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <PathIcon Width="40" Height="40" Foreground="{DynamicResource TextSubtleBrush}" HorizontalAlignment="Center"
+                                      Data="M16,13C15.71,13 15.38,13 15.03,13.05C16.19,13.89 17,15 17,16.5V19H23V16.5C23,14.17 18.33,13 16,13M8,13C5.67,13 1,14.17 1,16.5V19H15V16.5C15,14.17 10.33,13 8,13M8,11A3,3 0 0,0 11,8A3,3 0 0,0 8,5A3,3 0 0,0 5,8A3,3 0 0,0 8,11M16,11A3,3 0 0,0 19,8A3,3 0 0,0 16,5A3,3 0 0,0 13,8A3,3 0 0,0 16,11Z" />
+                            <TextBlock Text="Kullanıcı seçilmedi" FontSize="15" FontWeight="SemiBold" HorizontalAlignment="Center"
+                                       Foreground="{DynamicResource TextPrimaryBrush}" />
+                            <TextBlock Text="Rol atamak, personeli kaldırmak veya pasif hesabı aktifleştirmek için listeden bir kullanıcı seçin."
+                                       FontSize="12.5" TextWrapping="Wrap" TextAlignment="Center" Foreground="{DynamicResource TextMutedBrush}" />
+                        </StackPanel>
+
+                        <ScrollViewer IsVisible="{Binding HasSelection}" VerticalScrollBarVisibility="Auto">
+                            <StackPanel Spacing="14" Margin="0,0,6,0">
+                                <DockPanel>
+                                    <Button DockPanel.Dock="Right" Content="✕" Command="{Binding ClearSelectionCommand}" Classes="link"
+                                            ToolTip.Tip="Seçimi kaldır" VerticalAlignment="Top" />
+                                    <StackPanel Spacing="5">
+                                        <TextBlock Text="{Binding SelectedUser.FullName}" FontSize="18" FontWeight="Bold"
+                                                   Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap" />
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <Border Background="{Binding SelectedUser.RoleBrush}" CornerRadius="10" Padding="9,2">
+                                                <TextBlock Text="{Binding SelectedUser.RoleText}" Foreground="White" FontSize="11" FontWeight="SemiBold" />
+                                            </Border>
+                                            <Border Background="{Binding SelectedUser.StatusBrush}" CornerRadius="10" Padding="9,2">
+                                                <TextBlock Text="{Binding SelectedUser.StatusText}" Foreground="White" FontSize="11" FontWeight="SemiBold" />
+                                            </Border>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </DockPanel>
+
+                                <Border Classes="subtle-box">
+                                    <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto" RowSpacing="7" ColumnSpacing="12">
+                                        <TextBlock Grid.Row="0" Grid.Column="0" Text="E-posta" Classes="info-label" />
+                                        <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding SelectedUser.Email}" Classes="info-value" />
+                                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Telefon" Classes="info-label" />
+                                        <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SelectedUser.Phone}" Classes="info-value" />
+                                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Kayıt tarihi" Classes="info-label" />
+                                        <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding SelectedUser.CreatedAtText}" Classes="info-value" />
+                                    </Grid>
+                                </Border>
+
+                                <!-- Kendi hesabı koruması -->
+                                <Border Background="{DynamicResource AccentSoftBrush}" CornerRadius="10" Padding="12,10" IsVisible="{Binding IsSelfSelected}">
+                                    <TextBlock Text="Bu sizin hesabınız. Kendi rolünüzü değiştiremez veya hesabınızı kaldıramazsınız."
+                                               FontSize="12.5" TextWrapping="Wrap" Foreground="{DynamicResource AccentTextBrush}" />
+                                </Border>
+
+                                <StackPanel Spacing="8" IsVisible="{Binding CanEditSelected}">
+                                    <TextBlock Text="ROL ATAMA" Classes="section-title" />
+                                    <ComboBox ItemsSource="{Binding RoleOptions}" SelectedItem="{Binding SelectedRoleOption}" HorizontalAlignment="Stretch" />
+                                    <Button Content="Rolü Güncelle" Command="{Binding RequestAssignRoleCommand}"
+                                            IsEnabled="{Binding IsNotBusy}" Classes="primary" HorizontalAlignment="Stretch" />
+                                    <TextBlock Text="Kullanıcı bir sonraki girişinde yalnızca yeni rolünün ekranlarını görür."
+                                               FontSize="11.5" TextWrapping="Wrap" Foreground="{DynamicResource TextMutedBrush}" />
+                                </StackPanel>
+
+                                <StackPanel Spacing="8" IsVisible="{Binding CanRemoveSelected}">
+                                    <TextBlock Text="PERSONEL İŞLEMLERİ" Classes="section-title" />
+                                    <Button Content="Personeli Kaldır / Pasifleştir" Command="{Binding RequestRemoveStaffCommand}"
+                                            IsEnabled="{Binding IsNotBusy}" Classes="danger" HorizontalAlignment="Stretch" />
+                                    <TextBlock Text="Onay veya teslim/iade kaydı olan personel silinmez, pasifleştirilir."
+                                               FontSize="11.5" TextWrapping="Wrap" Foreground="{DynamicResource TextMutedBrush}" />
+                                </StackPanel>
+
+                                <Button Content="Hesabı Yeniden Aktifleştir" Command="{Binding ReactivateSelectedCommand}"
+                                        IsVisible="{Binding CanReactivateSelected}" IsEnabled="{Binding IsNotBusy}"
+                                        Classes="secondary" HorizontalAlignment="Stretch" />
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!-- Yeni personel ekleme penceresi (bulanık arka planlı) -->
+        <Border Background="#77000000" IsVisible="{Binding IsAddStaffOpen}">
+            <Border Classes="card-elevated" Width="460" Padding="28" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <StackPanel Spacing="12">
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Content="✕" Command="{Binding CloseAddStaffCommand}" Classes="link" VerticalAlignment="Top" />
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="Yeni Personel Ekle" FontSize="19" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                            <TextBlock Text="Personel bu bilgilerle giriş yapıp kiralama taleplerini yönetebilir."
+                                       FontSize="12.5" TextWrapping="Wrap" Foreground="{DynamicResource TextMutedBrush}" />
+                        </StackPanel>
+                    </DockPanel>
+
+                    <StackPanel>
+                        <TextBlock Text="Ad Soyad *" Classes="field-label" />
+                        <TextBox Text="{Binding NewFullName}" Classes="form-input" Watermark="Örn. Ayşe Kara" />
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="E-posta *" Classes="field-label" />
+                        <TextBox Text="{Binding NewEmail}" Classes="form-input" Watermark="ornek@arackiralama.com" />
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="Telefon *" Classes="field-label" />
+                        <TextBox Text="{Binding NewPhone}" Classes="form-input" Watermark="0530 000 00 00" />
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="Geçici Parola *" Classes="field-label" />
+                        <TextBox Text="{Binding NewPassword}" Classes="form-input" PasswordChar="•"
+                                 Watermark="En az 8 karakter, büyük/küçük harf ve rakam" />
+                    </StackPanel>
+
+                    <Border Classes="error-box" IsVisible="{Binding HasNewStaffError}">
+                        <TextBlock Text="{Binding NewStaffError}" Foreground="{DynamicResource ErrorTextBrush}"
+                                   FontSize="13" FontWeight="SemiBold" TextWrapping="Wrap" />
+                    </Border>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10" Margin="0,6,0,0">
+                        <Button Content="Vazgeç" Command="{Binding CloseAddStaffCommand}" Classes="secondary" />
+                        <Button Content="Personel Ekle" Command="{Binding AddStaffCommand}" IsEnabled="{Binding IsNotBusy}" Classes="primary" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Border>
+    </Grid>
+</UserControl>

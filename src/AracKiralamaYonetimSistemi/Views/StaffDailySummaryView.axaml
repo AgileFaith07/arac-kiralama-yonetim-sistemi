@@ -1,0 +1,180 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AracKiralamaYonetimSistemi.ViewModels"
+             xmlns:conv="using:AracKiralamaYonetimSistemi.Converters"
+             x:Class="AracKiralamaYonetimSistemi.Views.StaffDailySummaryView"
+             x:DataType="vm:StaffDailySummaryViewModel"
+             Padding="24">
+
+    <UserControl.Styles>
+        <Style Selector="TextBlock.detail">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        </Style>
+        <Style Selector="TextBlock.detail.alert">
+            <Setter Property="Foreground" Value="#EF4444" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="TextBlock.empty-hint">
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="Foreground" Value="{DynamicResource TextSubtleBrush}" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="TextAlignment" Value="Center" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+    </UserControl.Styles>
+
+    <UserControl.DataTemplates>
+        <!-- Dört listede ortak kullanılan kompakt kiralama satırı -->
+        <DataTemplate DataType="vm:DailySummaryItem">
+            <Border Background="{DynamicResource CardSubtleBackgroundBrush}"
+                    BorderBrush="{DynamicResource CardBorderBrush}"
+                    BorderThickness="1" CornerRadius="10" Padding="10,8" Margin="0,0,0,8">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                    <Border Width="64" Height="42" CornerRadius="6" ClipToBounds="True" VerticalAlignment="Center"
+                            Background="{DynamicResource CardBackgroundBrush}">
+                        <Image Source="{Binding Row.VehicleImagePath, Converter={x:Static conv:VehicleImageConverter.Instance}}"
+                               Stretch="UniformToFill" />
+                    </Border>
+                    <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                        <TextBlock FontSize="13" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextPrimaryBrush}">
+                            <Run Text="{Binding Row.VehicleTitle}" FontWeight="SemiBold" />
+                            <Run Text=" · " Foreground="{DynamicResource TextSubtleBrush}" />
+                            <Run Text="{Binding Row.PlateNumber}" Foreground="{DynamicResource AccentTextBrush}" />
+                        </TextBlock>
+                        <TextBlock Text="{Binding Row.CustomerName}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        <TextBlock Text="{Binding Detail}" Classes="detail" Classes.alert="{Binding IsAlert}" />
+                    </StackPanel>
+                    <Button Grid.Column="2" Content="{Binding ActionText}" Command="{Binding OpenCommand}"
+                            IsVisible="{Binding ShowAction}" Classes="secondary" Padding="12,7" VerticalAlignment="Center" />
+                </Grid>
+            </Border>
+        </DataTemplate>
+    </UserControl.DataTemplates>
+
+    <Grid RowDefinitions="Auto,Auto,*" RowSpacing="16">
+        <!-- Gün seçimi -->
+        <Border Grid.Row="0" Classes="card" Padding="18,12">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <Button Content="‹ Önceki Gün" Command="{Binding PreviousDayCommand}" Classes="secondary" Padding="12,8" />
+                    <CalendarDatePicker SelectedDate="{Binding SelectedDate}" Width="150" VerticalAlignment="Center"
+                                        SelectedDateFormat="Custom" CustomDateFormatString="dd.MM.yyyy" />
+                    <Button Content="Sonraki Gün ›" Command="{Binding NextDayCommand}" Classes="secondary" Padding="12,8" />
+                    <Button Content="Bugüne Dön" Command="{Binding GoTodayCommand}" IsVisible="{Binding IsNotToday}" Classes="primary" Padding="12,8" />
+                    <Button Content="Yenile" Command="{Binding LoadCommand}" Classes="secondary" Padding="12,8" />
+                </StackPanel>
+                <StackPanel Spacing="2" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="{Binding DateTitle}" FontSize="17" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <Border Background="{DynamicResource AccentSoftBrush}" CornerRadius="8" Padding="8,2" VerticalAlignment="Center"
+                                IsVisible="{Binding IsToday}">
+                            <TextBlock Text="BUGÜN" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource AccentTextBrush}" />
+                        </Border>
+                    </StackPanel>
+                    <TextBlock Text="{Binding LastUpdatedText}" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- 4 Özet Sayacı -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,*,*,*" ColumnSpacing="14">
+            <Border Grid.Column="0" Classes="card" Padding="18,14">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="TESLİM EDİLEN" FontSize="11" FontWeight="Bold" LetterSpacing="0.8" Foreground="{DynamicResource TextSubtleBrush}" />
+                    <TextBlock Text="{Binding DeliveredCount}" FontSize="26" FontWeight="Bold" Foreground="#22C55E" />
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="1" Classes="card" Padding="18,14">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="İADE EDİLEN" FontSize="11" FontWeight="Bold" LetterSpacing="0.8" Foreground="{DynamicResource TextSubtleBrush}" />
+                    <TextBlock Text="{Binding ReturnedCount}" FontSize="26" FontWeight="Bold" Foreground="#94A3B8" />
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="2" Classes="card" Padding="18,14">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="TESLİMİ BEKLENEN" FontSize="11" FontWeight="Bold" LetterSpacing="0.8" Foreground="{DynamicResource TextSubtleBrush}" />
+                    <TextBlock Text="{Binding PendingDeliveryCount}" FontSize="26" FontWeight="Bold" Foreground="#3B82F6" />
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="3" Classes="card" Padding="18,14">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="İADESİ GECİKEN" FontSize="11" FontWeight="Bold" LetterSpacing="0.8" Foreground="{DynamicResource TextSubtleBrush}" />
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <TextBlock Text="{Binding OverdueCount}" FontSize="26" FontWeight="Bold" Foreground="#EF4444" />
+                        <TextBlock Text="{Binding OverdueFeeText}" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- 2 x 2 Liste Izgarası -->
+        <Grid Grid.Row="2" ColumnDefinitions="*,*" RowDefinitions="*,*" ColumnSpacing="16" RowSpacing="16">
+            <!-- Teslim edilenler -->
+            <Border Grid.Row="0" Grid.Column="0" Classes="card" Padding="16">
+                <Grid RowDefinitions="Auto,*" RowSpacing="10">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Ellipse Width="10" Height="10" Fill="#22C55E" VerticalAlignment="Center" />
+                        <TextBlock Text="Teslim Edilen Araçlar" FontSize="14.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                    </StackPanel>
+                    <Grid Grid.Row="1">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <ItemsControl ItemsSource="{Binding DeliveredItems}" />
+                        </ScrollViewer>
+                        <TextBlock Text="Bu gün teslim edilen araç yok." Classes="empty-hint" IsVisible="{Binding IsDeliveredEmpty}" />
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- İade edilenler -->
+            <Border Grid.Row="0" Grid.Column="1" Classes="card" Padding="16">
+                <Grid RowDefinitions="Auto,*" RowSpacing="10">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Ellipse Width="10" Height="10" Fill="#94A3B8" VerticalAlignment="Center" />
+                        <TextBlock Text="İade Edilen Araçlar" FontSize="14.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                    </StackPanel>
+                    <Grid Grid.Row="1">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <ItemsControl ItemsSource="{Binding ReturnedItems}" />
+                        </ScrollViewer>
+                        <TextBlock Text="Bu gün iade alınan araç yok." Classes="empty-hint" IsVisible="{Binding IsReturnedEmpty}" />
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- Teslimi beklenenler -->
+            <Border Grid.Row="1" Grid.Column="0" Classes="card" Padding="16">
+                <Grid RowDefinitions="Auto,*" RowSpacing="10">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Ellipse Width="10" Height="10" Fill="#3B82F6" VerticalAlignment="Center" />
+                        <TextBlock Text="Teslimi Beklenen Araçlar" FontSize="14.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                    </StackPanel>
+                    <Grid Grid.Row="1">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <ItemsControl ItemsSource="{Binding PendingDeliveryItems}" />
+                        </ScrollViewer>
+                        <TextBlock Text="Teslim edilmeyi bekleyen onaylı kiralama yok." Classes="empty-hint" IsVisible="{Binding IsPendingEmpty}" />
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- İadesi gecikenler -->
+            <Border Grid.Row="1" Grid.Column="1" Classes="card" Padding="16">
+                <Grid RowDefinitions="Auto,*" RowSpacing="10">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Ellipse Width="10" Height="10" Fill="#EF4444" VerticalAlignment="Center" />
+                        <TextBlock Text="İadesi Geciken Araçlar" FontSize="14.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                    </StackPanel>
+                    <Grid Grid.Row="1">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <ItemsControl ItemsSource="{Binding OverdueItems}" />
+                        </ScrollViewer>
+                        <TextBlock Text="İadesi geciken araç yok." Classes="empty-hint" IsVisible="{Binding IsOverdueEmpty}" />
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -20,6 +20,12 @@ public record TopVehicleStatDto(int VehicleId, string VehicleName, string PlateN
 
 public record CategoryStatDto(string Category, int RentalCount, decimal TotalRevenue);
 
+/// <summary>Rapor grafiğindeki tek bir zaman dilimini (gün veya ay) talep sayısı ve tamamlanan gelirle temsil eder.</summary>
+public record TimelinePointDto(string Label, int RequestCount, int CompletedCount, decimal Revenue);
+
+/// <summary>Seçilen dönemde oluşturulan taleplerin durumlara göre dağılımını taşır.</summary>
+public record StatusCountDto(RentalStatus Status, string StatusText, int Count);
+
 /// <summary>
 /// Personel günlük işlem özeti ekranındaki 4 listeyi (teslim edilen, iade edilen, beklenen, geciken) taşır.
 /// </summary>
@@ -45,6 +51,13 @@ public class ReportSummaryDto
     public List<TopVehicleStatDto> TopVehicles { get; set; } = new();
     public List<CategoryStatDto> TopCategories { get; set; } = new();
     public List<Rental> OverdueRentals { get; set; } = new();
+
+    public DateTime? RangeStart { get; set; }
+    public DateTime RangeEnd { get; set; }
+    public string PeriodLabel { get; set; } = string.Empty;
+    public string TimelineLabel { get; set; } = string.Empty;
+    public List<TimelinePointDto> Timeline { get; set; } = new();
+    public List<StatusCountDto> StatusBreakdown { get; set; } = new();
 }
 
 /// <summary>
