@@ -212,7 +212,7 @@ public partial class MainWindowViewModel : ViewModelBase
     {
         if (!IsCustomer) return;
         PageTitle = "Araç Listesi ve Filtreleme";
-        CurrentPage = new PlaceholderViewModel(PageTitle, "6 kriterli filtreleme ve hızlı arama", "Müşteri");
+        CurrentPage = new CustomerVehiclesViewModel(_vehicleService, onOpenDetail: vehicle => ShowNotification($"{vehicle.DisplayName} detay ekranı sıradaki adımda bağlanacak!"));
     }
 
     [RelayCommand]

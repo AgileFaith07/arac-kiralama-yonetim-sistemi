@@ -1,7 +1,7 @@
 # ✅ Yapılacaklar ve İlerleme Panosu — Grup 5
 
 **Proje:** Araç Kiralama Yönetim Sistemi (KLÜ Görsel Programlama · Güz 2026)  
-**Ekip:** 🟦 **Enes** (Üye 1) & 🟩 **Harun** (Üye 2) · **Son Teslim:** 20 Aralık 2026, 23:59  
+**Ekip:** 🟦 **Enes Karaküp** (Üye 1) & 🟩 **Harun Berke Öztürk** (Üye 2) · **Son Teslim:** 20 Aralık 2026, 23:59  
 **Proje Özeti ve Kurallar:** 👉 [README.md](./README.md)
 
 > [!TIP]
@@ -15,15 +15,9 @@
 | Faz | Kapsam | Sorumlu | Hedef Tarih | Durum |
 | :--- | :--- | :--- | :--- | :--- |
 | **Faz 0** | İdari Kayıt, Repo ve Ortak Mimari İskelet | 👥 Birlikte | 17 Aralık | 🟢 Tamamlandı |
-| **Faz 1** | İlk Dikey Dilimler (Auth/Filo & Durum Motoru/Personel) | 🟦 Enes · 🟩 Harun | 17–18 Aralık | 🟡 Devam Ediyor |
-| **Faz 2** | İkinci Dikey Dilimler (Müşteri & Özet/Kullanıcı/Rapor) | 🟦 Enes · 🟩 Harun | 18–19 Aralık | ⚪ Beklemede |
+| **Faz 1** | İlk Dikey Dilimler (Auth/Filo & Durum Motoru/Personel) | 🟦 Enes Karaküp · 🟩 Harun Berke Öztürk | 17–18 Aralık | 🟡 Devam Ediyor |
+| **Faz 2** | İkinci Dikey Dilimler (Müşteri & Özet/Kullanıcı/Rapor) | 🟦 Enes Karaküp · 🟩 Harun Berke Öztürk | 18–19 Aralık | ⚪ Beklemede |
 | **Faz 3** | Entegrasyon, 8 Kabul Testi ve Nielsen UX Kontrolü | 👥 Birlikte | 19 Aralık | ⚪ Beklemede |
-| **Faz 4** | Akademik Proje Raporu (9 Bölüm + PDF) | 🟦 Enes · 🟩 Harun | 19–20 Aralık | ⚪ Beklemede |
-| **Faz 5** | Video Sunum (Maks. 20 dk) ve İkili Arşiv Teslimi | 👥 Birlikte | 20 Aralık | ⚪ Beklemede |
-
----
-
-## Faz 0 · İdari Hazırlık ve Ortak İskelet *(👥 Birlikte)*
 
 - [x] Teams `Görsel_Programlama_Proje_Grupları` Excel kaydı yapıldı (**Grup 5**)
 - [x] GitHub üzerinde **Private** depo açıldı ve `main` ana dalı yapılandırıldı
@@ -41,7 +35,7 @@
 
 ## Faz 1 · İlk Dikey Dilimler *(Paralel %50 / %50)*
 
-### 🟦 Enes (Tema · Kimlik Doğrulama · Araç Filosu)
+### 🟦 Enes Karaküp (Tema · Kimlik Doğrulama · Araç Filosu)
 - [x] Ortak Fluent tema, renk paleti ve durum rozeti dönüştürücüleri (`Styles/AppStyles.axaml`, `Converters/`)
 - [x] 8–10 adet örnek araç fotoğrafının `Assets/Vehicles/` klasörüne eklenmesi (21 araç eklendi)
 - [x] `ValidationHelper` yazıldı (zorunlu alan, e-posta, parola güçlülüğü, plaka/ücret — birebir hata mesajları)
@@ -51,8 +45,8 @@
 - [x] `VehicleService` tamamlandı (CRUD, benzersiz plaka, pozitif ücret, bakım/pasifleştirme kuralları)
 - [x] **Ekran 2:** Yönetici — Araç Filosu Yönetimi (10 alanlı form + fotoğraf seçici + bakım/pasif)
 
-### 🟩 Harun (Seed Data · Kiralama Motoru · Personel Operasyonları)
-- [ ] `DbInitializer` yazıldı (1 Yönetici, 1 Personel, 2 Müşteri, 8–10 araç, tüm durumlarda kiralamalar + 1 gecikmiş kiralama)
+### 🟩 Harun Berke Öztürk (Seed Data · Kiralama Motoru · Personel Operasyonları)
+- [x] `DbInitializer` yazıldı (1 Yönetici, 1 Personel, 2 Müşteri, 8–10 araç, tüm durumlarda kiralamalar + 1 gecikmiş kiralama) (Enes Karaküp tarafından yapıldı)
 - [ ] `RentalService` — Tarih doğrulamaları ve `[Start, End)` çakışma kontrolü (gecikmiş aktif kiralama koruması dahil)
 - [ ] `RentalService` — Onay anında müsaitliğin yeniden kontrolü ve `DailyRateSnapshot` ücret + `LateFee` hesabı
 - [ ] `RentalService` — Durum makinesi (geçersiz geçiş engeli + gecikmiş aracın yeniden teslim engeli)
@@ -64,12 +58,12 @@
 
 ## Faz 2 · İkinci Dikey Dilimler *(Paralel %50 / %50)*
 
-### 🟦 Enes (Müşteri Deneyimi)
+### 🟦 Enes Karaküp (Müşteri Deneyimi)
 - [ ] **Ekran 3:** Müşteri — Araç Listesi (Marka, Model, Kategori, Yakıt, Vites, Günlük Ücret filtresi + hızlı arama + temizle)
 - [ ] **Ekran 4:** Müşteri — Araç Detay & Kiralama Talebi (fotoğraf, özellikler, canlı gün/ücret hesabı, talep oluşturma)
 - [ ] **Ekran 5:** Müşteri — Kiralama Takip & Geçmiş (durum rozetleri, gecikme uyarısı, sadece *Beklemede* iptal)
 
-### 🟩 Harun (Günlük Özet · Kullanıcılar · Raporlar)
+### 🟩 Harun Berke Öztürk (Günlük Özet · Kullanıcılar · Raporlar)
 - [ ] **Ekran 3:** Personel — Günlük İşlem Özeti (bugün teslim edilen, iade edilen, teslimi beklenen, iadesi geciken)
 - [ ] `UserManagementService` (personel ekle/kaldır, müşteri listeleme, rol atama, kendi rolünü kaldırma koruması)
 - [ ] **Ekran 4:** Yönetici — Kullanıcı Yönetimi ekranı
@@ -94,14 +88,13 @@
 ---
 
 ## Faz 4 · Akademik Proje Raporu *(Paylaşımlı %50 / %50)*
-
-### 🟦 Enes
+### 🟦 Enes Karaküp
 - [ ] Kapak Sayfası, İçindekiler ve ortak Word şablonunun kurulması
 - [ ] Bölüm 1 (*Giriş*), Bölüm 2 (*Roller — Tablo 1*), Bölüm 4 (*Veri Doğrulama*)
 - [ ] Bölüm 8 (*Nielsen İlkeleri — 3 ilke*) ve Bölüm 9 (*Diğer Sayfalar*) + ilgili ekran görüntüleri
 - [ ] Harun'un bölümlerini şablonda birleştirip son format denetimi ve PDF dışa aktarımı
 
-### 🟩 Harun
+### 🟩 Harun Berke Öztürk
 - [ ] Bölüm 3 (*Veritabanı/ER + MVVM, Kontroller, Data Binding ve Command örnekleri*)
 - [ ] Bölüm 5 (*Hata Yönetimi*), Bölüm 6 (*Durum Takibi*), Bölüm 7 (*Raporlar ve Analizler*)
 - [ ] Bölüm 8 (*Nielsen İlkeleri — 3 ilke*) + ilgili ekran görüntüleri
@@ -116,7 +109,7 @@
 
 ## Faz 5 · Video Sunum ve Final Teslimat *(👥 Birlikte)*
 
-- [ ] 8 değerlendirme kriterini kapsayan sunum akışı Enes ve Harun arasında eşit bölündü (hedef 15–18 dk)
+- [ ] 8 değerlendirme kriterini kapsayan sunum akışı Enes Karaküp ve Harun Berke Öztürk arasında eşit bölündü (hedef 15–18 dk)
 - [ ] **Her iki üye** kendi bölümüne başlarken **adını soyadını söyledi** ve **kendi sesiyle** anlattı
 - [ ] Video süresi **20 dakikayı geçmiyor** ve ses/görüntü netliği kontrol edildi
 - [ ] Kaynak kod kopyasından `bin/`, `obj/` ve geçici `.db` temizlenip sıfırdan `dotnet run` doğrulandı
