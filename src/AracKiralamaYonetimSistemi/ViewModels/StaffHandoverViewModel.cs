@@ -55,6 +55,7 @@ public partial class StaffHandoverViewModel : ViewModelBase
     [NotifyPropertyChangedFor(nameof(ReferenceMileageLabel))]
     [NotifyPropertyChangedFor(nameof(ReferenceMileageText))]
     [NotifyPropertyChangedFor(nameof(MileageFieldLabel))]
+    [NotifyPropertyChangedFor(nameof(CanSubmit))]
     private StaffRentalRow? _selectedRow;
 
     [ObservableProperty] private string _mileageText = string.Empty;
