@@ -258,19 +258,9 @@ public partial class MainWindowViewModel : ViewModelBase
         if (!IsCustomer) return;
         ActiveSection = "CustomerVehicles";
         PageTitle = "Araç Filosu";
-        CurrentPage = new CustomerVehiclesViewModel(_vehicleService, OpenCustomerVehicleDetail);
-    }
-
-    /// <summary>Seçilen aracın detay, tarih seçimi ve kiralama talebi oluşturma ekranını açar.</summary>
-    private void OpenCustomerVehicleDetail(Vehicle vehicle)
-    {
-        if (!IsCustomer) return;
-        ActiveSection = "CustomerVehicles";
-        PageTitle = $"Araç Detay · {vehicle.DisplayName}";
-        CurrentPage = new CustomerVehicleDetailViewModel(
-            vehicle,
+        CurrentPage = new CustomerVehiclesViewModel(
+            _vehicleService,
             _rentalService,
-            onGoBack: NavigateCustomerVehicles,
             onRequestCreated: NavigateCustomerRentals,
             showNotification: ShowNotification);
     }

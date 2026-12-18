@@ -14,7 +14,7 @@ using AracKiralamaYonetimSistemi.Services.Interfaces;
 namespace AracKiralamaYonetimSistemi.ViewModels;
 
 /// <summary>
-/// Müşteri araç showroom listesindeki yatay bir araç kartını ve detay açma komutunu temsil eder.
+/// Müşteri araç showroom listesindeki yatay bir araç kartını ve detay modalını açma komutunu temsil eder.
 /// </summary>
 public class VehicleCardItem
 {
@@ -66,12 +66,14 @@ public class VehicleCardItem
 }
 
 /// <summary>
-/// Müşteri araç showroom ekranını, üst kategori çiplerini, sol 6 kriterli filtre panelini ve hızlı aramayı yönetir.
+/// Müşteri araç showroom ekranını, üst kategori çiplerini, sol 6 kriterli filtre panelini ve arkası bulanık detay/kiralama modalını yönetir.
 /// </summary>
 public partial class CustomerVehiclesViewModel : ViewModelBase
 {
     private readonly IVehicleService _vehicleService;
-    private readonly Action<Vehicle> _onOpenDetail;
+    private readonly IRentalService _rentalService;
+    private readonly Action _onRequestCreated;
+    private readonly Action<string, bool, bool> _showNotification;
     private List<Vehicle> _allCatalogVehicles = new();
     private bool _isInitializing;
 
@@ -110,7 +112,13 @@ public partial class CustomerVehiclesViewModel : ViewModelBase
     [ObservableProperty]
     private string _resultCountText = "Araçlar yükleniyor...";
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsDetailModalOpen))]
+    private CustomerVehicleDetailViewModel? _activeDetailModal;
+
     public bool IsEmpty => ResultCount == 0;
+    public bool IsDetailModalOpen => ActiveDetailModal is not null;
+
     public bool IsCatAll => SelectedCategory == "Tümü";
     public bool IsCatSedan => SelectedCategory == "Sedan";
     public bool IsCatSuv => SelectedCategory == "SUV";
@@ -119,14 +127,20 @@ public partial class CustomerVehiclesViewModel : ViewModelBase
     public bool IsCatLuxury => SelectedCategory == "Lüks";
     public bool IsCatCommercial => SelectedCategory == "Ticari";
 
-    public CustomerVehiclesViewModel() : this(new VehicleService(), _ => { })
+    public CustomerVehiclesViewModel() : this(new VehicleService(), new RentalService(), () => { }, (_, _, _) => { })
     {
     }
 
-    public CustomerVehiclesViewModel(IVehicleService vehicleService, Action<Vehicle> onOpenDetail)
+    public CustomerVehiclesViewModel(
+        IVehicleService vehicleService,
+        IRentalService rentalService,
+        Action onRequestCreated,
+        Action<string, bool, bool> showNotification)
     {
         _vehicleService = vehicleService;
-        _onOpenDetail = onOpenDetail;
+        _rentalService = rentalService;
+        _onRequestCreated = onRequestCreated;
+        _showNotification = showNotification;
         _ = InitializeAsync();
     }
 
@@ -143,6 +157,27 @@ public partial class CustomerVehiclesViewModel : ViewModelBase
     {
         UpdateModelOptionsForBrand(value);
         _ = ApplyFiltersAsync();
+    }
+
+    /// <summary>Seçilen aracın detay ve kiralama talebi formunu mevcut vitrinin üzerinde bulanık arka planlı modal olarak açar.</summary>
+    private void OpenVehicleDetailModal(Vehicle vehicle)
+    {
+        ActiveDetailModal = new CustomerVehicleDetailViewModel(
+            vehicle,
+            _rentalService,
+            onGoBack: CloseDetailModal,
+            onRequestCreated: () =>
+            {
+                CloseDetailModal();
+                _onRequestCreated();
+            },
+            showNotification: _showNotification);
+    }
+
+    [RelayCommand]
+    private void CloseDetailModal()
+    {
+        ActiveDetailModal = null;
     }
 
     /// <summary>Üst kategori çipine tıklandığında ilgili kategoriyi seçer.</summary>
@@ -216,7 +251,7 @@ public partial class CustomerVehiclesViewModel : ViewModelBase
 
         VehicleCards.Clear();
         foreach (var vehicle in results)
-            VehicleCards.Add(new VehicleCardItem(vehicle, _onOpenDetail));
+            VehicleCards.Add(new VehicleCardItem(vehicle, OpenVehicleDetailModal));
 
         ResultCount = results.Count;
         ResultCountText = results.Count == 0
