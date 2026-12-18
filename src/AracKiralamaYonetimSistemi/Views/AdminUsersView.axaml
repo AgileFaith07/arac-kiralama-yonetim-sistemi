@@ -205,11 +205,11 @@
 
                     <StackPanel>
                         <TextBlock Text="Ad Soyad *" Classes="field-label" />
-                        <TextBox Text="{Binding NewFullName}" Classes="form-input" Watermark="Örn. Ayşe Kara" />
+                        <TextBox Text="{Binding NewFullName}" Classes="form-input" Watermark="Örn. Deniz Aydın" />
                     </StackPanel>
                     <StackPanel>
                         <TextBlock Text="E-posta *" Classes="field-label" />
-                        <TextBox Text="{Binding NewEmail}" Classes="form-input" Watermark="ornek@arackiralama.com" />
+                        <TextBox Text="{Binding NewEmail}" Classes="form-input" Watermark="personel@alvero.com" />
                     </StackPanel>
                     <StackPanel>
                         <TextBlock Text="Telefon *" Classes="field-label" />

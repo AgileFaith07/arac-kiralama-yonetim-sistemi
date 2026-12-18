@@ -1,23 +1,26 @@
-﻿using System;
+using System;
+using System.Globalization;
+using System.Threading;
+using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Media;
 using Avalonia.Styling;
+using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using AracKiralamaYonetimSistemi.Models;
 using AracKiralamaYonetimSistemi.Services;
 using AracKiralamaYonetimSistemi.Services.Interfaces;
-using System.Threading;
-using System.Threading.Tasks;
-using Avalonia.Threading;
 
 namespace AracKiralamaYonetimSistemi.ViewModels;
 
 /// <summary>
-/// Ana pencere çerçevesini, rol bazlı sol menü görünürlüğünü, canlı tema geçişini, bildirim şeridini ve onay diyaloğunu yönetir.
+/// Ana pencere çerçevesini, rol bazlı üst yatay navigasyonu, canlı tema geçişini, yardım kılavuzunu, bildirim şeridini ve onay diyaloğunu yönetir.
 /// </summary>
 public partial class MainWindowViewModel : ViewModelBase
 {
+    private static readonly CultureInfo TrCulture = new("tr-TR");
+
     private readonly IAuthService _authService = new AuthService();
     private readonly IVehicleService _vehicleService = new VehicleService();
     private readonly IRentalService _rentalService = new RentalService();
@@ -46,12 +49,26 @@ public partial class MainWindowViewModel : ViewModelBase
     private bool _isAdmin;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsNavCustomerVehicles))]
+    [NotifyPropertyChangedFor(nameof(IsNavCustomerRentals))]
+    [NotifyPropertyChangedFor(nameof(IsNavStaffRequests))]
+    [NotifyPropertyChangedFor(nameof(IsNavStaffHandover))]
+    [NotifyPropertyChangedFor(nameof(IsNavStaffDailySummary))]
+    [NotifyPropertyChangedFor(nameof(IsNavAdminFleet))]
+    [NotifyPropertyChangedFor(nameof(IsNavAdminUsers))]
+    [NotifyPropertyChangedFor(nameof(IsNavAdminReports))]
+    private string _activeSection = string.Empty;
+
+    [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsLightTheme))]
     [NotifyPropertyChangedFor(nameof(ThemeToggleLabel))]
-    private bool _isDarkTheme = true;
+    private bool _isDarkTheme;
 
     [ObservableProperty]
     private string _currentUserName = string.Empty;
+
+    [ObservableProperty]
+    private string _currentUserInitials = "?";
 
     [ObservableProperty]
     private string _currentRoleDisplay = string.Empty;
@@ -66,6 +83,7 @@ public partial class MainWindowViewModel : ViewModelBase
     private IBrush _notificationBackground = SolidColorBrush.Parse("#2563EB");
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsAnyModalOpen))]
     private bool _isConfirmDialogOpen;
 
     [ObservableProperty]
@@ -74,9 +92,23 @@ public partial class MainWindowViewModel : ViewModelBase
     [ObservableProperty]
     private string _confirmMessage = string.Empty;
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsAnyModalOpen))]
+    private bool _isHelpDialogOpen;
+
     public bool IsNotLoggedIn => !IsLoggedIn;
     public bool IsLightTheme => !IsDarkTheme;
     public string ThemeToggleLabel => IsDarkTheme ? "Açık Tema" : "Koyu Tema";
+    public bool IsAnyModalOpen => IsConfirmDialogOpen || IsHelpDialogOpen;
+
+    public bool IsNavCustomerVehicles => ActiveSection == "CustomerVehicles";
+    public bool IsNavCustomerRentals => ActiveSection == "CustomerRentals";
+    public bool IsNavStaffRequests => ActiveSection == "StaffRequests";
+    public bool IsNavStaffHandover => ActiveSection == "StaffHandover";
+    public bool IsNavStaffDailySummary => ActiveSection == "StaffDailySummary";
+    public bool IsNavAdminFleet => ActiveSection == "AdminFleet";
+    public bool IsNavAdminUsers => ActiveSection == "AdminUsers";
+    public bool IsNavAdminReports => ActiveSection == "AdminReports";
 
     public MainWindowViewModel()
     {
@@ -84,7 +116,7 @@ public partial class MainWindowViewModel : ViewModelBase
         RefreshSessionState();
     }
 
-    /// <summary>Uygulama genelinde koyu ve açık tema arasında anlık geçiş yapar.</summary>
+    /// <summary>Uygulama genelinde açık (Sıcak Taş) ve koyu (Mat Karbon) tema arasında anlık geçiş yapar.</summary>
     [RelayCommand]
     private void ToggleTheme()
     {
@@ -97,7 +129,14 @@ public partial class MainWindowViewModel : ViewModelBase
         }
     }
 
-    /// <summary>Aktif oturumdaki kullanıcı rolüne göre sol menü yetkilerini ve başlangıç ekranını günceller.</summary>
+    /// <summary>Rol bazlı hızlı kullanım kılavuzu penceresini açar (Nielsen: Yardım ve Dokümantasyon).</summary>
+    [RelayCommand]
+    private void OpenHelpDialog() => IsHelpDialogOpen = true;
+
+    [RelayCommand]
+    private void CloseHelpDialog() => IsHelpDialogOpen = false;
+
+    /// <summary>Aktif oturumdaki kullanıcı rolüne göre üst menü yetkilerini ve başlangıç ekranını günceller.</summary>
     public void RefreshSessionState()
     {
         var user = SessionService.Instance.CurrentUser;
@@ -105,18 +144,21 @@ public partial class MainWindowViewModel : ViewModelBase
         IsCustomer = user?.Role == UserRole.Customer;
         IsStaff = user?.Role == UserRole.Staff;
         IsAdmin = user?.Role == UserRole.Admin;
+        IsHelpDialogOpen = false;
 
         CurrentUserName = user?.FullName ?? string.Empty;
+        CurrentUserInitials = ComputeInitials(user?.FullName);
         CurrentRoleDisplay = user?.Role switch
         {
             UserRole.Customer => "Müşteri",
-            UserRole.Staff => "Araç Kiralama Personeli",
+            UserRole.Staff => "Personel",
             UserRole.Admin => "Yönetici",
             _ => string.Empty
         };
 
         if (!IsLoggedIn)
         {
+            ActiveSection = string.Empty;
             OpenLoginView();
             return;
         }
@@ -176,7 +218,7 @@ public partial class MainWindowViewModel : ViewModelBase
             if (!t.IsCanceled)
                 Dispatcher.UIThread.Post(() => IsNotificationVisible = false);
         }, TaskScheduler.Default);
-     }
+    }
 
     [RelayCommand]
     private void DismissNotification()
@@ -202,31 +244,23 @@ public partial class MainWindowViewModel : ViewModelBase
         IsConfirmDialogOpen = false;
         action?.Invoke();
     }
-    
+
     [RelayCommand]
     private void ConfirmDialogCancel()
     {
         _pendingConfirmAction = null;
         IsConfirmDialogOpen = false;
     }
+
     [RelayCommand]
-    
     private void NavigateCustomerVehicles()
     {
         if (!IsCustomer) return;
-        PageTitle = "Araç Listesi ve Filtreleme";
-        CurrentPage = new CustomerVehiclesViewModel(_vehicleService, OpenCustomerVehicleDetail);
-    }
-
-    /// <summary>Seçilen aracın detay, tarih seçimi ve kiralama talebi oluşturma ekranını açar.</summary>
-    private void OpenCustomerVehicleDetail(Vehicle vehicle)
-    {
-        if (!IsCustomer) return;
-        PageTitle = $"Araç Detay · {vehicle.DisplayName}";
-        CurrentPage = new CustomerVehicleDetailViewModel(
-            vehicle,
+        ActiveSection = "CustomerVehicles";
+        PageTitle = "Araç Filosu";
+        CurrentPage = new CustomerVehiclesViewModel(
+            _vehicleService,
             _rentalService,
-            onGoBack: NavigateCustomerVehicles,
             onRequestCreated: NavigateCustomerRentals,
             showNotification: ShowNotification);
     }
@@ -235,6 +269,7 @@ public partial class MainWindowViewModel : ViewModelBase
     private void NavigateCustomerRentals()
     {
         if (!IsCustomer) return;
+        ActiveSection = "CustomerRentals";
         PageTitle = "Kiralamalarım ve Geçmiş";
         CurrentPage = new CustomerRentalsViewModel(_rentalService, ShowNotification, ShowConfirmation);
     }
@@ -243,6 +278,7 @@ public partial class MainWindowViewModel : ViewModelBase
     private void NavigateStaffRequests()
     {
         if (!IsStaff) return;
+        ActiveSection = "StaffRequests";
         PageTitle = "Kiralama Talepleri";
         CurrentPage = new StaffRequestsViewModel(_rentalService, ShowNotification, ShowConfirmation, rentalId => OpenStaffHandover(rentalId));
     }
@@ -254,6 +290,7 @@ public partial class MainWindowViewModel : ViewModelBase
     private void OpenStaffHandover(int? rentalId)
     {
         if (!IsStaff) return;
+        ActiveSection = "StaffHandover";
         PageTitle = "Araç Teslim ve İade";
         CurrentPage = new StaffHandoverViewModel(_rentalService, ShowNotification, ShowConfirmation, rentalId);
     }
@@ -262,6 +299,7 @@ public partial class MainWindowViewModel : ViewModelBase
     private void NavigateStaffDailySummary()
     {
         if (!IsStaff) return;
+        ActiveSection = "StaffDailySummary";
         PageTitle = "Günlük İşlem Özeti";
         CurrentPage = new StaffDailySummaryViewModel(_reportService, rentalId => OpenStaffHandover(rentalId));
     }
@@ -270,6 +308,7 @@ public partial class MainWindowViewModel : ViewModelBase
     private void NavigateAdminFleet()
     {
         if (!IsAdmin) return;
+        ActiveSection = "AdminFleet";
         PageTitle = "Araç Filosu Yönetimi";
         CurrentPage = new AdminFleetViewModel(_vehicleService, ShowNotification, ShowConfirmation);
     }
@@ -278,6 +317,7 @@ public partial class MainWindowViewModel : ViewModelBase
     private void NavigateAdminUsers()
     {
         if (!IsAdmin) return;
+        ActiveSection = "AdminUsers";
         PageTitle = "Kullanıcı Yönetimi";
         CurrentPage = new AdminUsersViewModel(_userManagementService, ShowNotification, ShowConfirmation);
     }
@@ -286,6 +326,7 @@ public partial class MainWindowViewModel : ViewModelBase
     private void NavigateAdminReports()
     {
         if (!IsAdmin) return;
+        ActiveSection = "AdminReports";
         PageTitle = "Raporlar ve Analizler";
         CurrentPage = new AdminReportsViewModel(_reportService);
     }
@@ -301,5 +342,17 @@ public partial class MainWindowViewModel : ViewModelBase
                 SessionService.Instance.Logout();
                 ShowNotification("Oturumunuz güvenle kapatıldı.", isSuccess: true);
             });
+    }
+
+    private static string ComputeInitials(string? fullName)
+    {
+        if (string.IsNullOrWhiteSpace(fullName))
+            return "?";
+
+        var parts = fullName.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        if (parts.Length == 1)
+            return parts[0][..1].ToUpper(TrCulture);
+
+        return $"{parts[0][0]}{parts[^1][0]}".ToUpper(TrCulture);
     }
 }

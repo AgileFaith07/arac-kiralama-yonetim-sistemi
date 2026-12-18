@@ -3,133 +3,137 @@
              xmlns:vm="using:AracKiralamaYonetimSistemi.ViewModels"
              xmlns:conv="using:AracKiralamaYonetimSistemi.Converters"
              x:Class="AracKiralamaYonetimSistemi.Views.CustomerVehicleDetailView"
-             x:DataType="vm:CustomerVehicleDetailViewModel"
-             Padding="24">
+             x:DataType="vm:CustomerVehicleDetailViewModel">
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel Spacing="18" MaxWidth="1120">
-            <!-- Geri Dönüş Çubuğu -->
-            <Button Command="{Binding GoBackCommand}"
-                    Classes="secondary"
-                    HorizontalAlignment="Left"
-                    Padding="14,8">
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                    <TextBlock Text="←" FontWeight="Bold" />
-                    <TextBlock Text="Araç Listesine Dön" />
-                </StackPanel>
-            </Button>
+    <Border Classes="card-elevated"
+            Width="980"
+            MaxHeight="640"
+            Padding="0"
+            CornerRadius="18"
+            ClipToBounds="True">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <Grid ColumnDefinitions="1.15*,0.95*">
 
-            <!-- Ana 2 Sütun -->
-            <Grid ColumnDefinitions="1.3*,0.95*" ColumnSpacing="20">
-                <!-- Sol: Görsel ve Teknik Özellik Kartı -->
-                <Border Grid.Column="0" Classes="card" Padding="0" ClipToBounds="True">
-                    <StackPanel>
-                        <Grid Height="320" Background="{DynamicResource CardSubtleBackgroundBrush}">
-                            <PathIcon Width="64" Height="64" Foreground="{DynamicResource TextSubtleBrush}"
-                                      Data="M5,11L6.5,6.5H17.5L19,11M17.5,16A1.5,1.5 0 0,1 16,14.5A1.5,1.5 0 0,1 17.5,13A1.5,1.5 0 0,1 19,14.5A1.5,1.5 0 0,1 17.5,16M6.5,16A1.5,1.5 0 0,1 5,14.5A1.5,1.5 0 0,1 6.5,13A1.5,1.5 0 0,1 8,14.5A1.5,1.5 0 0,1 6.5,16M18.92,6C18.72,5.42 18.16,5 17.5,5H6.5C5.84,5 5.28,5.42 5.08,6L3,12V20A1,1 0 0,0 4,21H5A1,1 0 0,0 6,20V19H18V20A1,1 0 0,0 19,21H20A1,1 0 0,0 21,20V12L18.92,6Z" />
-                            <Image Source="{Binding VehicleImage}" Stretch="UniformToFill" />
+                <!-- Sol: Büyük Stüdyo Fotoğraf ve 6 Teknik Özellik -->
+                <StackPanel Grid.Column="0">
+                    <Grid Height="276" Background="{DynamicResource CardSubtleBackgroundBrush}">
+                        <PathIcon Width="64" Height="64" Foreground="{DynamicResource TextSubtleBrush}"
+                                  Data="M5,11L6.5,6.5H17.5L19,11M17.5,16A1.5,1.5 0 0,1 16,14.5A1.5,1.5 0 0,1 17.5,13A1.5,1.5 0 0,1 19,14.5A1.5,1.5 0 0,1 17.5,16M6.5,16A1.5,1.5 0 0,1 5,14.5A1.5,1.5 0 0,1 6.5,13A1.5,1.5 0 0,1 8,14.5A1.5,1.5 0 0,1 6.5,16M18.92,6C18.72,5.42 18.16,5 17.5,5H6.5C5.84,5 5.28,5.42 5.08,6L3,12V20A1,1 0 0,0 4,21H5A1,1 0 0,0 6,20V19H18V20A1,1 0 0,0 19,21H20A1,1 0 0,0 21,20V12L18.92,6Z" />
+                        <Image Source="{Binding VehicleImage}" Stretch="UniformToFill" />
 
-                            <Border Background="{Binding Vehicle.Status, Converter={x:Static conv:StatusConverters.VehicleStatusBrush}}"
-                                    CornerRadius="12"
-                                    Padding="12,5"
-                                    Margin="16"
-                                    HorizontalAlignment="Right"
-                                    VerticalAlignment="Top">
-                                <TextBlock Text="{Binding Vehicle.Status, Converter={x:Static conv:StatusConverters.VehicleStatusText}}"
-                                           Foreground="White"
-                                           FontSize="12"
-                                           FontWeight="SemiBold" />
+                        <Border Background="{Binding Vehicle.Status, Converter={x:Static conv:StatusConverters.VehicleStatusBrush}}"
+                                CornerRadius="12"
+                                Padding="12,5"
+                                Margin="16"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Top">
+                            <TextBlock Text="{Binding Vehicle.Status, Converter={x:Static conv:StatusConverters.VehicleStatusText}}"
+                                       Foreground="White"
+                                       FontSize="12"
+                                       FontWeight="SemiBold" />
+                        </Border>
+                    </Grid>
+
+                    <StackPanel Margin="24,20,24,24" Spacing="16">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Right" HorizontalAlignment="Right">
+                                <TextBlock Text="{Binding Vehicle.DailyRate, StringFormat='{}{0:N0} ₺'}"
+                                           FontSize="22"
+                                           FontWeight="Bold"
+                                           Foreground="{DynamicResource AccentTextBrush}"
+                                           HorizontalAlignment="Right" />
+                                <TextBlock Text="günlük ücret"
+                                           FontSize="11.5"
+                                           Foreground="{DynamicResource TextMutedBrush}"
+                                           HorizontalAlignment="Right" />
+                            </StackPanel>
+
+                            <StackPanel Spacing="2">
+                                <TextBlock Text="{Binding Vehicle.DisplayName}"
+                                           FontSize="22"
+                                           FontWeight="Bold"
+                                           Foreground="{DynamicResource TextPrimaryBrush}" />
+                                <TextBlock Text="{Binding Vehicle.PlateNumber}"
+                                           FontSize="13.5"
+                                           Foreground="{DynamicResource TextMutedBrush}" />
+                            </StackPanel>
+                        </DockPanel>
+
+                        <Border Height="1" Background="{DynamicResource DividerBrush}" />
+
+                        <!-- 6 Teknik Özellik Kartı -->
+                        <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                            <Border Grid.Row="0" Grid.Column="0" Background="{DynamicResource CardSubtleBackgroundBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="12,9">
+                                <StackPanel Spacing="2">
+                                    <TextBlock Text="KATEGORİ" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextSubtleBrush}" />
+                                    <TextBlock Text="{Binding Vehicle.Category}" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Row="0" Grid.Column="1" Background="{DynamicResource CardSubtleBackgroundBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="12,9">
+                                <StackPanel Spacing="2">
+                                    <TextBlock Text="YAKIT TÜRÜ" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextSubtleBrush}" />
+                                    <TextBlock Text="{Binding Vehicle.FuelType}" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Row="0" Grid.Column="2" Background="{DynamicResource CardSubtleBackgroundBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="12,9">
+                                <StackPanel Spacing="2">
+                                    <TextBlock Text="VİTES" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextSubtleBrush}" />
+                                    <TextBlock Text="{Binding Vehicle.Transmission}" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Row="1" Grid.Column="0" Background="{DynamicResource CardSubtleBackgroundBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="12,9">
+                                <StackPanel Spacing="2">
+                                    <TextBlock Text="MODEL YILI" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextSubtleBrush}" />
+                                    <TextBlock Text="{Binding Vehicle.Year}" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Row="1" Grid.Column="1" Background="{DynamicResource CardSubtleBackgroundBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="12,9">
+                                <StackPanel Spacing="2">
+                                    <TextBlock Text="KİLOMETRE" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextSubtleBrush}" />
+                                    <TextBlock Text="{Binding Vehicle.Mileage, StringFormat='{}{0:N0} km'}" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Row="1" Grid.Column="2" Background="{DynamicResource CardSubtleBackgroundBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="12,9">
+                                <StackPanel Spacing="2">
+                                    <TextBlock Text="PLAKA" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextSubtleBrush}" />
+                                    <TextBlock Text="{Binding Vehicle.PlateNumber}" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                </StackPanel>
                             </Border>
                         </Grid>
-
-                        <StackPanel Margin="24" Spacing="16">
-                            <DockPanel>
-                                <StackPanel DockPanel.Dock="Right" HorizontalAlignment="Right">
-                                    <TextBlock Text="{Binding Vehicle.DailyRate, StringFormat='{}{0:N0} ₺'}"
-                                               FontSize="24"
-                                               FontWeight="Bold"
-                                               Foreground="{DynamicResource AccentTextBrush}"
-                                               HorizontalAlignment="Right" />
-                                    <TextBlock Text="günlük ücret"
-                                               FontSize="12"
-                                               Foreground="{DynamicResource TextMutedBrush}"
-                                               HorizontalAlignment="Right" />
-                                </StackPanel>
-
-                                <StackPanel Spacing="3">
-                                    <TextBlock Text="{Binding Vehicle.DisplayName}"
-                                               FontSize="24"
-                                               FontWeight="Bold"
-                                               Foreground="{DynamicResource TextPrimaryBrush}" />
-                                    <TextBlock Text="{Binding Vehicle.PlateNumber}"
-                                               FontSize="14"
-                                               Foreground="{DynamicResource TextMutedBrush}" />
-                                </StackPanel>
-                            </DockPanel>
-
-                            <Border Height="1" Background="{DynamicResource DividerBrush}" />
-
-                            <!-- 6 Teknik Özellik Kartı -->
-                            <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12">
-                                <Border Grid.Row="0" Grid.Column="0" Background="{DynamicResource CardSubtleBackgroundBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="14,10">
-                                    <StackPanel Spacing="3">
-                                        <TextBlock Text="KATEGORİ" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource TextSubtleBrush}" />
-                                        <TextBlock Text="{Binding Vehicle.Category}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
-                                    </StackPanel>
-                                </Border>
-
-                                <Border Grid.Row="0" Grid.Column="1" Background="{DynamicResource CardSubtleBackgroundBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="14,10">
-                                    <StackPanel Spacing="3">
-                                        <TextBlock Text="YAKIT TÜRÜ" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource TextSubtleBrush}" />
-                                        <TextBlock Text="{Binding Vehicle.FuelType}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
-                                    </StackPanel>
-                                </Border>
-
-                                <Border Grid.Row="0" Grid.Column="2" Background="{DynamicResource CardSubtleBackgroundBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="14,10">
-                                    <StackPanel Spacing="3">
-                                        <TextBlock Text="VİTES" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource TextSubtleBrush}" />
-                                        <TextBlock Text="{Binding Vehicle.Transmission}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
-                                    </StackPanel>
-                                </Border>
-
-                                <Border Grid.Row="1" Grid.Column="0" Background="{DynamicResource CardSubtleBackgroundBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="14,10">
-                                    <StackPanel Spacing="3">
-                                        <TextBlock Text="MODEL YILI" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource TextSubtleBrush}" />
-                                        <TextBlock Text="{Binding Vehicle.Year}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
-                                    </StackPanel>
-                                </Border>
-
-                                <Border Grid.Row="1" Grid.Column="1" Background="{DynamicResource CardSubtleBackgroundBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="14,10">
-                                    <StackPanel Spacing="3">
-                                        <TextBlock Text="KİLOMETRE" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource TextSubtleBrush}" />
-                                        <TextBlock Text="{Binding Vehicle.Mileage, StringFormat='{}{0:N0} km'}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
-                                    </StackPanel>
-                                </Border>
-
-                                <Border Grid.Row="1" Grid.Column="2" Background="{DynamicResource CardSubtleBackgroundBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="14,10">
-                                    <StackPanel Spacing="3">
-                                        <TextBlock Text="PLAKA" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource TextSubtleBrush}" />
-                                        <TextBlock Text="{Binding Vehicle.PlateNumber}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
-                                    </StackPanel>
-                                </Border>
-                            </Grid>
-                        </StackPanel>
                     </StackPanel>
-                </Border>
+                </StackPanel>
 
                 <!-- Sağ: Tarih Seçimi, Canlı Ücret Özeti ve Talep Oluşturma -->
-                <Border Grid.Column="1" Classes="card-elevated" Padding="24" VerticalAlignment="Top">
-                    <StackPanel Spacing="16">
-                        <StackPanel Spacing="4">
-                            <TextBlock Text="Kiralama Talebi Oluştur"
-                                       FontSize="20"
-                                       FontWeight="Bold"
-                                       Foreground="{DynamicResource TextPrimaryBrush}" />
-                            <TextBlock Text="Başlangıç ve bitiş tarihlerini seçin, toplam ücret otomatik hesaplansın."
-                                       FontSize="13"
-                                       Foreground="{DynamicResource TextMutedBrush}"
-                                       TextWrapping="Wrap" />
-                        </StackPanel>
+                <Border Grid.Column="1"
+                        Background="{DynamicResource CardSubtleBackgroundBrush}"
+                        BorderBrush="{DynamicResource CardBorderBrush}"
+                        BorderThickness="1,0,0,0"
+                        Padding="26,22,26,24">
+                    <StackPanel Spacing="15">
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right"
+                                    Content="✕"
+                                    Command="{Binding GoBackCommand}"
+                                    Classes="icon-btn"
+                                    Width="34" Height="34"
+                                    VerticalAlignment="Top"
+                                    ToolTip.Tip="Kapat ve Araç Listesine Dön" />
+                            <StackPanel Spacing="3" Margin="0,0,12,0">
+                                <TextBlock Text="Kiralama Talebi Oluştur"
+                                           FontSize="19"
+                                           FontWeight="Bold"
+                                           Foreground="{DynamicResource TextPrimaryBrush}" />
+                                <TextBlock Text="Başlangıç ve bitiş tarihlerini seçin, toplam ücret otomatik hesaplansın."
+                                           FontSize="12.5"
+                                           Foreground="{DynamicResource TextMutedBrush}"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+                        </DockPanel>
 
                         <StackPanel>
                             <TextBlock Text="Başlangıç Tarihi *" Classes="field-label" />
@@ -151,7 +155,7 @@
                                                 HorizontalAlignment="Stretch" />
                         </StackPanel>
 
-                        <Border Background="{DynamicResource CardSubtleBackgroundBrush}"
+                        <Border Background="{DynamicResource CardBackgroundBrush}"
                                 BorderBrush="{DynamicResource CardBorderBrush}"
                                 BorderThickness="1"
                                 CornerRadius="12"
@@ -187,15 +191,16 @@
                                 Command="{Binding SubmitRequestCommand}"
                                 IsEnabled="{Binding CanSubmitRequest}"
                                 Classes="primary"
-                                HorizontalAlignment="Stretch" />
+                                HorizontalAlignment="Stretch"
+                                Padding="18,12" />
 
                         <TextBlock Text="Talebiniz 'Beklemede' olarak kaydedilir; personel onaylayana kadar Kiralamalarım ekranından iptal edebilirsiniz."
-                                   FontSize="12"
+                                   FontSize="11.5"
                                    Foreground="{DynamicResource TextSubtleBrush}"
                                    TextWrapping="Wrap" />
                     </StackPanel>
                 </Border>
             </Grid>
-        </StackPanel>
-    </ScrollViewer>
+        </ScrollViewer>
+    </Border>
 </UserControl>

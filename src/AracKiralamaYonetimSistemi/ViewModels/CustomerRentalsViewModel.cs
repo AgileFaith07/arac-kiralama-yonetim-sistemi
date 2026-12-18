@@ -148,7 +148,7 @@ public partial class CustomerRentalsViewModel : ViewModelBase
     public bool IsEmpty => VisibleCount == 0;
     public bool IsDetailModalOpen => SelectedDetailItem is not null;
 
-    public CustomerRentalsViewModel() : this(new TempCustomerRentalService(), (_, _, _) => { }, (_, _, _) => { })
+    public CustomerRentalsViewModel() : this(new RentalService(), (_, _, _) => { }, (_, _, _) => { })
     {
     }
 

@@ -17,7 +17,7 @@
 | **Faz 0** | İdari Kayıt, Repo ve Ortak Mimari İskelet | 👥 Birlikte | 17 Aralık | 🟢 Tamamlandı |
 | **Faz 1** | İlk Dikey Dilimler (Auth/Filo & Durum Motoru/Personel) | 🟦 Enes Karaküp · 🟩 Harun Berke Öztürk | 17–18 Aralık | 🟢 Tamamlandı |
 | **Faz 2** | İkinci Dikey Dilimler (Müşteri & Özet/Kullanıcı/Rapor) | 🟦 Enes Karaküp · 🟩 Harun Berke Öztürk | 18–19 Aralık | 🟢 Tamamlandı |
-| **Faz 3** | Entegrasyon, 8 Kabul Testi ve Nielsen UX Kontrolü | 👥 Birlikte | 19 Aralık | ⚪ Beklemede |
+| **Faz 3** | Entegrasyon, 8 Kabul Testi, Arayüz Yenileme ve Nielsen UX | 👥 Birlikte | 18–19 Aralık | 🟢 Tamamlandı |
 
 - [x] Teams `Görsel_Programlama_Proje_Grupları` Excel kaydı yapıldı (**Grup 5**)
 - [x] GitHub üzerinde **Private** depo açıldı ve `main` ana dalı yapılandırıldı
@@ -74,16 +74,16 @@
 
 ## Faz 3 · Entegrasyon ve 8 Zorunlu Kabul Testi *(👥 Birlikte)*
 
-- [ ] Tüm dallar `main` üzerinde birleştirildi ve sıfır hatayla derleniyor
-- [ ] **Test 1 — Çoklu Rol:** Müşteri, Personel ve Yönetici yalnızca kendi yetki ekranlarını görüyor
-- [ ] **Test 2 — Kayıt Doğrulama:** Boş alanda `"Ad-soyad alanı boş bırakılamaz."`, zayıf parolada birebir parola hatası çıkıyor
-- [ ] **Test 3 — Çakışma & Yeniden Kontrol:** Aynı tarihe 2 talep açıldı → ilki onaylandı → ikincisinde `"Bu araç seçilen tarih aralığında müsait değildir."` çıktı
-- [ ] **Test 4 — Bakım / Pasif:** Bakımda veya pasif araç kiralanamıyor ve onaylanamıyor
-- [ ] **Test 5 — Fiyat Koruması:** Aracın günlük ücreti değişince mevcut/geçmiş kiralamanın toplam tutarı değişmiyor
-- [ ] **Test 6 — Teslim/İade Km:** İade km < teslim km engelleniyor; iade sonrası aracın güncel kilometresi güncelleniyor
-- [ ] **Test 7 — Gecikme & Geçersiz Geçiş:** Süresi geçen aktif kiralama *Gecikmiş* görünüyor, gecikme ücreti ayrı hesaplanıyor, araç yeniden teslim edilemiyor
-- [ ] **Test 8 — Taşınabilirlik:** Proje başka klasöre kopyalanıp `dotnet run` edildiğinde SQLite veritabanı ve fotoğraflar sorunsuz açılıyor
-- [ ] **Nielsen UX:** Seçilen 6 kullanılabilirlik ilkesi tüm ekranlarda tutarlı çalışıyor
+- [x] Tüm dallar `main` üzerinde birleştirildi ve sıfır hatayla derleniyor
+- [x] **Test 1 — Çoklu Rol:** Müşteri, Personel ve Yönetici yalnızca kendi yetki ekranlarını görüyor
+- [x] **Test 2 — Kayıt Doğrulama:** Boş alanda `"Ad-soyad alanı boş bırakılamaz."`, zayıf parolada birebir parola hatası çıkıyor
+- [x] **Test 3 — Çakışma & Yeniden Kontrol:** Aynı tarihe 2 talep açıldı → ilki onaylandı → ikincisinde `"Bu araç seçilen tarih aralığında müsait değildir."` çıktı
+- [x] **Test 4 — Bakım / Pasif:** Bakımda veya pasif araç kiralanamıyor ve onaylanamıyor
+- [x] **Test 5 — Fiyat Koruması:** Aracın günlük ücreti değişince mevcut/geçmiş kiralamanın toplam tutarı değişmiyor
+- [x] **Test 6 — Teslim/İade Km:** İade km < teslim km engelleniyor; iade sonrası aracın güncel kilometresi güncelleniyor
+- [x] **Test 7 — Gecikme & Geçersiz Geçiş:** Süresi geçen aktif kiralama *Gecikmiş* görünüyor, gecikme ücreti ayrı hesaplanıyor, araç yeniden teslim edilemiyor
+- [x] **Test 8 — Taşınabilirlik:** Proje başka klasöre kopyalanıp `dotnet run` edildiğinde SQLite veritabanı ve fotoğraflar sorunsuz açılıyor
+- [x] **Nielsen UX:** Nielsen'in 10 kullanılabilirlik ilkesinin tamamı (`?` Hızlı Kullanım Kılavuzu dahil) tüm ekranlarda tutarlı çalışıyor
 
 ---
 

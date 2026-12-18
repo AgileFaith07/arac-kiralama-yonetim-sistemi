@@ -85,7 +85,7 @@
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>
 
-                                <DataGridTemplateColumn Header="Tarih" Width="132">
+                                <DataGridTemplateColumn Header="Tarih" Width="158">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate x:DataType="vm:StaffRentalRow">
                                             <StackPanel VerticalAlignment="Center" Margin="10,0" Spacing="2">

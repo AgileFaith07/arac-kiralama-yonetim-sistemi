@@ -20,10 +20,20 @@
         <Setter Property="BoxShadow" Value="0 16 40 0 #38000000" />
     </Style>
 
+    <!-- Giriş / Kayıt Cam Görünümlü Showroom Kartı -->
+    <Style Selector="Border.glass-card">
+        <Setter Property="Background" Value="{DynamicResource GlassCardBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource GlassCardBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="18" />
+        <Setter Property="Padding" Value="36,34" />
+        <Setter Property="BoxShadow" Value="0 24 64 0 #55000000" />
+    </Style>
+
     <!-- Form Etiketleri -->
     <Style Selector="TextBlock.field-label">
         <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
-        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontSize" Value="12.5" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Margin" Value="0,0,0,6" />
     </Style>
@@ -36,8 +46,8 @@
         <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
         <Setter Property="CaretBrush" Value="{DynamicResource AccentBrush}" />
         <Setter Property="CornerRadius" Value="10" />
-        <Setter Property="Padding" Value="14,11" />
-        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Padding" Value="14,10" />
+        <Setter Property="FontSize" Value="13.5" />
     </Style>
     <Style Selector="TextBox.form-input:focus /template/ Border#PART_BorderElement">
         <Setter Property="Background" Value="{DynamicResource InputFocusBackgroundBrush}" />
@@ -62,10 +72,10 @@
     <Style Selector="Button.primary">
         <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
         <Setter Property="Foreground" Value="White" />
-        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontSize" Value="13.5" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="CornerRadius" Value="10" />
-        <Setter Property="Padding" Value="18,12" />
+        <Setter Property="Padding" Value="18,11" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="Cursor" Value="Hand" />
     </Style>
@@ -109,7 +119,104 @@
         <Setter Property="Foreground" Value="White" />
     </Style>
 
-    <!-- Sol Menü Navigasyon Butonu -->
+    <!-- Üst Yatay Showroom Navigasyon Sekmesi -->
+    <Style Selector="Button.top-nav">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0,0,0,2.5" />
+        <Setter Property="CornerRadius" Value="0" />
+        <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Padding" Value="16,0" />
+        <Setter Property="Height" Value="66" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.top-nav:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    </Style>
+    <Style Selector="Button.top-nav.active">
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+    </Style>
+    <Style Selector="Button.top-nav.active:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    </Style>
+
+    <!-- Üst Menü Kompakt İkon Butonu (?, Yardım vb.) -->
+    <Style Selector="Button.icon-btn">
+        <Setter Property="Background" Value="{DynamicResource SecondaryBtnBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource SecondaryBtnBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+        <Setter Property="Width" Value="38" />
+        <Setter Property="Height" Value="38" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.icon-btn:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource SecondaryBtnHoverBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    </Style>
+
+    <!-- Üst Menü Zarif Çıkış İkon Butonu -->
+    <Style Selector="Button.icon-btn-danger">
+        <Setter Property="Background" Value="{DynamicResource SecondaryBtnBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource SecondaryBtnBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+        <Setter Property="Width" Value="38" />
+        <Setter Property="Height" Value="38" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.icon-btn-danger:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="#DC2626" />
+        <Setter Property="BorderBrush" Value="#DC2626" />
+        <Setter Property="Foreground" Value="White" />
+    </Style>
+
+    <!-- Kategori Hızlı Filtre Çipi (Hap Buton) -->
+    <Style Selector="Button.chip">
+        <Setter Property="Background" Value="{DynamicResource ChipBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ChipBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="CornerRadius" Value="20" />
+        <Setter Property="Padding" Value="16,8" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.chip:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource SecondaryBtnHoverBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    </Style>
+    <Style Selector="Button.chip.active">
+        <Setter Property="Background" Value="{DynamicResource ChipActiveBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ChipActiveBackgroundBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource ChipActiveForegroundBrush}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Button.chip.active:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource ChipActiveBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ChipActiveBackgroundBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource ChipActiveForegroundBrush}" />
+    </Style>
+
+    <!-- Sol Menü Navigasyon Butonu (geriye dönük uyumluluk) -->
     <Style Selector="Button.nav-item">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />

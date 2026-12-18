@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -58,6 +59,7 @@ public class UserRow
 /// </summary>
 public partial class AdminUsersViewModel : ViewModelBase
 {
+    private static readonly CultureInfo TrCulture = new("tr-TR");
     private readonly IUserManagementService _userService;
     private readonly Action<string, bool, bool> _showNotification;
     private readonly Action<string, string, Action> _showConfirmation;
