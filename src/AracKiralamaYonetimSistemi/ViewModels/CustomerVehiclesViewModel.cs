@@ -4,6 +4,7 @@ using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
+using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using AracKiralamaYonetimSistemi.Models;
@@ -13,15 +14,49 @@ using AracKiralamaYonetimSistemi.Services.Interfaces;
 namespace AracKiralamaYonetimSistemi.ViewModels;
 
 /// <summary>
-/// Müşteri araç galerisindeki tek bir araç kartını ve detay açma komutunu temsil eder.
+/// Müşteri araç showroom listesindeki yatay bir araç kartını ve detay açma komutunu temsil eder.
 /// </summary>
 public class VehicleCardItem
 {
+    private static readonly IBrush AvailableDot = SolidColorBrush.Parse("#16A34A");
+    private static readonly IBrush MaintenanceDot = SolidColorBrush.Parse("#D97706");
+    private static readonly IBrush InactiveDot = SolidColorBrush.Parse("#64748B");
+
+    private static readonly IBrush AvailableSoftBg = SolidColorBrush.Parse("#1C16A34A");
+    private static readonly IBrush MaintenanceSoftBg = SolidColorBrush.Parse("#22D97706");
+    private static readonly IBrush InactiveSoftBg = SolidColorBrush.Parse("#2264748B");
+
     public Vehicle Vehicle { get; }
     public IRelayCommand SelectCommand { get; }
     public bool IsAvailable => Vehicle.Status == VehicleStatus.Available;
     public bool IsUnavailable => !IsAvailable;
     public string ActionButtonText => IsAvailable ? "İncele & Kirala" : "Detayı Gör";
+
+    public string TitleWithYear => $"{Vehicle.Brand} {Vehicle.Model} · {Vehicle.Year}";
+    public string DailyRateFormatted => $"{Vehicle.DailyRate:N0} ₺";
+    public string MileageFormatted => $"{Vehicle.Mileage:N0} km";
+
+    public string StatusText => Vehicle.Status switch
+    {
+        VehicleStatus.Available => "Müsait",
+        VehicleStatus.Maintenance => "Bakımda",
+        VehicleStatus.Inactive => "Pasif",
+        _ => Vehicle.Status.ToString()
+    };
+
+    public IBrush StatusDotBrush => Vehicle.Status switch
+    {
+        VehicleStatus.Available => AvailableDot,
+        VehicleStatus.Maintenance => MaintenanceDot,
+        _ => InactiveDot
+    };
+
+    public IBrush StatusSoftBackground => Vehicle.Status switch
+    {
+        VehicleStatus.Available => AvailableSoftBg,
+        VehicleStatus.Maintenance => MaintenanceSoftBg,
+        _ => InactiveSoftBg
+    };
 
     public VehicleCardItem(Vehicle vehicle, Action<Vehicle> onSelect)
     {
@@ -31,7 +66,7 @@ public class VehicleCardItem
 }
 
 /// <summary>
-/// Müşteri araç listeleme, 6 kriterli filtreleme (marka, model, kategori, yakıt, vites, ücret) ve hızlı arama ekranını yönetir.
+/// Müşteri araç showroom ekranını, üst kategori çiplerini, sol 6 kriterli filtre panelini ve hızlı aramayı yönetir.
 /// </summary>
 public partial class CustomerVehiclesViewModel : ViewModelBase
 {
@@ -44,14 +79,24 @@ public partial class CustomerVehiclesViewModel : ViewModelBase
     public ObservableCollection<string> BrandOptions { get; } = new() { "Tümü" };
     public ObservableCollection<string> ModelOptions { get; } = new() { "Tümü" };
 
-    public List<string> CategoryOptions { get; } = new() { "Tümü", "Sedan", "SUV", "Hatchback", "Crossover", "Ticari", "Lüks" };
+    public List<string> CategoryOptions { get; } = new() { "Tümü", "Sedan", "SUV", "Hatchback", "Crossover", "Lüks", "Ticari" };
     public List<string> FuelOptions { get; } = new() { "Tümü", "Benzin", "Dizel", "Hibrit", "Elektrik", "LPG" };
     public List<string> TransmissionOptions { get; } = new() { "Tümü", "Otomatik", "Manuel" };
 
     [ObservableProperty] private string _searchText = string.Empty;
     [ObservableProperty] private string _selectedBrand = "Tümü";
     [ObservableProperty] private string _selectedModel = "Tümü";
-    [ObservableProperty] private string _selectedCategory = "Tümü";
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsCatAll))]
+    [NotifyPropertyChangedFor(nameof(IsCatSedan))]
+    [NotifyPropertyChangedFor(nameof(IsCatSuv))]
+    [NotifyPropertyChangedFor(nameof(IsCatHatchback))]
+    [NotifyPropertyChangedFor(nameof(IsCatCrossover))]
+    [NotifyPropertyChangedFor(nameof(IsCatLuxury))]
+    [NotifyPropertyChangedFor(nameof(IsCatCommercial))]
+    private string _selectedCategory = "Tümü";
+
     [ObservableProperty] private string _selectedFuelType = "Tümü";
     [ObservableProperty] private string _selectedTransmission = "Tümü";
     [ObservableProperty] private string _minDailyRateText = string.Empty;
@@ -66,6 +111,13 @@ public partial class CustomerVehiclesViewModel : ViewModelBase
     private string _resultCountText = "Araçlar yükleniyor...";
 
     public bool IsEmpty => ResultCount == 0;
+    public bool IsCatAll => SelectedCategory == "Tümü";
+    public bool IsCatSedan => SelectedCategory == "Sedan";
+    public bool IsCatSuv => SelectedCategory == "SUV";
+    public bool IsCatHatchback => SelectedCategory == "Hatchback";
+    public bool IsCatCrossover => SelectedCategory == "Crossover";
+    public bool IsCatLuxury => SelectedCategory == "Lüks";
+    public bool IsCatCommercial => SelectedCategory == "Ticari";
 
     public CustomerVehiclesViewModel() : this(new VehicleService(), _ => { })
     {
@@ -91,6 +143,13 @@ public partial class CustomerVehiclesViewModel : ViewModelBase
     {
         UpdateModelOptionsForBrand(value);
         _ = ApplyFiltersAsync();
+    }
+
+    /// <summary>Üst kategori çipine tıklandığında ilgili kategoriyi seçer.</summary>
+    [RelayCommand]
+    private void SelectCategory(string category)
+    {
+        SelectedCategory = category;
     }
 
     /// <summary>Katalogdaki aktif araçları yükleyip dinamik marka/model filtre seçeneklerini doldurur.</summary>
@@ -189,7 +248,7 @@ public partial class CustomerVehiclesViewModel : ViewModelBase
         if (string.IsNullOrWhiteSpace(text))
             return null;
 
-        var normalized = text.Trim().Replace(',', '.');
+        var normalized = text.Trim().Replace(".", string.Empty).Replace(',', '.');
         return decimal.TryParse(normalized, NumberStyles.Number, CultureInfo.InvariantCulture, out var value) && value >= 0
             ? value
             : null;

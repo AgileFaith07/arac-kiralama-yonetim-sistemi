@@ -1,26 +1,26 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <ResourceDictionary.ThemeDictionaries>
-        <!-- KOYU TEMA (Koyu Premium Otomotiv) -->
+        <!-- KOYU TEMA (Mat Karbon Siyah Otomotiv) -->
         <ResourceDictionary x:Key="Dark">
-            <SolidColorBrush x:Key="AppBackgroundBrush">#0A0F1C</SolidColorBrush>
-            <SolidColorBrush x:Key="SidebarBackgroundBrush">#0D1322</SolidColorBrush>
-            <SolidColorBrush x:Key="HeaderBackgroundBrush">#0D1322</SolidColorBrush>
-            <SolidColorBrush x:Key="CardBackgroundBrush">#111827</SolidColorBrush>
-            <SolidColorBrush x:Key="CardSubtleBackgroundBrush">#131C31</SolidColorBrush>
-            <SolidColorBrush x:Key="CardBorderBrush">#1F2937</SolidColorBrush>
-            <SolidColorBrush x:Key="ElevatedBorderBrush">#263244</SolidColorBrush>
-            <SolidColorBrush x:Key="DividerBrush">#1F2937</SolidColorBrush>
+            <SolidColorBrush x:Key="AppBackgroundBrush">#0D0E10</SolidColorBrush>
+            <SolidColorBrush x:Key="SidebarBackgroundBrush">#131417</SolidColorBrush>
+            <SolidColorBrush x:Key="HeaderBackgroundBrush">#131417</SolidColorBrush>
+            <SolidColorBrush x:Key="CardBackgroundBrush">#18191D</SolidColorBrush>
+            <SolidColorBrush x:Key="CardSubtleBackgroundBrush">#1F2026</SolidColorBrush>
+            <SolidColorBrush x:Key="CardBorderBrush">#282A30</SolidColorBrush>
+            <SolidColorBrush x:Key="ElevatedBorderBrush">#343740</SolidColorBrush>
+            <SolidColorBrush x:Key="DividerBrush">#26282E</SolidColorBrush>
 
-            <SolidColorBrush x:Key="InputBackgroundBrush">#0B1120</SolidColorBrush>
-            <SolidColorBrush x:Key="InputFocusBackgroundBrush">#0F172A</SolidColorBrush>
-            <SolidColorBrush x:Key="InputBorderBrush">#293548</SolidColorBrush>
-            <SolidColorBrush x:Key="InputHoverBorderBrush">#475569</SolidColorBrush>
+            <SolidColorBrush x:Key="InputBackgroundBrush">#111215</SolidColorBrush>
+            <SolidColorBrush x:Key="InputFocusBackgroundBrush">#15161B</SolidColorBrush>
+            <SolidColorBrush x:Key="InputBorderBrush">#2F3139</SolidColorBrush>
+            <SolidColorBrush x:Key="InputHoverBorderBrush">#4A4D58</SolidColorBrush>
 
-            <SolidColorBrush x:Key="TextPrimaryBrush">#F8FAFC</SolidColorBrush>
-            <SolidColorBrush x:Key="TextSecondaryBrush">#CBD5E1</SolidColorBrush>
-            <SolidColorBrush x:Key="TextMutedBrush">#94A3B8</SolidColorBrush>
-            <SolidColorBrush x:Key="TextSubtleBrush">#64748B</SolidColorBrush>
+            <SolidColorBrush x:Key="TextPrimaryBrush">#F5F5F4</SolidColorBrush>
+            <SolidColorBrush x:Key="TextSecondaryBrush">#D6D3D1</SolidColorBrush>
+            <SolidColorBrush x:Key="TextMutedBrush">#9CA3AF</SolidColorBrush>
+            <SolidColorBrush x:Key="TextSubtleBrush">#71717A</SolidColorBrush>
 
             <SolidColorBrush x:Key="AccentBrush">#F97316</SolidColorBrush>
             <SolidColorBrush x:Key="AccentHoverBrush">#EA580C</SolidColorBrush>
@@ -29,99 +29,117 @@
             <SolidColorBrush x:Key="AccentTextBrush">#FB923C</SolidColorBrush>
             <SolidColorBrush x:Key="AccentLinkHoverBrush">#FDBA74</SolidColorBrush>
 
-            <SolidColorBrush x:Key="SecondaryBtnBackgroundBrush">#1E293B</SolidColorBrush>
-            <SolidColorBrush x:Key="SecondaryBtnBorderBrush">#334155</SolidColorBrush>
-            <SolidColorBrush x:Key="SecondaryBtnHoverBrush">#334155</SolidColorBrush>
-            <SolidColorBrush x:Key="SecondaryBtnForegroundBrush">#E2E8F0</SolidColorBrush>
-            <SolidColorBrush x:Key="NavHoverBrush">#1E293B</SolidColorBrush>
+            <SolidColorBrush x:Key="SecondaryBtnBackgroundBrush">#202228</SolidColorBrush>
+            <SolidColorBrush x:Key="SecondaryBtnBorderBrush">#32353E</SolidColorBrush>
+            <SolidColorBrush x:Key="SecondaryBtnHoverBrush">#2C2F38</SolidColorBrush>
+            <SolidColorBrush x:Key="SecondaryBtnForegroundBrush">#E7E5E4</SolidColorBrush>
+            <SolidColorBrush x:Key="NavHoverBrush">#202228</SolidColorBrush>
+
+            <SolidColorBrush x:Key="ChipBackgroundBrush">#18191D</SolidColorBrush>
+            <SolidColorBrush x:Key="ChipBorderBrush">#2E3038</SolidColorBrush>
+            <SolidColorBrush x:Key="ChipActiveBackgroundBrush">#F97316</SolidColorBrush>
+            <SolidColorBrush x:Key="ChipActiveForegroundBrush">#FFFFFF</SolidColorBrush>
+
+            <SolidColorBrush x:Key="GlassCardBackgroundBrush">#EB16181C</SolidColorBrush>
+            <SolidColorBrush x:Key="GlassCardBorderBrush">#3DFFFFFF</SolidColorBrush>
+            <SolidColorBrush x:Key="AuthScrimBrush">#94090A0C</SolidColorBrush>
 
             <SolidColorBrush x:Key="ErrorBoxBackgroundBrush">#3B0D11</SolidColorBrush>
             <SolidColorBrush x:Key="ErrorBoxBorderBrush">#EF4444</SolidColorBrush>
             <SolidColorBrush x:Key="ErrorTextBrush">#FCA5A5</SolidColorBrush>
 
             <LinearGradientBrush x:Key="HeroBackgroundBrush" StartPoint="0%,0%" EndPoint="100%,100%">
-                <GradientStop Color="#0D1426" Offset="0" />
-                <GradientStop Color="#141E33" Offset="0.55" />
-                <GradientStop Color="#231713" Offset="1" />
+                <GradientStop Color="#111215" Offset="0" />
+                <GradientStop Color="#18191D" Offset="0.55" />
+                <GradientStop Color="#241610" Offset="1" />
             </LinearGradientBrush>
             <SolidColorBrush x:Key="HeroCardBackgroundBrush">#18FFFFFF</SolidColorBrush>
             <SolidColorBrush x:Key="HeroCardBorderBrush">#26FFFFFF</SolidColorBrush>
 
             <!-- FluentTheme TextBox Koyu Mod Uyumluluğu -->
-            <SolidColorBrush x:Key="TextControlBackground">#0B1120</SolidColorBrush>
-            <SolidColorBrush x:Key="TextControlBackgroundPointerOver">#0F172A</SolidColorBrush>
-            <SolidColorBrush x:Key="TextControlBackgroundFocused">#0F172A</SolidColorBrush>
-            <SolidColorBrush x:Key="TextControlBorderBrush">#293548</SolidColorBrush>
-            <SolidColorBrush x:Key="TextControlBorderBrushPointerOver">#475569</SolidColorBrush>
+            <SolidColorBrush x:Key="TextControlBackground">#111215</SolidColorBrush>
+            <SolidColorBrush x:Key="TextControlBackgroundPointerOver">#15161B</SolidColorBrush>
+            <SolidColorBrush x:Key="TextControlBackgroundFocused">#15161B</SolidColorBrush>
+            <SolidColorBrush x:Key="TextControlBorderBrush">#2F3139</SolidColorBrush>
+            <SolidColorBrush x:Key="TextControlBorderBrushPointerOver">#4A4D58</SolidColorBrush>
             <SolidColorBrush x:Key="TextControlBorderBrushFocused">#F97316</SolidColorBrush>
-            <SolidColorBrush x:Key="TextControlForeground">#F8FAFC</SolidColorBrush>
+            <SolidColorBrush x:Key="TextControlForeground">#F5F5F4</SolidColorBrush>
             <SolidColorBrush x:Key="TextControlForegroundPointerOver">#FFFFFF</SolidColorBrush>
             <SolidColorBrush x:Key="TextControlForegroundFocused">#FFFFFF</SolidColorBrush>
-            <SolidColorBrush x:Key="TextControlPlaceholderForeground">#64748B</SolidColorBrush>
-            <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver">#64748B</SolidColorBrush>
-            <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused">#64748B</SolidColorBrush>
+            <SolidColorBrush x:Key="TextControlPlaceholderForeground">#71717A</SolidColorBrush>
+            <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver">#71717A</SolidColorBrush>
+            <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused">#71717A</SolidColorBrush>
             <SolidColorBrush x:Key="TextControlSelectionHighlightColor">#66F97316</SolidColorBrush>
         </ResourceDictionary>
 
-        <!-- AÇIK TEMA (Ferah Kurumsal Otomotiv) -->
+        <!-- AÇIK TEMA (Sıcak Taş / Alabaster Showroom — Varsayılan) -->
         <ResourceDictionary x:Key="Light">
-            <SolidColorBrush x:Key="AppBackgroundBrush">#F1F5F9</SolidColorBrush>
+            <SolidColorBrush x:Key="AppBackgroundBrush">#F5F4F0</SolidColorBrush>
             <SolidColorBrush x:Key="SidebarBackgroundBrush">#FFFFFF</SolidColorBrush>
             <SolidColorBrush x:Key="HeaderBackgroundBrush">#FFFFFF</SolidColorBrush>
             <SolidColorBrush x:Key="CardBackgroundBrush">#FFFFFF</SolidColorBrush>
-            <SolidColorBrush x:Key="CardSubtleBackgroundBrush">#F8FAFC</SolidColorBrush>
-            <SolidColorBrush x:Key="CardBorderBrush">#E2E8F0</SolidColorBrush>
-            <SolidColorBrush x:Key="ElevatedBorderBrush">#CBD5E1</SolidColorBrush>
-            <SolidColorBrush x:Key="DividerBrush">#E2E8F0</SolidColorBrush>
+            <SolidColorBrush x:Key="CardSubtleBackgroundBrush">#F8F7F3</SolidColorBrush>
+            <SolidColorBrush x:Key="CardBorderBrush">#E7E4DD</SolidColorBrush>
+            <SolidColorBrush x:Key="ElevatedBorderBrush">#DDD9D0</SolidColorBrush>
+            <SolidColorBrush x:Key="DividerBrush">#ECE9E2</SolidColorBrush>
 
             <SolidColorBrush x:Key="InputBackgroundBrush">#FFFFFF</SolidColorBrush>
             <SolidColorBrush x:Key="InputFocusBackgroundBrush">#FFFFFF</SolidColorBrush>
-            <SolidColorBrush x:Key="InputBorderBrush">#CBD5E1</SolidColorBrush>
-            <SolidColorBrush x:Key="InputHoverBorderBrush">#94A3B8</SolidColorBrush>
+            <SolidColorBrush x:Key="InputBorderBrush">#D6D2C9</SolidColorBrush>
+            <SolidColorBrush x:Key="InputHoverBorderBrush">#A8A29E</SolidColorBrush>
 
-            <SolidColorBrush x:Key="TextPrimaryBrush">#0F172A</SolidColorBrush>
-            <SolidColorBrush x:Key="TextSecondaryBrush">#334155</SolidColorBrush>
-            <SolidColorBrush x:Key="TextMutedBrush">#475569</SolidColorBrush>
-            <SolidColorBrush x:Key="TextSubtleBrush">#64748B</SolidColorBrush>
+            <SolidColorBrush x:Key="TextPrimaryBrush">#16181D</SolidColorBrush>
+            <SolidColorBrush x:Key="TextSecondaryBrush">#3F3F46</SolidColorBrush>
+            <SolidColorBrush x:Key="TextMutedBrush">#6B6A66</SolidColorBrush>
+            <SolidColorBrush x:Key="TextSubtleBrush">#8C8982</SolidColorBrush>
 
             <SolidColorBrush x:Key="AccentBrush">#EA580C</SolidColorBrush>
             <SolidColorBrush x:Key="AccentHoverBrush">#C2410C</SolidColorBrush>
             <SolidColorBrush x:Key="AccentPressedBrush">#9A3412</SolidColorBrush>
-            <SolidColorBrush x:Key="AccentSoftBrush">#1FEA580C</SolidColorBrush>
+            <SolidColorBrush x:Key="AccentSoftBrush">#1AEA580C</SolidColorBrush>
             <SolidColorBrush x:Key="AccentTextBrush">#C2410C</SolidColorBrush>
             <SolidColorBrush x:Key="AccentLinkHoverBrush">#EA580C</SolidColorBrush>
 
-            <SolidColorBrush x:Key="SecondaryBtnBackgroundBrush">#F1F5F9</SolidColorBrush>
-            <SolidColorBrush x:Key="SecondaryBtnBorderBrush">#CBD5E1</SolidColorBrush>
-            <SolidColorBrush x:Key="SecondaryBtnHoverBrush">#E2E8F0</SolidColorBrush>
-            <SolidColorBrush x:Key="SecondaryBtnForegroundBrush">#1E293B</SolidColorBrush>
-            <SolidColorBrush x:Key="NavHoverBrush">#F1F5F9</SolidColorBrush>
+            <SolidColorBrush x:Key="SecondaryBtnBackgroundBrush">#F7F6F2</SolidColorBrush>
+            <SolidColorBrush x:Key="SecondaryBtnBorderBrush">#DDD9D0</SolidColorBrush>
+            <SolidColorBrush x:Key="SecondaryBtnHoverBrush">#ECEAE3</SolidColorBrush>
+            <SolidColorBrush x:Key="SecondaryBtnForegroundBrush">#27272A</SolidColorBrush>
+            <SolidColorBrush x:Key="NavHoverBrush">#F5F4F0</SolidColorBrush>
+
+            <SolidColorBrush x:Key="ChipBackgroundBrush">#FFFFFF</SolidColorBrush>
+            <SolidColorBrush x:Key="ChipBorderBrush">#E4E0D8</SolidColorBrush>
+            <SolidColorBrush x:Key="ChipActiveBackgroundBrush">#16181D</SolidColorBrush>
+            <SolidColorBrush x:Key="ChipActiveForegroundBrush">#FFFFFF</SolidColorBrush>
+
+            <SolidColorBrush x:Key="GlassCardBackgroundBrush">#F0FAF9F6</SolidColorBrush>
+            <SolidColorBrush x:Key="GlassCardBorderBrush">#D9FFFFFF</SolidColorBrush>
+            <SolidColorBrush x:Key="AuthScrimBrush">#6E0B0C0E</SolidColorBrush>
 
             <SolidColorBrush x:Key="ErrorBoxBackgroundBrush">#FEF2F2</SolidColorBrush>
             <SolidColorBrush x:Key="ErrorBoxBorderBrush">#EF4444</SolidColorBrush>
             <SolidColorBrush x:Key="ErrorTextBrush">#B91C1C</SolidColorBrush>
 
             <LinearGradientBrush x:Key="HeroBackgroundBrush" StartPoint="0%,0%" EndPoint="100%,100%">
-                <GradientStop Color="#FFF7ED" Offset="0" />
-                <GradientStop Color="#F8FAFC" Offset="0.55" />
-                <GradientStop Color="#E2E8F0" Offset="1" />
+                <GradientStop Color="#FAF8F4" Offset="0" />
+                <GradientStop Color="#F5F4F0" Offset="0.55" />
+                <GradientStop Color="#EAE6DE" Offset="1" />
             </LinearGradientBrush>
-            <SolidColorBrush x:Key="HeroCardBackgroundBrush">#E6FFFFFF</SolidColorBrush>
-            <SolidColorBrush x:Key="HeroCardBorderBrush">#CBD5E1</SolidColorBrush>
+            <SolidColorBrush x:Key="HeroCardBackgroundBrush">#EBFFFFFF</SolidColorBrush>
+            <SolidColorBrush x:Key="HeroCardBorderBrush">#DDD9D0</SolidColorBrush>
 
             <!-- FluentTheme TextBox Açık Mod Uyumluluğu -->
             <SolidColorBrush x:Key="TextControlBackground">#FFFFFF</SolidColorBrush>
             <SolidColorBrush x:Key="TextControlBackgroundPointerOver">#FFFFFF</SolidColorBrush>
             <SolidColorBrush x:Key="TextControlBackgroundFocused">#FFFFFF</SolidColorBrush>
-            <SolidColorBrush x:Key="TextControlBorderBrush">#CBD5E1</SolidColorBrush>
-            <SolidColorBrush x:Key="TextControlBorderBrushPointerOver">#94A3B8</SolidColorBrush>
+            <SolidColorBrush x:Key="TextControlBorderBrush">#D6D2C9</SolidColorBrush>
+            <SolidColorBrush x:Key="TextControlBorderBrushPointerOver">#A8A29E</SolidColorBrush>
             <SolidColorBrush x:Key="TextControlBorderBrushFocused">#EA580C</SolidColorBrush>
-            <SolidColorBrush x:Key="TextControlForeground">#0F172A</SolidColorBrush>
-            <SolidColorBrush x:Key="TextControlForegroundPointerOver">#0F172A</SolidColorBrush>
-            <SolidColorBrush x:Key="TextControlForegroundFocused">#0F172A</SolidColorBrush>
-            <SolidColorBrush x:Key="TextControlPlaceholderForeground">#94A3B8</SolidColorBrush>
-            <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver">#94A3B8</SolidColorBrush>
-            <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused">#94A3B8</SolidColorBrush>
+            <SolidColorBrush x:Key="TextControlForeground">#16181D</SolidColorBrush>
+            <SolidColorBrush x:Key="TextControlForegroundPointerOver">#16181D</SolidColorBrush>
+            <SolidColorBrush x:Key="TextControlForegroundFocused">#16181D</SolidColorBrush>
+            <SolidColorBrush x:Key="TextControlPlaceholderForeground">#8C8982</SolidColorBrush>
+            <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver">#8C8982</SolidColorBrush>
+            <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused">#8C8982</SolidColorBrush>
             <SolidColorBrush x:Key="TextControlSelectionHighlightColor">#44EA580C</SolidColorBrush>
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>

@@ -5,72 +5,49 @@
              x:Class="AracKiralamaYonetimSistemi.Views.RegisterView"
              x:DataType="vm:RegisterViewModel">
 
-    <Grid ColumnDefinitions="1.02*,0.98*">
-        <!-- Sol Kurumsal Marka Paneli -->
-        <Border Grid.Column="0"
-                Background="{DynamicResource HeroBackgroundBrush}"
-                BorderBrush="{DynamicResource CardBorderBrush}"
-                BorderThickness="0,0,1,0">
-            <DockPanel Margin="56,48">
-                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="12">
-                    <controls:BrandLogo Width="56" Height="56" />
-                    <StackPanel VerticalAlignment="Center" Spacing="2">
-                        <TextBlock Text="ALVERO" FontSize="19" FontWeight="Bold" LetterSpacing="2" Foreground="{DynamicResource TextPrimaryBrush}" />
-                        <TextBlock Text="Oto Kiralama · Grup 5" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" />
-                    </StackPanel>
-                </StackPanel>
+    <Grid>
+        <!-- Tam Ekran Stüdyo Showroom Arka Plan Görseli -->
+        <Image Source="avares://AracKiralamaYonetimSistemi/Assets/login-bg.jpg"
+               Stretch="UniformToFill" />
 
-                <TextBlock DockPanel.Dock="Bottom"
-                           Text="Kırklareli Üniversitesi · Yazılım Mühendisliği · Görsel Programlama"
-                           FontSize="12"
-                           Foreground="{DynamicResource TextSubtleBrush}" />
+        <!-- Sinematik Mimari Karartma Katmanı -->
+        <Border Background="{DynamicResource AuthScrimBrush}" />
 
-                <StackPanel VerticalAlignment="Center" Spacing="22" MaxWidth="450" HorizontalAlignment="Left">
-                    <Border Width="52" Height="4" CornerRadius="2" Background="{DynamicResource AccentBrush}" HorizontalAlignment="Left" />
-                    <TextBlock Text="Saniyeler İçinde&#x0a;Müşteri Hesabınızı&#x0a;Oluşturun."
-                               FontSize="36"
-                               FontWeight="Bold"
-                               LineHeight="44"
-                               Foreground="{DynamicResource TextPrimaryBrush}" />
-                    <TextBlock Text="Kayıt olduktan sonra filodaki tüm müsait araçları filtreleyebilir, tarih aralığı seçerek anında kiralama talebi oluşturabilirsiniz."
-                               FontSize="15"
-                               LineHeight="23"
-                               Foreground="{DynamicResource TextMutedBrush}"
-                               TextWrapping="Wrap" />
-                </StackPanel>
-            </DockPanel>
-        </Border>
-
-        <!-- Sağ Kayıt Formu Alanı -->
-        <ScrollViewer Grid.Column="1" Background="{DynamicResource AppBackgroundBrush}" VerticalScrollBarVisibility="Auto">
-            <Border Classes="card-elevated"
-                    Width="450"
+        <!-- Merkezî Cam Görünümlü Kayıt Kartı -->
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <Border Classes="glass-card"
+                    Width="464"
+                    Padding="34,28"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center"
-                    Margin="24,64,24,24">
-                <StackPanel Spacing="15">
-                    <StackPanel Spacing="4" Margin="0,0,0,4">
-                        <TextBlock Text="Yeni Müşteri Kaydı"
-                                   FontSize="24"
-                                   FontWeight="Bold"
-                                   Foreground="{DynamicResource TextPrimaryBrush}" />
-                        <TextBlock Text="Tüm zorunlu alanları eksiksiz doldurunuz."
-                                   FontSize="13"
-                                   Foreground="{DynamicResource TextMutedBrush}" />
+                    Margin="24,56,24,28">
+                <StackPanel Spacing="14">
+                    <!-- Başlık -->
+                    <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center" Margin="0,0,0,2">
+                        <controls:BrandLogo Width="42" Height="42" />
+                        <StackPanel VerticalAlignment="Center" Spacing="1">
+                            <TextBlock Text="Yeni Müşteri Kaydı"
+                                       FontSize="20"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}" />
+                            <TextBlock Text="ALVERO · Tüm zorunlu alanları eksiksiz doldurun"
+                                       FontSize="12"
+                                       Foreground="{DynamicResource TextMutedBrush}" />
+                        </StackPanel>
                     </StackPanel>
 
                     <StackPanel>
                         <TextBlock Text="Ad Soyad *" Classes="field-label" />
                         <TextBox Text="{Binding FullName}"
                                  Classes="form-input"
-                                 Watermark="Örn. Zeynep Demir" />
+                                 Watermark="Örn. Burak Çetin" />
                     </StackPanel>
 
                     <StackPanel>
                         <TextBlock Text="E-posta Adresi *" Classes="field-label" />
                         <TextBox Text="{Binding Email}"
                                  Classes="form-input"
-                                 Watermark="ornek@arackiralama.com" />
+                                 Watermark="ad.soyad@gmail.com" />
                     </StackPanel>
 
                     <StackPanel>
@@ -123,21 +100,20 @@
                             IsDefault="True"
                             Classes="primary"
                             HorizontalAlignment="Stretch"
-                            Margin="0,4,0,0" />
+                            Padding="18,12"
+                            Margin="0,2,0,0" />
 
-                    <Border Height="1" Background="{DynamicResource DividerBrush}" Margin="0,2" />
+                    <Border Height="1" Background="{DynamicResource DividerBrush}" />
 
-                    <StackPanel Orientation="Horizontal"
-                                HorizontalAlignment="Center"
-                                Spacing="4">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="4">
                         <TextBlock Text="Zaten hesabınız var mı?"
                                    Foreground="{DynamicResource TextMutedBrush}"
-                                   FontSize="13.5"
+                                   FontSize="13"
                                    VerticalAlignment="Center" />
                         <Button Content="Giriş Yap"
                                 Command="{Binding GoToLoginCommand}"
                                 Classes="link"
-                                FontSize="13.5"
+                                FontSize="13"
                                 FontWeight="SemiBold" />
                     </StackPanel>
                 </StackPanel>

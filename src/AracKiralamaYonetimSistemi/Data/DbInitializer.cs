@@ -28,10 +28,10 @@ public static class DbInitializer
     {
         var demoUsers = new List<(string FullName, string Email, string Password, string Phone, UserRole Role)>
         {
-            ("Sistem Yöneticisi", "admin@arackiralama.com", "Admin123!", "0530 100 00 01", UserRole.Admin),
-            ("Ahmet Yılmaz", "personel@arackiralama.com", "Personel123!", "0530 100 00 02", UserRole.Staff),
-            ("Zeynep Demir", "zeynep@arackiralama.com", "Musteri123!", "0532 456 78 90", UserRole.Customer),
-            ("Mehmet Kaya", "mehmet@arackiralama.com", "Musteri123!", "0533 987 65 43", UserRole.Customer)
+            ("Kerem Soylu", "kerem.soylu@alvero.com", "Kerem2026!", "0532 410 20 01", UserRole.Admin),
+            ("Selin Aksoy", "selin.aksoy@alvero.com", "Selin2026!", "0532 410 20 02", UserRole.Staff),
+            ("Burak Çetin", "burak.cetin@gmail.com", "Burak2026!", "0535 618 42 19", UserRole.Customer),
+            ("Elif Karahan", "elif.karahan@outlook.com", "Elif2026!", "0544 729 85 34", UserRole.Customer)
         };
 
         var added = false;
@@ -96,11 +96,11 @@ public static class DbInitializer
         if (db.Rentals.Any())
             return;
 
-        var staff = db.Users.FirstOrDefault(u => u.Email == "personel@arackiralama.com");
-        var zeynep = db.Users.FirstOrDefault(u => u.Email == "zeynep@arackiralama.com");
-        var mehmet = db.Users.FirstOrDefault(u => u.Email == "mehmet@arackiralama.com");
+        var staff = db.Users.FirstOrDefault(u => u.Email == "selin.aksoy@alvero.com");
+        var burak = db.Users.FirstOrDefault(u => u.Email == "burak.cetin@gmail.com");
+        var elif = db.Users.FirstOrDefault(u => u.Email == "elif.karahan@outlook.com");
 
-        if (staff is null || zeynep is null || mehmet is null)
+        if (staff is null || burak is null || elif is null)
             return;
 
         Vehicle? FindByPlate(string plate) => db.Vehicles.FirstOrDefault(v => v.PlateNumber == plate);
@@ -119,68 +119,68 @@ public static class DbInitializer
 
         var today = DateTime.Today;
 
-        // 1) Beklemede (Zeynep - BMW 320i)
+        // 1) Beklemede (Burak - BMW 320i)
         var rPending1 = new Rental
         {
-            CustomerId = zeynep.Id, VehicleId = bmw320.Id,
+            CustomerId = burak.Id, VehicleId = bmw320.Id,
             StartDate = today.AddDays(2), EndDate = today.AddDays(5), RentalDays = 3,
             DailyRateSnapshot = bmw320.DailyRate, TotalPrice = 3 * bmw320.DailyRate,
             Status = RentalStatus.Pending, CreatedAt = DateTime.Now.AddHours(-3), UpdatedAt = DateTime.Now.AddHours(-3)
         };
 
-        // 2) Beklemede - Çakışan 2. talep (Mehmet - BMW 320i -> Onayda çakışma testi için hazır!)
+        // 2) Beklemede - Çakışan 2. talep (Elif - BMW 320i -> Onayda çakışma testi için hazır!)
         var rPendingConflict = new Rental
         {
-            CustomerId = mehmet.Id, VehicleId = bmw320.Id,
+            CustomerId = elif.Id, VehicleId = bmw320.Id,
             StartDate = today.AddDays(3), EndDate = today.AddDays(6), RentalDays = 3,
             DailyRateSnapshot = bmw320.DailyRate, TotalPrice = 3 * bmw320.DailyRate,
             Status = RentalStatus.Pending, CreatedAt = DateTime.Now.AddHours(-1), UpdatedAt = DateTime.Now.AddHours(-1)
         };
 
-        // 3) Onaylandı - Bugün teslimi beklenen (Zeynep - Toyota Corolla)
+        // 3) Onaylandı - Bugün teslimi beklenen (Burak - Toyota Corolla)
         var rApprovedToday = new Rental
         {
-            CustomerId = zeynep.Id, VehicleId = corolla.Id,
+            CustomerId = burak.Id, VehicleId = corolla.Id,
             StartDate = today, EndDate = today.AddDays(4), RentalDays = 4,
             DailyRateSnapshot = corolla.DailyRate, TotalPrice = 4 * corolla.DailyRate,
             Status = RentalStatus.Approved, ApprovedByStaffId = staff.Id,
             CreatedAt = DateTime.Now.AddDays(-2), UpdatedAt = DateTime.Now.AddDays(-1)
         };
 
-        // 4) Kiralandı - Bugün teslim edilen aktif (Mehmet - Hyundai Tucson)
+        // 4) Kiralandı - Bugün teslim edilen aktif (Elif - Hyundai Tucson)
         var rRentedToday = new Rental
         {
-            CustomerId = mehmet.Id, VehicleId = tucson.Id,
+            CustomerId = elif.Id, VehicleId = tucson.Id,
             StartDate = today, EndDate = today.AddDays(3), RentalDays = 3,
             DailyRateSnapshot = tucson.DailyRate, TotalPrice = 3 * tucson.DailyRate,
             Status = RentalStatus.Rented, ApprovedByStaffId = staff.Id,
             CreatedAt = DateTime.Now.AddDays(-3), UpdatedAt = DateTime.Now.AddHours(-4)
         };
 
-        // 5) Kiralandı + GECİKMİŞ (Zeynep - Tesla Model 3, 2 gün gecikmeli!)
+        // 5) Kiralandı + GECİKMİŞ (Burak - Tesla Model 3, 2 gün gecikmeli!)
         var rOverdue = new Rental
         {
-            CustomerId = zeynep.Id, VehicleId = tesla.Id,
+            CustomerId = burak.Id, VehicleId = tesla.Id,
             StartDate = today.AddDays(-5), EndDate = today.AddDays(-2), RentalDays = 3,
             DailyRateSnapshot = tesla.DailyRate, TotalPrice = 3 * tesla.DailyRate,
             Status = RentalStatus.Rented, ApprovedByStaffId = staff.Id,
             CreatedAt = DateTime.Now.AddDays(-6), UpdatedAt = DateTime.Now.AddDays(-5)
         };
 
-        // 6) İade Edildi - Bugün iade edilen (Mehmet - Renault Megane)
+        // 6) İade Edildi - Bugün iade edilen (Elif - Renault Megane)
         var rReturnedToday = new Rental
         {
-            CustomerId = mehmet.Id, VehicleId = megane.Id,
+            CustomerId = elif.Id, VehicleId = megane.Id,
             StartDate = today.AddDays(-4), EndDate = today, RentalDays = 4,
             DailyRateSnapshot = megane.DailyRate, TotalPrice = 4 * megane.DailyRate,
             Status = RentalStatus.Returned, ApprovedByStaffId = staff.Id,
             CreatedAt = DateTime.Now.AddDays(-5), UpdatedAt = DateTime.Now.AddHours(-2)
         };
 
-        // 7) İade Edildi - Geçen hafta 1 gün gecikmeli tamamlanan (Zeynep - Mercedes E200 + LateFee)
+        // 7) İade Edildi - Geçen hafta 1 gün gecikmeli tamamlanan (Burak - Mercedes E200 + LateFee)
         var rReturnedWithLateFee = new Rental
         {
-            CustomerId = zeynep.Id, VehicleId = mercedesE.Id,
+            CustomerId = burak.Id, VehicleId = mercedesE.Id,
             StartDate = today.AddDays(-10), EndDate = today.AddDays(-7), RentalDays = 3,
             DailyRateSnapshot = mercedesE.DailyRate, TotalPrice = 3 * mercedesE.DailyRate,
             LateFee = mercedesE.DailyRate,
@@ -188,10 +188,10 @@ public static class DbInitializer
             CreatedAt = DateTime.Now.AddDays(-12), UpdatedAt = DateTime.Now.AddDays(-6)
         };
 
-        // 8) Reddedildi (Mehmet - Maserati Ghibli)
+        // 8) Reddedildi (Elif - Maserati Ghibli)
         var rRejected = new Rental
         {
-            CustomerId = mehmet.Id, VehicleId = maserati.Id,
+            CustomerId = elif.Id, VehicleId = maserati.Id,
             StartDate = today.AddDays(1), EndDate = today.AddDays(3), RentalDays = 2,
             DailyRateSnapshot = maserati.DailyRate, TotalPrice = 2 * maserati.DailyRate,
             Status = RentalStatus.Rejected, ApprovedByStaffId = staff.Id,

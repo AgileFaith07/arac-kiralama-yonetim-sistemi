@@ -238,10 +238,10 @@ dotnet run --project src/AracKiralamaYonetimSistemi
 
 | Rol | Ad Soyad | E-posta | Parola |
 | :--- | :--- | :--- | :--- |
-| **Yönetici** | Sistem Yöneticisi | `admin@arackiralama.com` | `Admin123!` |
-| **Personel** | Ahmet Yılmaz | `personel@arackiralama.com` | `Personel123!` |
-| **Müşteri 1** | Zeynep Demir | `zeynep@arackiralama.com` | `Musteri123!` |
-| **Müşteri 2** | Mehmet Kaya | `mehmet@arackiralama.com` | `Musteri123!` |
+| **Yönetici** | Kerem Soylu | `kerem.soylu@alvero.com` | `Kerem2026!` |
+| **Personel** | Selin Aksoy | `selin.aksoy@alvero.com` | `Selin2026!` |
+| **Müşteri 1** | Burak Çetin | `burak.cetin@gmail.com` | `Burak2026!` |
+| **Müşteri 2** | Elif Karahan | `elif.karahan@outlook.com` | `Elif2026!` |
 
 > [!WARNING]
 > Çakışmayı önlemek için yerel `.db` dosyalarını kesinlikle commit'lemeyin (`.gitignore` otomatik gizler) ve `YAPILACAKLAR.md` tik güncellemelerini yalnızca kendi PR'ınızla veya doğrudan güncel `main` üzerinde yapın.
