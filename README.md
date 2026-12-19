@@ -173,10 +173,9 @@ erDiagram
 <summary><strong>Planlanan proje klasör yapısı için tıklayın</strong></summary>
 
 ```text
-Görsel Programlama Dönem Ödevi/
+Araç Kiralama Yönetim Sistemi/
 ├── .gitignore
 ├── README.md
-├── YAPILACAKLAR.md
 ├── AracKiralamaYonetimSistemi.sln
 └── src/
     └── AracKiralamaYonetimSistemi/
