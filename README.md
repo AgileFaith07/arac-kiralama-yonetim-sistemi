@@ -7,12 +7,6 @@
 ![Group](https://img.shields.io/badge/Ekip-Grup_5-0969DA?style=flat-square)
 ![Deadline](https://img.shields.io/badge/Son_Teslim-20_Aral%C4%B1k_2026-D93F0B?style=flat-square)
 
-**Kırklareli Üniversitesi — Yazılım Mühendisliği Bölümü**  
-**Görsel Programlama Dersi · Güz 2026 Dönem Projesi**
-
-> [!TIP]
-> Güncel görev listesi ve faz bazlı ilerleme takibi için 👉 **[YAPILACAKLAR.md](./YAPILACAKLAR.md)** dosyasına geçin.
-
 **Hızlı Erişim:** [Amaç](#1-projenin-amacı) · [Teknolojiler](#2-teknoloji-yığını) · [Roller](#3-kullanıcı-rolleri-ve-ekranlar) · [İş Kuralları](#4-kritik-iş-kuralları-ve-doğrulamalar) · [Veritabanı](#5-veritabanı-şeması) · [Görev Dağılımı](#6-2-kişilik-50--50-görev-dağılımı) · [Git & VS Code](#7-git-ve-vs-code-çalışma-akışı) · [Teslimat](#8-rapor-video-sunum-ve-teslimat)
 
 ---
@@ -54,9 +48,6 @@ Araç kiralama süreçlerini tek bir masaüstü uygulamasında rol bazlı olarak
 ## 4. Kritik İş Kuralları ve Doğrulamalar
 
 ### Zorunlu Doğrulama ve Hata Mesajları
-
-> [!IMPORTANT]
-> Aşağıdaki tırnak içindeki hata mesajları yönergede **birebir** verildiği için uygulamada aynen kullanılacaktır.
 
 | Kontrol Alanı | Kural | Ekranda Gösterilecek Mesaj |
 | :--- | :--- | :--- |
@@ -172,17 +163,13 @@ erDiagram
 
 ---
 
-## 6. 2 Kişilik %50 / %50 Görev Dağılımı
+## 6. Görev Dağılımı
 
-İki üye de kendi modüllerini **Servis + ViewModel + Avalonia XAML + Rapor + Video Sunum** şeklinde uçtan uca geliştirir:
-
-| Sorumluluk | 🟦 Enes Karaküp (Üye 1 — ~%50) | 🟩 Harun Berke Öztürk (Üye 2 — ~%50) |
+| Sorumluluk | 🟦 @AgileFaith07](https://github.com/AgileFaith07) | 🟩 @Suylakan](https://github.com/Suylakan) |
 | :--- | :--- | :--- |
 | **Altyapı & Tema** | Ortak Fluent Tema, renk/rozet stilleri, `ImageStorageService`, 8–10 örnek araç görseli | `DbInitializer` (tüm roller, araçlar, tüm durumlarda kiralamalar + 1 gecikmiş örnek) |
 | **Backend Servisleri** | `ValidationHelper`, `AuthService`, `SessionService`, `VehicleService` | `RentalService` (durum makinesi, çakışma, gecikme & `LateFee`), `UserManagementService`, `ReportService` |
 | **5 Ekran (XAML + VM)** | 1. Giriş & Kayıt<br>2. Müşteri — Araç Listesi & 6'lı Filtre<br>3. Müşteri — Araç Detay & Talep<br>4. Müşteri — Kiralama Takip & İptal<br>5. Yönetici — Araç Filosu Yönetimi | 1. Personel — Kiralama Talep Listesi & Onay/Red<br>2. Personel — Araç Teslim & İade (Km/Hasar/Gecikme)<br>3. Personel — Günlük İşlem Özeti (4 liste)<br>4. Yönetici — Kullanıcı Yönetimi<br>5. Yönetici — Raporlar Dashboard (KPI + Grafik + Tablo) |
-| **Rapor Bölümleri** | Kapak, İçindekiler, Bölüm 1, 2, 4, Nielsen (3 ilke), Bölüm 9 + son Word birleştirme | Bölüm 3 (DB + MVVM/Binding/Command), Bölüm 5, 6, 7, Nielsen (3 ilke) |
-| **Video Sunum (~8–9 dk)** | Ad-soyad tanıtımı, tasarım & tema, Giriş/Kayıt & doğrulamalar, Müşteri akışı, Araç Filosu | Ad-soyad tanıtımı, DB & MVVM özeti, Personel akışı & çakışma/gecikme, Günlük Özet, Kullanıcı & Raporlar |
 
 <details>
 <summary><strong>Planlanan proje klasör yapısı için tıklayın</strong></summary>
@@ -214,7 +201,7 @@ Görsel Programlama Dönem Ödevi/
 
 ## 7. Git ve VS Code Çalışma Akışı
 
-### Harun İçin İlk Kurulum
+### Diğer Kullanıcılar İçin İlk Kurulum
 ```bash
 git clone https://github.com/AgileFaith07/arac-kiralama-yonetim-sistemi.git
 cd arac-kiralama-yonetim-sistemi
@@ -222,7 +209,7 @@ cd arac-kiralama-yonetim-sistemi
 
 ### Günlük Akış (VS Code veya Terminal)
 1. **Başlarken güncel kodu çek:** `git checkout main && git pull origin main` *(VS Code: Source Control → `⋯` → Pull)*
-2. **Kendi özellik dalını aç:** `git checkout -b feature/faz1-auth` veya `feature/faz1-rental`
+2. **Kendi özellik dalını aç:** `git checkout -b feature/auth` veya `feature/rental`
 3. **Kaydet ve gönder:** `git add .` → `git commit -m "Açıklayıcı Türkçe mesaj"` → `git push -u origin <dal-adi>`
 4. **Birleştir:** Modül bitip `dotnet build` hatasız geçtiğinde GitHub'da **`main`** dalına Pull Request aç ve birleştir.
 
@@ -245,15 +232,3 @@ dotnet run --project src/AracKiralamaYonetimSistemi
 
 > [!WARNING]
 > Çakışmayı önlemek için yerel `.db` dosyalarını kesinlikle commit'lemeyin (`.gitignore` otomatik gizler) ve `YAPILACAKLAR.md` tik güncellemelerini yalnızca kendi PR'ınızla veya doğrudan güncel `main` üzerinde yapın.
-
----
-
-## 8. Rapor, Video Sunum ve Teslimat
-
-| Teslim Öğesi | Kural ve Gereksinimler |
-| :--- | :--- |
-| **Proje Raporu** | Times New Roman **12 pt**, **1.5 satır aralığı**, sağ alt sayfa numarası, İçindekiler sayfası, numaralı `Şekil X.` ve `Tablo X.` alt yazıları, resmi akademik dil, **en az 5 (hedef: 6) Nielsen ilkesi** |
-| **Video Sunum** | En fazla **20 dakika** *(hedef: 15–18 dk)*, 8 değerlendirme kriterinin tamamı canlı demoda, **her iki üye eşit süre ve kendi sesiyle**, konuşmaya başlamadan önce **her iki üye adını soyadını söyleyecek** |
-| **Yükleme Alanı 1** | **`grup5_1.zip`** *(veya `.rar`)* → Proje Raporu + Video Sunum |
-| **Yükleme Alanı 2** | **`grup5_2.zip`** *(veya `.rar`)* → Kaynak Kodlar *(`bin/` ve `obj/` klasörleri temizlenmiş)* |
-| **Yükleyen Kişi** | Her iki yükleme de **grubun yalnızca bir üyesi** tarafından **20 Aralık 2026, 23:59** öncesi yapılmalıdır |
