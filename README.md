@@ -165,7 +165,7 @@ erDiagram
 
 ## 6. Görev Dağılımı
 
-| Sorumluluk | 🟦 @AgileFaith07](https://github.com/AgileFaith07) | 🟩 @Suylakan](https://github.com/Suylakan) |
+| Sorumluluk | 🟦 [@AgileFaith07](https://github.com/AgileFaith07) | 🟩 [@Suylakan](https://github.com/Suylakan) |
 | :--- | :--- | :--- |
 | **Altyapı & Tema** | Ortak Fluent Tema, renk/rozet stilleri, `ImageStorageService`, 8–10 örnek araç görseli | `DbInitializer` (tüm roller, araçlar, tüm durumlarda kiralamalar + 1 gecikmiş örnek) |
 | **Backend Servisleri** | `ValidationHelper`, `AuthService`, `SessionService`, `VehicleService` | `RentalService` (durum makinesi, çakışma, gecikme & `LateFee`), `UserManagementService`, `ReportService` |
