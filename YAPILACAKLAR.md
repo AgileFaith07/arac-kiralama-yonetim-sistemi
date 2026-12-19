@@ -89,10 +89,10 @@
 
 ## Faz 4 · Akademik Proje Raporu *(Paylaşımlı %50 / %50)*
 ### 🟦 Enes Karaküp
-- [ ] Kapak Sayfası, İçindekiler ve ortak Word şablonunun kurulması
-- [ ] Bölüm 1 (*Giriş*), Bölüm 2 (*Roller — Tablo 1*), Bölüm 4 (*Veri Doğrulama*)
-- [ ] Bölüm 8 (*Nielsen İlkeleri — 3 ilke*) ve Bölüm 9 (*Diğer Sayfalar*) + ilgili ekran görüntüleri
-- [ ] Harun'un bölümlerini şablonda birleştirip son format denetimi ve PDF dışa aktarımı
+- [x] Kapak Sayfası, İçindekiler ve ortak Word şablonunun kurulması
+- [x] Bölüm 1 (*Giriş*), Bölüm 2 (*Roller — Tablo 1*), Bölüm 4 (*Veri Doğrulama*)
+- [x] Bölüm 8 (*Nielsen İlkeleri — 3 ilke*) ve Bölüm 9 (*Diğer Sayfalar*) + ilgili ekran görüntüleri
+- [x] Harun'un bölümlerini şablonda birleştirip son format denetimi ve PDF dışa aktarımı
 
 ### 🟩 Harun Berke Öztürk
 > Bölümler: [`Rapor/Harun_Berke_Ozturk_Rapor_Bolum_3-5-6-7-8.docx`](./Rapor/) — şekil/tablo numaraları bölüm bazlıdır (Şekil 3.1, Tablo 5.1 …); ekran görüntüleri `Rapor/ekran-goruntuleri/` klasöründedir.
@@ -101,10 +101,10 @@
 - [x] Bölüm 8 (*Nielsen İlkeleri — 3 ilke*) + ilgili ekran görüntüleri
 
 ### 📋 Son Format Kontrolü *(👥 Birlikte)*
-- [ ] Yazı tipi: **Times New Roman, 12 punto**, **1.5 satır aralığı**
-- [ ] Tüm sayfalarda **sağ alt köşede sayfa numarası** ve başta güncel **İçindekiler**
-- [ ] Her ekran görüntüsünde `Şekil X. ...`, her tabloda `Tablo X. ...` açıklaması mevcut
-- [ ] Resmi ve akademik dil kontrol edildi
+- [x] Yazı tipi: **Times New Roman, 12 punto**, **1.5 satır aralığı**
+- [x] Tüm sayfalarda **sağ alt köşede sayfa numarası** ve başta güncel **İçindekiler**
+- [x] Her ekran görüntüsünde `Şekil X. ...`, her tabloda `Tablo X. ...` açıklaması mevcut
+- [x] Resmi ve akademik dil kontrol edildi
 
 ---
 
