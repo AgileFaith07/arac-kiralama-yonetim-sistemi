@@ -4,8 +4,6 @@
 ![Avalonia UI](https://img.shields.io/badge/Avalonia_UI-11-8B44AC?style=flat-square)
 ![SQLite](https://img.shields.io/badge/EF_Core-SQLite-003B57?style=flat-square&logo=sqlite)
 ![Architecture](https://img.shields.io/badge/Mimari-MVVM-2EA043?style=flat-square)
-![Group](https://img.shields.io/badge/Ekip-Grup_5-0969DA?style=flat-square)
-![Deadline](https://img.shields.io/badge/Son_Teslim-20_Aral%C4%B1k_2026-D93F0B?style=flat-square)
 
 **Hızlı Erişim:** [Amaç](#1-projenin-amacı) · [Teknolojiler](#2-teknoloji-yığını) · [Roller](#3-kullanıcı-rolleri-ve-ekranlar) · [İş Kuralları](#4-kritik-iş-kuralları-ve-doğrulamalar) · [Veritabanı](#5-veritabanı-şeması) · [Görev Dağılımı](#6-2-kişilik-50--50-görev-dağılımı) · [Git & VS Code](#7-git-ve-vs-code-çalışma-akışı) · [Teslimat](#8-rapor-video-sunum-ve-teslimat)
 
