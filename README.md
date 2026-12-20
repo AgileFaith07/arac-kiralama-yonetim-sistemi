@@ -228,4 +228,4 @@ dotnet run --project src/AracKiralamaYonetimSistemi
 | **Müşteri 2** | Elif Karahan | `elif.karahan@outlook.com` | `Elif2026!` |
 
 > [!WARNING]
-> Çakışmayı önlemek için yerel `.db` dosyalarını kesinlikle commit'lemeyin (`.gitignore` otomatik gizler) ve `YAPILACAKLAR.md` tik güncellemelerini yalnızca kendi PR'ınızla veya doğrudan güncel `main` üzerinde yapın.
+> Çakışmayı önlemek için yerel `.db` dosyalarını kesinlikle commit'lemeyin. (`.gitignore` otomatik gizler) 
